@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/borderd_button.dart';
+import 'package:moni_on_robot_display/custom widgets/lidar_rings.dart';
 
 class StartScreen extends StatelessWidget {
   const StartScreen({super.key});
@@ -34,10 +35,10 @@ class StartScreen extends StatelessWidget {
             child: Image.asset('lib/assets/robot-image-1.png', width: 690),
           ),
 
-          // red rings above the sensor
-          Padding(
-            padding: const EdgeInsets.only(left: 271),
-            child: Image.asset('lib/assets/robot-image-2.png', width: 443),
+          // animated red rings coming out of the lidar
+          const Padding(
+            padding: EdgeInsets.only(left: 300, top: 100),
+            child: LidarRings(),
           ),
 
           // bottom fade + text + button
