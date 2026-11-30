@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/borderd_button.dart';
 
@@ -65,34 +66,37 @@ class StartScreen extends StatelessWidget {
                     children: [
                       ShaderMask(
                         shaderCallback: (bounds) => const LinearGradient(
+                          begin: Alignment.centerRight,
+                          end: Alignment.centerLeft,
                           colors: [AppColors.red, AppColors.black],
                         ).createShader(bounds),
-                        child: const Text(
+                        child: Text(
                           '360°',
-                          style: TextStyle(
+                          style: GoogleFonts.inter(
                             fontSize: 76,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.bold,
                             height: 1,
                             color: AppColors.white,
                           ),
                         ),
                       ),
-                      const Text(
+                      Text(
                         'Site Intelligence',
-                        style: TextStyle(
+                        style: GoogleFonts.inter(
                           fontSize: 40,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.bold,
                           height: 1.1,
                           color: AppColors.black,
                         ),
                       ),
-                      const Padding(
-                        padding: EdgeInsets.fromLTRB(100, 12, 100, 28),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(100, 12, 100, 28),
                         child: Text(
                           'Autonomous scanning, model validation, and site inspection.',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: GoogleFonts.inter(
                             fontSize: 24,
+                            fontWeight: FontWeight.w300,
                             color: AppColors.textDark,
                           ),
                         ),

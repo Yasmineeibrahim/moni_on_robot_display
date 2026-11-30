@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
 class BorderedButton extends StatelessWidget {
@@ -19,7 +20,7 @@ class BorderedButton extends StatelessWidget {
         ),
         child: Text(
           text,
-          style: const TextStyle(
+          style: GoogleFonts.inter(
             fontSize: 24,
             fontWeight: FontWeight.w600,
             color: AppColors.black,
