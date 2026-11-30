@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/borderd_button.dart';
 import 'package:moni_on_robot_display/custom widgets/lidar_rings.dart';
+import 'package:moni_on_robot_display/custom widgets/live_gauge.dart';
 
 class StartScreen extends StatelessWidget {
   const StartScreen({super.key});
@@ -35,10 +36,10 @@ class StartScreen extends StatelessWidget {
             child: Image.asset('lib/assets/robot-image-3.png', width: 808),
           ),
 
-          // red gauge arc
-          Padding(
-            padding: const EdgeInsets.only(left: 65),
-            child: Image.asset('lib/assets/robot-image-1.png', width: 690),
+          // animated red gauge (ticks + arc)
+          const Padding(
+            padding: EdgeInsets.only(left: 100, top: 80),
+            child: LiveGauge(),
           ),
 
           // bottom fade + text + button

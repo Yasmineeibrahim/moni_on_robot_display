@@ -103,7 +103,7 @@ class _LidarRingsState extends State<LidarRings>
               width: width,
               height: height,
               lineWidth: 9,
-              color: AppColors.red.withValues(alpha: 0.9),
+              color: AppColors.red.withValues(alpha: 0.5),
               blur: 5,
             ),
             // thick red core
