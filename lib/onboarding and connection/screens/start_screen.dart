@@ -63,16 +63,18 @@ class StartScreen extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Text(
-                        '360°',
-                        style: TextStyle(
-                          fontSize: 76,
-                          fontWeight: FontWeight.w800,
-                          height: 1,
-                          foreground: Paint()
-                            ..shader = const LinearGradient(
-                              colors: [AppColors.black, AppColors.darkRed],
-                            ).createShader(const Rect.fromLTWH(0, 0, 190, 76)),
+                      ShaderMask(
+                        shaderCallback: (bounds) => const LinearGradient(
+                          colors: [AppColors.red, AppColors.black],
+                        ).createShader(bounds),
+                        child: const Text(
+                          '360°',
+                          style: TextStyle(
+                            fontSize: 76,
+                            fontWeight: FontWeight.w800,
+                            height: 1,
+                            color: AppColors.white,
+                          ),
                         ),
                       ),
                       const Text(
