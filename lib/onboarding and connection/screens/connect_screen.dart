@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/code_input.dart';
 import 'package:moni_on_robot_display/custom widgets/red_button.dart';
+import 'package:moni_on_robot_display/custom widgets/robot_id_tag.dart';
 
 class ConnectScreen extends StatefulWidget {
   const ConnectScreen({super.key});
@@ -64,13 +65,8 @@ class _ConnectScreenState extends State<ConnectScreen> {
             child: Image.asset('lib/assets/connect-image-2.png'),
           ),
 
-          // ID label + "Robot ID: #XXXX" callout
-          Positioned(
-            left: 426,
-            top: 267,
-            width: 619,
-            child: Image.asset('lib/assets/connect-image-1.png'),
-          ),
+          // animated ID label + beam + "Robot ID: #XXXX" bubble
+          const Positioned(left: 436, top: 425, child: RobotIdTag()),
 
           // text + input + button
           Positioned(
