@@ -4,6 +4,7 @@ import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/code_input.dart';
 import 'package:moni_on_robot_display/custom widgets/red_button.dart';
 import 'package:moni_on_robot_display/custom widgets/robot_id_tag.dart';
+import 'package:moni_on_robot_display/onboarding and connection/screens/loading_screen.dart';
 
 class ConnectScreen extends StatefulWidget {
   const ConnectScreen({super.key});
@@ -23,6 +24,9 @@ class _ConnectScreenState extends State<ConnectScreen> {
   void connect() {
     if (robotId.length < ConnectScreen.idLength) return;
     FocusScope.of(context).unfocus();
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (context) => const LoadingScreen()),
+    );
   }
 
   Widget design() {
