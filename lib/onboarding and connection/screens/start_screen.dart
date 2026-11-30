@@ -4,6 +4,7 @@ import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/borderd_button.dart';
 import 'package:moni_on_robot_display/custom widgets/lidar_rings.dart';
 import 'package:moni_on_robot_display/custom widgets/live_gauge.dart';
+import 'package:moni_on_robot_display/onboarding and connection/screens/connect_screen.dart';
 
 class StartScreen extends StatelessWidget {
   const StartScreen({super.key});
@@ -105,7 +106,11 @@ class StartScreen extends StatelessWidget {
                       ),
                       BorderedButton(
                         text: 'Ready When You Are →',
-                        onTap: () {},
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) => const ConnectScreen(),
+                          ),
+                        ),
                       ),
                     ],
                   ),

@@ -1,8 +1,19 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/onboarding and connection/screens/start_screen.dart';
 
 void main() {
+  // Inter is bundled in lib/assets/fonts, so never download it at runtime
+  // (the robot may have no internet connection).
+  GoogleFonts.config.allowRuntimeFetching = false;
+  LicenseRegistry.addLicense(() async* {
+    final String license =
+        await rootBundle.loadString('lib/assets/fonts/OFL.txt');
+    yield LicenseEntryWithLineBreaks(['google_fonts'], license);
+  });
+
   runApp(const MainApp());
 }
 
