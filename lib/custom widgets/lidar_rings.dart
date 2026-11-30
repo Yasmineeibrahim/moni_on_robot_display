@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
@@ -28,29 +30,39 @@ class _LidarRingsState extends State<LidarRings>
     super.dispose();
   }
 
-  // one elliptical outline
-  Widget outline(double width, double height, double lineWidth, double alpha) {
-    return Container(
+  // one elliptical outline, optionally blurred and/or filled
+  Widget outline({
+    required double width,
+    required double height,
+    required double lineWidth,
+    required Color color,
+    double blur = 0,
+    Gradient? fill,
+  }) {
+    final Widget shape = Container(
       width: width,
       height: height,
       decoration: BoxDecoration(
-        border: Border.all(
-          color: AppColors.red.withValues(alpha: alpha),
-          width: lineWidth,
-        ),
+        gradient: fill,
+        border: lineWidth == 0 ? null : Border.all(color: color, width: lineWidth),
         borderRadius: BorderRadius.all(
           Radius.elliptical(width / 2, height / 2),
         ),
       ),
     );
+    if (blur == 0) return shape;
+    return ImageFiltered(
+      imageFilter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+      child: shape,
+    );
   }
 
-  // t goes from 0 (at the lidar) to 1 (gone)
+  // t goes from 0 (behind the lidar) to 1 (gone)
   Widget buildRing(double t) {
     final double width = 400 - 220 * t; // big -> small
     final double height = width * 0.25;
-    final double centerY = 250 - 170 * t; // bottom -> top
-    final double opacity = t < 0.15 ? t / 0.15 : (1 - t) / 0.85; // fade in, fade out
+    final double centerY = 275 - 195 * t; // bottom -> top
+    final double opacity = t < 0.12 ? t / 0.12 : (1 - t) / 0.88; // fade in, fade out
 
     return Positioned(
       left: (boxWidth - width) / 2,
@@ -63,8 +75,51 @@ class _LidarRingsState extends State<LidarRings>
           alignment: Alignment.center,
           clipBehavior: Clip.none,
           children: [
-            outline(width + 14, height + 14, 12, 0.15), // soft glow
-            outline(width, height, 3, 1), // bright line
+            // soft inner fill (gives the ring some volume)
+            outline(
+              width: width,
+              height: height,
+              lineWidth: 0,
+              color: AppColors.red,
+              blur: 10,
+              fill: RadialGradient(
+                colors: [
+                  AppColors.red.withValues(alpha: 0),
+                  AppColors.red.withValues(alpha: 0.35),
+                ],
+                stops: const [0.4, 1],
+              ),
+            ),
+            // wide blurred glow
+            outline(
+              width: width,
+              height: height,
+              lineWidth: 18,
+              color: AppColors.red.withValues(alpha: 0.5),
+              blur: 16,
+            ),
+            // tighter blurred glow
+            outline(
+              width: width,
+              height: height,
+              lineWidth: 9,
+              color: AppColors.red.withValues(alpha: 0.9),
+              blur: 5,
+            ),
+            // thick red core
+            outline(
+              width: width,
+              height: height,
+              lineWidth: 6,
+              color: AppColors.red,
+            ),
+            // white line inside the core
+            outline(
+              width: width,
+              height: height,
+              lineWidth: 2,
+              color: AppColors.white.withValues(alpha: 0.9),
+            ),
           ],
         ),
       ),
