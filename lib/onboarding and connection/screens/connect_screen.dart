@@ -43,7 +43,7 @@ class _ConnectScreenState extends State<ConnectScreen> {
               softWrap: false,
               style: GoogleFonts.inter(
                 fontSize: 204,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w900,
                 height: 1,
                 letterSpacing: -5,
                 color: AppColors.black.withValues(alpha: 0.6),
@@ -70,8 +70,8 @@ class _ConnectScreenState extends State<ConnectScreen> {
                 Text(
                   'Enter Your Robot Number',
                   style: GoogleFonts.inter(
-                    fontSize: 48,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 50,
+                    fontWeight: FontWeight.w800,
                     height: 1.2,
                     color: AppColors.black,
                   ),
