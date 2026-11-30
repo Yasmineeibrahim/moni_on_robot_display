@@ -3,8 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-// Box split into [length] slots, one digit per slot. The slot that will get
-// the next digit is outlined in red. A hidden TextField does the real typing.
 class CodeInput extends StatefulWidget {
   final int length;
   final double width;
@@ -68,7 +66,6 @@ class _CodeInputState extends State<CodeInput> {
       height: widget.height,
       child: Stack(
         children: [
-          // invisible field: receives taps and keyboard input
           Positioned.fill(
             child: Opacity(
               opacity: 0,
@@ -87,7 +84,6 @@ class _CodeInputState extends State<CodeInput> {
             ),
           ),
 
-          // what the user sees (ignores taps so they reach the field)
           IgnorePointer(
             child: Container(
               decoration: BoxDecoration(

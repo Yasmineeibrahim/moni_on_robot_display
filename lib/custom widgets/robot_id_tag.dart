@@ -4,12 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-// The barcode label on the robot, the light beam it projects, and the
-// "Robot ID: #XXXX" bubble at the end of the beam.
-//
-// On first show: a laser scans the label, the beam grows out of it, the
-// bubble pops in and the ID "decodes". After that it loops: the laser
-// rescans, a pulse of light travels along the beam, the bubble flashes.
 class RobotIdTag extends StatefulWidget {
   final String id;
 
@@ -23,7 +17,6 @@ class RobotIdTag extends StatefulWidget {
 }
 
 class _RobotIdTagState extends State<RobotIdTag> with TickerProviderStateMixin {
-  // bubble position inside this widget's box
   static const Rect bubble = Rect.fromLTWH(123, 22, 215, 58);
   static const String decodeChars = '0123456789ABCDEFHKMNPRSTUVWXYZ';
 
@@ -52,23 +45,20 @@ class _RobotIdTagState extends State<RobotIdTag> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  // 0 before [start], 1 after [end], eased in between
   double phase(double t, double start, double end,
       [Curve curve = Curves.easeInOut]) {
     return curve.transform(((t - start) / (end - start)).clamp(0.0, 1.0));
   }
 
-  // smooth bump: 0 at [start] and [end], 1 in the middle
   double bump(double t, double start, double end) {
     if (t <= start || t >= end) return 0;
     return sin((t - start) / (end - start) * pi);
   }
 
-  // one ID character: random while decoding, then the real one
   String idChar(int index, double t) {
     final double settleAt = 0.72 + 0.06 * index;
     if (t >= settleAt) return widget.id[index];
-    final int frame = (t * 60).floor(); // changes ~33 times a second
+    final int frame = (t * 60).floor();
     return decodeChars[Random(frame * 31 + index).nextInt(decodeChars.length)];
   }
 
@@ -103,7 +93,6 @@ class _RobotIdTagState extends State<RobotIdTag> with TickerProviderStateMixin {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text('Robot ID: #', style: style),
-              // fixed-width slots so the text doesn't jiggle while decoding
               for (int i = 0; i < widget.id.length; i++)
                 SizedBox(
                   width: 14,
@@ -122,7 +111,6 @@ class _RobotIdTagState extends State<RobotIdTag> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    // RepaintBoundary: only this tag is redrawn each frame
     return RepaintBoundary(
       child: SizedBox(
         width: RobotIdTag.width,
@@ -134,14 +122,11 @@ class _RobotIdTagState extends State<RobotIdTag> with TickerProviderStateMixin {
             final bool looping = intro.isCompleted;
             final double s = loop.value;
 
-            // laser: once during the intro, then at the start of every loop
             final double? scan = !looping
                 ? (t < 0.35 ? phase(t, 0, 0.35) : null)
                 : (s < 0.4 ? phase(s, 0, 0.4) : null);
-            // light pulse running along the beam, after each scan
             final double? pulse =
                 looping && s > 0.3 && s < 0.85 ? phase(s, 0.3, 0.85) : null;
-            // bubble flashes when the pulse reaches it
             final double flash = looping ? bump(s, 0.7, 1) : bump(t, 0.6, 1);
 
             return Stack(
@@ -167,10 +152,10 @@ class _RobotIdTagState extends State<RobotIdTag> with TickerProviderStateMixin {
 }
 
 class _TagPainter extends CustomPainter {
-  final double beam; // 0 = no beam, 1 = beam reaches the bubble
-  final double labelGlow; // 0..1
-  final double? scan; // laser position on the label 0 (top) .. 1 (bottom)
-  final double? pulse; // light pulse position on the beam 0 (label) .. 1 (bubble)
+  final double beam;
+  final double labelGlow;
+  final double? scan;
+  final double? pulse;
 
   _TagPainter({
     required this.beam,
@@ -179,18 +164,15 @@ class _TagPainter extends CustomPainter {
     required this.pulse,
   });
 
-  // label: a rounded card, slanted to sit on the robot's side
   static const Offset labelOrigin = Offset(15, 92);
   static const Size labelSize = Size(81, 57);
-  static const double labelSlant = -0.111; // right side is 9px higher
+  static const double labelSlant = -0.111;
 
-  // beam corners: two on the label, two on the bubble
   static const Offset beamLabelTop = Offset(20, 91);
   static const Offset beamLabelBottom = Offset(95, 139);
   static const Offset beamBubbleTop = Offset(128, 30);
   static const Offset beamBubbleBottom = Offset(318, 79);
 
-  // beam axis, used for the gradients
   static const Offset beamFrom = Offset(55, 116);
   static const Offset beamTo = Offset(230, 52);
 
@@ -199,7 +181,6 @@ class _TagPainter extends CustomPainter {
   static const Color labelInk = Color(0xFFDDA4A4);
   static const Color barInk = Color(0xFFC98A8A);
 
-  // barcode: [x, width] of every bar, made once with a fixed seed
   static final List<List<double>> bars = () {
     final Random random = Random(7);
     final List<List<double>> result = [];
@@ -221,7 +202,6 @@ class _TagPainter extends CustomPainter {
   void paintBeam(Canvas canvas) {
     if (beam <= 0) return;
 
-    // the far end grows from the label to the bubble
     final Offset farTop = Offset.lerp(beamLabelTop, beamBubbleTop, beam)!;
     final Offset farBottom =
         Offset.lerp(beamLabelBottom, beamBubbleBottom, beam)!;
@@ -232,7 +212,6 @@ class _TagPainter extends CustomPainter {
       ..lineTo(beamLabelBottom.dx, beamLabelBottom.dy)
       ..close();
 
-    // pink light, strong at the label, fading toward the bubble
     canvas.drawPath(
       path,
       Paint()
@@ -247,11 +226,10 @@ class _TagPainter extends CustomPainter {
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5),
     );
 
-    // a brighter band travelling along the beam
     final double? p = pulse;
     if (p != null) {
       const double band = 0.14;
-      final double fade = sin(p * pi); // soft start and end
+      final double fade = sin(p * pi);
       canvas.drawPath(
         path,
         Paint()
@@ -284,7 +262,6 @@ class _TagPainter extends CustomPainter {
       const Radius.circular(4),
     );
 
-    // red glow around the card
     canvas.drawRRect(
       card.inflate(1),
       Paint()
@@ -294,7 +271,6 @@ class _TagPainter extends CustomPainter {
 
     canvas.drawRRect(card, Paint()..color = labelFill);
 
-    // three text lines + small square (logo)
     final Paint ink = Paint()
       ..color = labelInk
       ..strokeWidth = 3
@@ -310,7 +286,6 @@ class _TagPainter extends CustomPainter {
       Paint()..color = labelInk,
     );
 
-    // barcode
     final Paint barPaint = Paint()..color = barInk;
     for (final List<double> bar in bars) {
       canvas.drawRect(Rect.fromLTWH(9 + bar[0], 31, bar[1], 19), barPaint);
@@ -324,7 +299,6 @@ class _TagPainter extends CustomPainter {
         ..color = labelBorder,
     );
 
-    // laser scan line with a fading trail behind it
     final double? scanPos = scan;
     if (scanPos != null) {
       final double y = 2 + (labelSize.height - 4) * scanPos;
@@ -345,7 +319,6 @@ class _TagPainter extends CustomPainter {
       );
       canvas.restore();
 
-      // glowing line (may glow slightly outside the card)
       canvas.drawLine(
         Offset(-3, y),
         Offset(labelSize.width + 3, y),

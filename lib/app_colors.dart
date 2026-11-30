@@ -9,7 +9,6 @@ class AppColors {
   static const Color borderGrey = Color(0xFFADADAD);
   static const Color lineGrey = Color(0xFFB8B8B8);
 
-  // bottom fade (from background-gradient-4.svg)
   static const Color fadeStart = Color(0x00FBFAFA);
   static const Color fadeMid = Color(0x80F9F6F6);
   static const Color fadeEnd = Color(0xFFF8F2F2);

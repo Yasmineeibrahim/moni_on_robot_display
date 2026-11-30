@@ -3,12 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-// Red neon gauge (ticks + arc) with a little movement so it feels live.
-// Angles are in degrees: 0 = right, 90 = down (clockwise).
 class LiveGauge extends StatefulWidget {
   const LiveGauge({super.key});
 
-  // the widget is a square of this size; the gauge center is its middle
   static const double size = 720;
 
   @override
@@ -17,11 +14,11 @@ class LiveGauge extends StatefulWidget {
 
 class _LiveGaugeState extends State<LiveGauge>
     with SingleTickerProviderStateMixin {
-  static const double tickRadius = 318; // where the ticks start
-  static const double arcRadius = 308; // the thin arc
+  static const double tickRadius = 318;
+  static const double arcRadius = 308;
   static const int tickCount = 19;
-  static const double firstAngle = 152; // bottom tick
-  static const double lastAngle = 254; // top tick
+  static const double firstAngle = 152;
+  static const double lastAngle = 254;
 
   late final AnimationController controller = AnimationController(
     vsync: this,
@@ -36,7 +33,6 @@ class _LiveGaugeState extends State<LiveGauge>
 
   double rad(double degrees) => degrees * pi / 180;
 
-  // puts [child] at [angle], starting [radius] px from the center, pointing outward
   Widget atAngle(double angle, double radius, Widget child) {
     return Transform.rotate(
       angle: rad(angle),
@@ -51,13 +47,11 @@ class _LiveGaugeState extends State<LiveGauge>
     );
   }
 
-  // soft bell shape: 1 at the scan spot, smoothly down to 0 at 3 ticks away
   double scanLight(double distance) {
     if (distance.abs() >= 3) return 0;
     return 0.5 + 0.5 * cos(distance / 3 * pi);
   }
 
-  // one glowing capsule: white inside, red outline, red glow
   Widget neonTick(double length, double thickness, double brightness) {
     return Opacity(
       opacity: brightness,
@@ -86,18 +80,16 @@ class _LiveGaugeState extends State<LiveGauge>
 
   @override
   Widget build(BuildContext context) {
-    // RepaintBoundary: only the gauge is redrawn each frame, not the whole screen
     return RepaintBoundary(
       child: AnimatedBuilder(
         animation: controller,
         builder: (context, child) {
           final double wave =
-              controller.value * 2 * pi; // one full cycle per loop
+              controller.value * 2 * pi;
 
-          final double sway = 1 * sin(wave); // whole gauge sways a little
+          final double sway = 1 * sin(wave);
           final double needle = lastAngle + 5 * sin(wave) + 1.5 * sin(wave * 3);
           final double glow = 0.75 + 0.25 * sin(wave * 2);
-          // a bright spot that travels along the ticks, bottom -> top
           final double scan = controller.value * (tickCount + 8) - 4;
 
           return Transform.rotate(
@@ -107,26 +99,23 @@ class _LiveGaugeState extends State<LiveGauge>
               height: LiveGauge.size,
               child: Stack(
                 children: [
-                  // thin arc
                   CustomPaint(
                     size: const Size(LiveGauge.size, LiveGauge.size),
                     painter: _ArcPainter(radius: arcRadius, glow: glow),
                   ),
 
-                  // ticks
                   for (int i = 0; i < tickCount; i++)
                     atAngle(
                       firstAngle +
                           (lastAngle - firstAngle) * i / (tickCount - 1),
                       tickRadius,
                       neonTick(
-                        i % 6 == 0 ? 40 : 28, // every 6th tick is bigger
+                        i % 6 == 0 ? 40 : 28,
                         i % 6 == 0 ? 13 : 10,
                         0.75 + 0.25 * scanLight(i - scan),
                       ),
                     ),
 
-                  // moving indicator: small tick outside + marker inside the arc
                   atAngle(needle + 4.5, tickRadius, neonTick(18, 8, 1)),
                   atAngle(needle + 0.5, arcRadius - 42, neonTick(22, 10, 1)),
                 ],
@@ -139,7 +128,6 @@ class _LiveGaugeState extends State<LiveGauge>
   }
 }
 
-// draws the thin neon arc
 class _ArcPainter extends CustomPainter {
   final double radius;
   final double glow;
@@ -155,7 +143,6 @@ class _ArcPainter extends CustomPainter {
       radius: radius,
     );
 
-    // main arc on the right side, fading out at the end
     final double start = rad(257);
     final double sweep = rad(68);
     final Shader fade = SweepGradient(
@@ -184,7 +171,6 @@ class _ArcPainter extends CustomPainter {
     canvas.drawArc(rect, start, sweep, false, linePaint);
     canvas.drawArc(rect, start, sweep * 0.8, false, corePaint);
 
-    // faint arc on the left, inside the ticks
     canvas.drawArc(
       rect,
       rad(200),

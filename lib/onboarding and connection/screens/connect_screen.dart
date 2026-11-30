@@ -10,8 +10,6 @@ class ConnectScreen extends StatefulWidget {
 
   static const int idLength = 5;
 
-  // size of the Figma frame; everything below is laid out in these pixels
-  // and then scaled to fit the real screen
   static const double designWidth = 834;
   static const double designHeight = 1194;
 
@@ -25,19 +23,15 @@ class _ConnectScreenState extends State<ConnectScreen> {
   void connect() {
     if (robotId.length < ConnectScreen.idLength) return;
     FocusScope.of(context).unfocus();
-    // TODO: connect to robot [robotId], then go to success / failed screen
   }
 
-  // the screen exactly as in Figma (834 x 1194)
   Widget design() {
     return SizedBox(
       width: ConnectScreen.designWidth,
       height: ConnectScreen.designHeight,
       child: Stack(
-        // let "CONNECT" run to the real screen edges if the screen is wider
         clipBehavior: Clip.none,
         children: [
-          // big "CONNECT" title, wider than the screen
           Positioned(
             top: 37,
             left: -286,
@@ -57,7 +51,6 @@ class _ConnectScreenState extends State<ConnectScreen> {
             ),
           ),
 
-          // robot
           Positioned(
             left: -490,
             top: 177,
@@ -65,10 +58,8 @@ class _ConnectScreenState extends State<ConnectScreen> {
             child: Image.asset('lib/assets/connect-image-2.png'),
           ),
 
-          // animated ID label + beam + "Robot ID: #XXXX" bubble
           const Positioned(left: 436, top: 425, child: RobotIdTag()),
 
-          // text + input + button
           Positioned(
             left: 0,
             right: 0,
@@ -113,22 +104,18 @@ class _ConnectScreenState extends State<ConnectScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // when the keyboard is open, push the whole screen up so the
-    // input and button stay visible above it
     final double keyboard = MediaQuery.viewInsetsOf(context).bottom;
 
     return Scaffold(
       backgroundColor: AppColors.white,
       resizeToAvoidBottomInset: false,
       body: GestureDetector(
-        // tap outside the input to close the keyboard
         onTap: () => FocusScope.of(context).unfocus(),
         child: Transform.translate(
           offset: Offset(0, -keyboard),
           child: Stack(
             fit: StackFit.expand,
             children: [
-              // pink glow, top right (covers the whole screen)
               const DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: RadialGradient(
@@ -138,7 +125,6 @@ class _ConnectScreenState extends State<ConnectScreen> {
                   ),
                 ),
               ),
-              // pink glow, bottom left
               const DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: RadialGradient(
@@ -149,8 +135,6 @@ class _ConnectScreenState extends State<ConnectScreen> {
                 ),
               ),
 
-              // the Figma frame, scaled to fit between the status bar
-              // and the navigation bar without changing its proportions
               SafeArea(
                 child: FittedBox(
                   fit: BoxFit.contain,

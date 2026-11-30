@@ -15,7 +15,6 @@ class StartScreen extends StatelessWidget {
       backgroundColor: AppColors.white,
       body: Stack(
         children: [
-          // logo image behind the robot (full width)
           Padding(
             padding: const EdgeInsets.only(top: 318),
             child: Image.asset(
@@ -25,25 +24,21 @@ class StartScreen extends StatelessWidget {
             ),
           ),
 
-          // animated red rings (behind the robot so they rise from behind the lidar)
           const Padding(
             padding: EdgeInsets.only(left: 300, top: 100),
             child: LidarRings(),
           ),
 
-          // robot
           Padding(
             padding: const EdgeInsets.only(top: 10),
             child: Image.asset('lib/assets/robot-image-3.png', width: 808),
           ),
 
-          // animated red gauge (ticks + arc)
           const Padding(
             padding: EdgeInsets.only(left: 100, top: 80),
             child: LiveGauge(),
           ),
 
-          // bottom fade + text + button
           Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
