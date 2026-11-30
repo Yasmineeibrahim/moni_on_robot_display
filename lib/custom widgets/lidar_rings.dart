@@ -44,7 +44,8 @@ class _LidarRingsState extends State<LidarRings>
       height: height,
       decoration: BoxDecoration(
         gradient: fill,
-        border: lineWidth == 0 ? null : Border.all(color: color, width: lineWidth),
+        border:
+            lineWidth == 0 ? null : Border.all(color: color, width: lineWidth),
         borderRadius: BorderRadius.all(
           Radius.elliptical(width / 2, height / 2),
         ),
@@ -62,7 +63,11 @@ class _LidarRingsState extends State<LidarRings>
     final double width = 400 - 220 * t; // big -> small
     final double height = width * 0.25;
     final double centerY = 275 - 195 * t; // bottom -> top
-    final double opacity = t < 0.12 ? t / 0.12 : (1 - t) / 0.88; // fade in, fade out
+    // smooth fade in, smooth fade out
+    final double fadeIn = Curves.easeInOut.transform((t / 0.12).clamp(0, 1));
+    final double fadeOut =
+        Curves.easeInOut.transform(((1 - t) / 0.88).clamp(0, 1));
+    final double opacity = fadeIn * fadeOut;
 
     return Positioned(
       left: (boxWidth - width) / 2,
@@ -128,20 +133,23 @@ class _LidarRingsState extends State<LidarRings>
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: boxWidth,
-      height: boxHeight,
-      child: AnimatedBuilder(
-        animation: controller,
-        builder: (context, child) {
-          return Stack(
-            clipBehavior: Clip.none,
-            children: [
-              for (int i = 0; i < ringCount; i++)
-                buildRing((controller.value + i / ringCount) % 1),
-            ],
-          );
-        },
+    // RepaintBoundary: only the rings are redrawn each frame, not the whole screen
+    return RepaintBoundary(
+      child: SizedBox(
+        width: boxWidth,
+        height: boxHeight,
+        child: AnimatedBuilder(
+          animation: controller,
+          builder: (context, child) {
+            return Stack(
+              clipBehavior: Clip.none,
+              children: [
+                for (int i = 0; i < ringCount; i++)
+                  buildRing((controller.value + i / ringCount) % 1),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

@@ -51,6 +51,12 @@ class _LiveGaugeState extends State<LiveGauge>
     );
   }
 
+  // soft bell shape: 1 at the scan spot, smoothly down to 0 at 3 ticks away
+  double scanLight(double distance) {
+    if (distance.abs() >= 3) return 0;
+    return 0.5 + 0.5 * cos(distance / 3 * pi);
+  }
+
   // one glowing capsule: white inside, red outline, red glow
   Widget neonTick(double length, double thickness, double brightness) {
     return Opacity(
@@ -80,50 +86,55 @@ class _LiveGaugeState extends State<LiveGauge>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: controller,
-      builder: (context, child) {
-        final double wave = controller.value * 2 * pi; // one full cycle per loop
+    // RepaintBoundary: only the gauge is redrawn each frame, not the whole screen
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: controller,
+        builder: (context, child) {
+          final double wave =
+              controller.value * 2 * pi; // one full cycle per loop
 
-        final double sway = 1 * sin(wave); // whole gauge sways a little
-        final double needle = lastAngle + 5 * sin(wave) + 1.5 * sin(wave * 3);
-        final double glow = 0.75 + 0.25 * sin(wave * 2);
-        // a bright spot that travels along the ticks, bottom -> top
-        final double scan = controller.value * (tickCount + 8) - 4;
+          final double sway = 1 * sin(wave); // whole gauge sways a little
+          final double needle = lastAngle + 5 * sin(wave) + 1.5 * sin(wave * 3);
+          final double glow = 0.75 + 0.25 * sin(wave * 2);
+          // a bright spot that travels along the ticks, bottom -> top
+          final double scan = controller.value * (tickCount + 8) - 4;
 
-        return Transform.rotate(
-          angle: rad(sway),
-          child: SizedBox(
-            width: LiveGauge.size,
-            height: LiveGauge.size,
-            child: Stack(
-              children: [
-                // thin arc
-                CustomPaint(
-                  size: const Size(LiveGauge.size, LiveGauge.size),
-                  painter: _ArcPainter(radius: arcRadius, glow: glow),
-                ),
-
-                // ticks
-                for (int i = 0; i < tickCount; i++)
-                  atAngle(
-                    firstAngle + (lastAngle - firstAngle) * i / (tickCount - 1),
-                    tickRadius,
-                    neonTick(
-                      i % 6 == 0 ? 40 : 28, // every 6th tick is bigger
-                      i % 6 == 0 ? 13 : 10,
-                      0.75 + 0.25 * max(0, 1 - (i - scan).abs() / 3),
-                    ),
+          return Transform.rotate(
+            angle: rad(sway),
+            child: SizedBox(
+              width: LiveGauge.size,
+              height: LiveGauge.size,
+              child: Stack(
+                children: [
+                  // thin arc
+                  CustomPaint(
+                    size: const Size(LiveGauge.size, LiveGauge.size),
+                    painter: _ArcPainter(radius: arcRadius, glow: glow),
                   ),
 
-                // moving indicator: small tick outside + marker inside the arc
-                atAngle(needle + 4.5, tickRadius, neonTick(18, 8, 1)),
-                atAngle(needle + 0.5, arcRadius - 42, neonTick(22, 10, 1)),
-              ],
+                  // ticks
+                  for (int i = 0; i < tickCount; i++)
+                    atAngle(
+                      firstAngle +
+                          (lastAngle - firstAngle) * i / (tickCount - 1),
+                      tickRadius,
+                      neonTick(
+                        i % 6 == 0 ? 40 : 28, // every 6th tick is bigger
+                        i % 6 == 0 ? 13 : 10,
+                        0.75 + 0.25 * scanLight(i - scan),
+                      ),
+                    ),
+
+                  // moving indicator: small tick outside + marker inside the arc
+                  atAngle(needle + 4.5, tickRadius, neonTick(18, 8, 1)),
+                  atAngle(needle + 0.5, arcRadius - 42, neonTick(22, 10, 1)),
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }
