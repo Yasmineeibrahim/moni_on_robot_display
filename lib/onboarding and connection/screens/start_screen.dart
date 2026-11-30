@@ -75,7 +75,7 @@ class StartScreen extends StatelessWidget {
                         child: Text(
                           '360°',
                           style: GoogleFonts.inter(
-                            fontSize: 76,
+                            fontSize: 80,
                             fontWeight: FontWeight.bold,
                             height: 1,
                             color: AppColors.white,
@@ -85,8 +85,8 @@ class StartScreen extends StatelessWidget {
                       Text(
                         'Site Intelligence',
                         style: GoogleFonts.inter(
-                          fontSize: 40,
-                          fontWeight: FontWeight.bold,
+                          fontSize: 50,
+                          fontWeight: FontWeight.w800,
                           height: 1.1,
                           color: AppColors.black,
                         ),
