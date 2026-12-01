@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 ///   POST /scan/start   -> 200 when the robot starts exploring
 class RobotService {
   /// Change this to the Pi's host name or IP address.
-  static const String defaultBaseUrl = 'http://raspberrypi.local:8000';
+  static const String defaultBaseUrl = 'http://192.168.137.115:8000';
   static const Duration _timeout = Duration(seconds: 5);
 
   final String baseUrl;
