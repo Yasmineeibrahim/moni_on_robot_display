@@ -29,6 +29,8 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Moni uses Bluetooth to set up the robot's Wi-Fi.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Moni connects to the robot on your local network.</string>
 	<key>LSRequiresIPhoneOS</key>

@@ -8,7 +8,7 @@ import 'package:moni_on_robot_display/custom widgets/robot_id_tag.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/connect_bloc.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/connect_event.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/connect_state.dart';
-import 'package:moni_on_robot_display/onboarding and connection/screens/loading_screen.dart';
+import 'package:moni_on_robot_display/onboarding and connection/screens/wifi_screen.dart';
 
 class ConnectScreen extends StatelessWidget {
   const ConnectScreen({super.key});
@@ -25,7 +25,9 @@ class ConnectScreen extends StatelessWidget {
         listener: (context, state) {
           FocusScope.of(context).unfocus();
           Navigator.of(context).push(
-            MaterialPageRoute(builder: (context) => const LoadingScreen()),
+            MaterialPageRoute(
+              builder: (context) => WifiScreen(robotId: state.robotId),
+            ),
           );
         },
         child: const _ConnectView(),

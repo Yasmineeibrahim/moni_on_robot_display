@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.2
+  flutter_blue_plus: ^2.3.16
   google_fonts: ^8.2.1
   http: ^1.6.0
 

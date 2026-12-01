@@ -13,13 +13,16 @@ import 'package:moni_on_robot_display/scanning/cubits/scan_state.dart';
 import 'package:moni_on_robot_display/scanning/services/robot_service.dart';
 
 class ScanningConfirmation extends StatelessWidget {
-  const ScanningConfirmation({super.key});
+  /// Address of the robot on the Wi-Fi, e.g. http://192.168.1.42:8000
+  final String baseUrl;
+
+  const ScanningConfirmation({super.key, required this.baseUrl});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) =>
-          ScanBloc(RobotService())..add(const ScanConnectRequested()),
+      create: (_) => ScanBloc(RobotService(baseUrl: baseUrl))
+        ..add(const ScanConnectRequested()),
       child: const _ScanView(),
     );
   }

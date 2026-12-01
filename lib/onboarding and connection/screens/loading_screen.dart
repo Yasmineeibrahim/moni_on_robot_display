@@ -7,20 +7,37 @@ import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_b
 import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_event.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_state.dart';
 import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
+import 'package:moni_on_robot_display/services/robot_ble_service.dart';
 
 class LoadingScreen extends StatelessWidget {
-  const LoadingScreen({super.key});
+  final String robotId;
+  final String ssid;
+  final String password;
+
+  const LoadingScreen({
+    super.key,
+    required this.robotId,
+    required this.ssid,
+    required this.password,
+  });
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => LoadingBloc()..add(const LoadingStarted()),
+      create: (_) => LoadingBloc(RobotBleService())
+        ..add(LoadingStarted(
+          robotId: robotId,
+          ssid: ssid,
+          password: password,
+        )),
       child: BlocListener<LoadingBloc, LoadingState>(
+        listenWhen: (_, current) => current.status == LoadingStatus.done,
         listener: (context, state) {
-          if (state != LoadingState.done) return;
           Navigator.of(context).pushReplacement(
             MaterialPageRoute(
-                builder: (context) => const ScanningConfirmation()),
+              builder: (context) =>
+                  ScanningConfirmation(baseUrl: state.baseUrl),
+            ),
           );
         },
         child: const _LoadingView(),
@@ -97,15 +114,28 @@ class _LoadingView extends StatelessWidget {
             top: 1000,
             left: 0,
             right: 0,
-            child: Text(
-              'Connecting you...',
-              textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
-                fontSize: 46,
-                fontWeight: FontWeight.w200,
-                letterSpacing: 2,
-                color: AppColors.textDark,
-              ),
+            child: BlocBuilder<LoadingBloc, LoadingState>(
+              builder: (context, state) {
+                final bool failed = state.status == LoadingStatus.failed;
+                return GestureDetector(
+                  onTap: failed ? () => Navigator.of(context).pop() : null,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 60),
+                    child: Text(
+                      failed
+                          ? '${state.error}\nTap to go back'
+                          : 'Connecting you...',
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.inter(
+                        fontSize: failed ? 32 : 46,
+                        fontWeight: failed ? FontWeight.w500 : FontWeight.w200,
+                        letterSpacing: failed ? 0 : 2,
+                        color: failed ? AppColors.red : AppColors.textDark,
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
           ),
         ],
