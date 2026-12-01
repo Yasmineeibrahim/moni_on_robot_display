@@ -30,35 +30,6 @@ class _CodeInputState extends State<CodeInput> {
     super.dispose();
   }
 
-  Widget slot(String char, bool active) {
-    return Container(
-      decoration: BoxDecoration(
-        border: active ? Border.all(color: AppColors.red, width: 2) : null,
-        borderRadius: BorderRadius.circular(18),
-      ),
-      padding: const EdgeInsets.only(bottom: 20),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Text(
-            char,
-            style: GoogleFonts.inter(
-              fontSize: 34,
-              fontWeight: FontWeight.w600,
-              height: 1.1,
-              color: AppColors.black,
-            ),
-          ),
-          Container(
-            width: 55,
-            height: 2,
-            color: active ? AppColors.red : AppColors.lineGrey,
-          ),
-        ],
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -83,7 +54,6 @@ class _CodeInputState extends State<CodeInput> {
               ),
             ),
           ),
-
           IgnorePointer(
             child: Container(
               decoration: BoxDecoration(
@@ -97,15 +67,40 @@ class _CodeInputState extends State<CodeInput> {
               valueListenable: controller,
               builder: (context, value, child) {
                 final String text = value.text;
-                final int activeIndex =
-                    text.length.clamp(0, widget.length - 1);
+                final int activeIndex = text.length.clamp(0, widget.length - 1);
                 return Row(
                   children: [
                     for (int i = 0; i < widget.length; i++)
                       Expanded(
-                        child: slot(
-                          i < text.length ? text[i] : '',
-                          i == activeIndex,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            border: i == activeIndex
+                                ? Border.all(color: AppColors.red, width: 2)
+                                : null,
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          padding: const EdgeInsets.only(bottom: 20),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Text(
+                                i < text.length ? text[i] : '',
+                                style: GoogleFonts.inter(
+                                  fontSize: 34,
+                                  fontWeight: FontWeight.w600,
+                                  height: 1.1,
+                                  color: AppColors.black,
+                                ),
+                              ),
+                              Container(
+                                width: 55,
+                                height: 2,
+                                color: i == activeIndex
+                                    ? AppColors.red
+                                    : AppColors.lineGrey,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                   ],

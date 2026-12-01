@@ -25,54 +25,13 @@ class _LoadingRingsState extends State<LoadingRings>
   // full turns each ring makes in one 6 s loop (whole numbers keep the
   // loop seamless) and where each ring's arcs start
   static const List<int> turns = [1, 2, 3]; // outer, middle, inner
+  static const List<double> diameters = [600, 460, 330];
   static const List<double> phases = [0, pi / 3, 2 * pi / 3];
 
   @override
   void dispose() {
     controller.dispose();
     super.dispose();
-  }
-
-  // one frosted glass circle with its red loading arcs
-  Widget glassRing(double diameter, double scale, double rotation) {
-    return Transform.scale(
-      scale: scale,
-      child: SizedBox(
-        width: diameter,
-        height: diameter,
-        child: Stack(
-          children: [
-            ClipOval(
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-                child: Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        AppColors.white.withValues(alpha: 0.55),
-                        AppColors.white.withValues(alpha: 0.15),
-                        AppColors.white.withValues(alpha: 0.40),
-                      ],
-                    ),
-                    border: Border.all(
-                      color: AppColors.white.withValues(alpha: 0.8),
-                      width: 1.5,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            CustomPaint(
-              size: Size.square(diameter),
-              painter: RedArcsPainter(rotation: rotation),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 
   @override
@@ -95,9 +54,48 @@ class _LoadingRingsState extends State<LoadingRings>
               children: [
                 // colour behind the glass so the blur is visible
                 Image.asset('lib/assets/red-glow.png', width: 620),
-                glassRing(600, scale, rotation(0)),
-                glassRing(460, scale, rotation(1)),
-                glassRing(330, scale, rotation(2)),
+                // frosted glass circles with their red loading arcs
+                for (int i = 0; i < diameters.length; i++)
+                  Transform.scale(
+                    scale: scale,
+                    child: SizedBox(
+                      width: diameters[i],
+                      height: diameters[i],
+                      child: Stack(
+                        children: [
+                          ClipOval(
+                            child: BackdropFilter(
+                              filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                    colors: [
+                                      AppColors.white.withValues(alpha: 0.55),
+                                      AppColors.white.withValues(alpha: 0.15),
+                                      AppColors.white.withValues(alpha: 0.40),
+                                    ],
+                                  ),
+                                  border: Border.all(
+                                    color: AppColors.white.withValues(
+                                      alpha: 0.8,
+                                    ),
+                                    width: 1.5,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          CustomPaint(
+                            size: Size.square(diameters[i]),
+                            painter: RedArcsPainter(rotation: rotation(i)),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 child!,
               ],
             );

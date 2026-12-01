@@ -29,83 +29,6 @@ class _ConnectScreenState extends State<ConnectScreen> {
     );
   }
 
-  Widget design() {
-    return SizedBox(
-      width: ConnectScreen.designWidth,
-      height: ConnectScreen.designHeight,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Positioned(
-            top: 37,
-            left: -286,
-            right: -314,
-            child: Text(
-              'CONNECT',
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              softWrap: false,
-              style: GoogleFonts.inter(
-                fontSize: 204,
-                fontWeight: FontWeight.w900,
-                height: 1,
-                letterSpacing: -5,
-                color: AppColors.black.withValues(alpha: 0.6),
-              ),
-            ),
-          ),
-
-          Positioned(
-            left: -490,
-            top: 177,
-            width: 1163,
-            child: Image.asset('lib/assets/connect-image-2.png'),
-          ),
-
-          const Positioned(left: 436, top: 425, child: RobotIdTag()),
-
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 22,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'Enter Your Robot Number',
-                  style: GoogleFonts.inter(
-                    fontSize: 50,
-                    fontWeight: FontWeight.w800,
-                    height: 1.2,
-                    color: AppColors.black,
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 12, bottom: 40),
-                  child: Text(
-                    'Enter the ID number located at the back of the robot',
-                    style: GoogleFonts.inter(
-                      fontSize: 26,
-                      fontWeight: FontWeight.w300,
-                      height: 1.2,
-                      color: AppColors.textDark,
-                    ),
-                  ),
-                ),
-                CodeInput(
-                  length: ConnectScreen.idLength,
-                  onChanged: (value) => setState(() => robotId = value),
-                ),
-                const SizedBox(height: 77),
-                RedButton(text: 'Connect →', width: 378, onTap: connect),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final double keyboard = MediaQuery.viewInsetsOf(context).bottom;
@@ -138,11 +61,86 @@ class _ConnectScreenState extends State<ConnectScreen> {
                   ),
                 ),
               ),
-
               SafeArea(
                 child: FittedBox(
                   fit: BoxFit.contain,
-                  child: design(),
+                  child: SizedBox(
+                    width: ConnectScreen.designWidth,
+                    height: ConnectScreen.designHeight,
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Positioned(
+                          top: 37,
+                          left: -286,
+                          right: -314,
+                          child: Text(
+                            'CONNECT',
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            softWrap: false,
+                            style: GoogleFonts.inter(
+                              fontSize: 204,
+                              fontWeight: FontWeight.w900,
+                              height: 1,
+                              letterSpacing: -5,
+                              color: AppColors.black.withValues(alpha: 0.6),
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          left: -490,
+                          top: 177,
+                          width: 1163,
+                          child: Image.asset('lib/assets/connect-image-2.png'),
+                        ),
+                        const Positioned(
+                            left: 436, top: 425, child: RobotIdTag()),
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: 22,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'Enter Your Robot Number',
+                                style: GoogleFonts.inter(
+                                  fontSize: 50,
+                                  fontWeight: FontWeight.w800,
+                                  height: 1.2,
+                                  color: AppColors.black,
+                                ),
+                              ),
+                              Padding(
+                                padding:
+                                    const EdgeInsets.only(top: 12, bottom: 40),
+                                child: Text(
+                                  'Enter the ID number located at the back of the robot',
+                                  style: GoogleFonts.inter(
+                                    fontSize: 26,
+                                    fontWeight: FontWeight.w300,
+                                    height: 1.2,
+                                    color: AppColors.textDark,
+                                  ),
+                                ),
+                              ),
+                              CodeInput(
+                                length: ConnectScreen.idLength,
+                                onChanged: (value) =>
+                                    setState(() => robotId = value),
+                              ),
+                              const SizedBox(height: 77),
+                              RedButton(
+                                  text: 'Connect →',
+                                  width: 378,
+                                  onTap: connect),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ],

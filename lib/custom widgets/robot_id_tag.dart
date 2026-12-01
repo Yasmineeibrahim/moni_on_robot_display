@@ -62,53 +62,6 @@ class _RobotIdTagState extends State<RobotIdTag> with TickerProviderStateMixin {
     return decodeChars[Random(frame * 31 + index).nextInt(decodeChars.length)];
   }
 
-  Widget buildBubble(double t, double flash) {
-    final double appear = phase(t, 0.45, 0.7, Curves.easeOutBack);
-    final TextStyle style = GoogleFonts.inter(
-      fontSize: 20,
-      fontWeight: FontWeight.w600,
-      color: AppColors.black,
-    );
-
-    return Opacity(
-      opacity: phase(t, 0.45, 0.6),
-      child: Transform.scale(
-        scale: 0.8 + 0.2 * appear,
-        alignment: Alignment.bottomLeft,
-        child: Container(
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: const Color(0xFFFFEDEC),
-            border: Border.all(color: const Color(0xFFFD4B50), width: 2),
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.red.withValues(alpha: 0.4 + 0.3 * flash),
-                blurRadius: 14 + 8 * flash,
-                spreadRadius: 1,
-              ),
-            ],
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('Robot ID: #', style: style),
-              for (int i = 0; i < widget.id.length; i++)
-                SizedBox(
-                  width: 14,
-                  child: Text(
-                    idChar(i, t),
-                    textAlign: TextAlign.center,
-                    style: style,
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return RepaintBoundary(
@@ -136,12 +89,68 @@ class _RobotIdTagState extends State<RobotIdTag> with TickerProviderStateMixin {
                   size: const Size(RobotIdTag.width, RobotIdTag.height),
                   painter: _TagPainter(
                     beam: phase(t, 0.2, 0.55),
-                    labelGlow: phase(t, 0, 0.3) * (0.6 + 0.4 * (scan == null ? 0 : sin(scan * pi))),
+                    labelGlow: phase(t, 0, 0.3) *
+                        (0.6 + 0.4 * (scan == null ? 0 : sin(scan * pi))),
                     scan: scan,
                     pulse: pulse,
                   ),
                 ),
-                Positioned.fromRect(rect: bubble, child: buildBubble(t, flash)),
+                Positioned.fromRect(
+                  rect: bubble,
+                  child: Opacity(
+                    opacity: phase(t, 0.45, 0.6),
+                    child: Transform.scale(
+                      scale:
+                          0.8 + 0.2 * phase(t, 0.45, 0.7, Curves.easeOutBack),
+                      alignment: Alignment.bottomLeft,
+                      child: Container(
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFEDEC),
+                          border: Border.all(
+                            color: const Color(0xFFFD4B50),
+                            width: 2,
+                          ),
+                          borderRadius: BorderRadius.circular(12),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.red
+                                  .withValues(alpha: 0.4 + 0.3 * flash),
+                              blurRadius: 14 + 8 * flash,
+                              spreadRadius: 1,
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'Robot ID: #',
+                              style: GoogleFonts.inter(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.black,
+                              ),
+                            ),
+                            for (int i = 0; i < widget.id.length; i++)
+                              SizedBox(
+                                width: 14,
+                                child: Text(
+                                  idChar(i, t),
+                                  textAlign: TextAlign.center,
+                                  style: GoogleFonts.inter(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.black,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ],
             );
           },

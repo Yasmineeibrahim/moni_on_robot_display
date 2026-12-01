@@ -23,22 +23,18 @@ class StartScreen extends StatelessWidget {
               fit: BoxFit.fitWidth,
             ),
           ),
-
           const Padding(
             padding: EdgeInsets.only(left: 300, top: 100),
             child: LidarRings(),
           ),
-
           Padding(
             padding: const EdgeInsets.only(top: 10),
             child: Image.asset('lib/assets/robot-image-3.png', width: 808),
           ),
-
           const Padding(
             padding: EdgeInsets.only(left: 100, top: 80),
             child: LiveGauge(),
           ),
-
           Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [

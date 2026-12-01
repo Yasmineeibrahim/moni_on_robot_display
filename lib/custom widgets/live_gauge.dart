@@ -33,49 +33,9 @@ class _LiveGaugeState extends State<LiveGauge>
 
   double rad(double degrees) => degrees * pi / 180;
 
-  Widget atAngle(double angle, double radius, Widget child) {
-    return Transform.rotate(
-      angle: rad(angle),
-      child: SizedBox(
-        width: LiveGauge.size,
-        height: LiveGauge.size,
-        child: Padding(
-          padding: EdgeInsets.only(left: LiveGauge.size / 2 + radius),
-          child: Align(alignment: Alignment.centerLeft, child: child),
-        ),
-      ),
-    );
-  }
-
   double scanLight(double distance) {
     if (distance.abs() >= 3) return 0;
     return 0.5 + 0.5 * cos(distance / 3 * pi);
-  }
-
-  Widget neonTick(double length, double thickness, double brightness) {
-    return Opacity(
-      opacity: brightness,
-      child: Container(
-        width: length,
-        height: thickness,
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          border: Border.all(color: AppColors.red, width: thickness * 0.32),
-          borderRadius: BorderRadius.circular(thickness / 2),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.red,
-              blurRadius: 5,
-              spreadRadius: 1,
-            ),
-            BoxShadow(
-              color: AppColors.red.withValues(alpha: 0.6),
-              blurRadius: 14,
-            ),
-          ],
-        ),
-      ),
-    );
   }
 
   @override
@@ -84,13 +44,26 @@ class _LiveGaugeState extends State<LiveGauge>
       child: AnimatedBuilder(
         animation: controller,
         builder: (context, child) {
-          final double wave =
-              controller.value * 2 * pi;
+          final double wave = controller.value * 2 * pi;
 
           final double sway = 1 * sin(wave);
           final double needle = lastAngle + 5 * sin(wave) + 1.5 * sin(wave * 3);
           final double glow = 0.75 + 0.25 * sin(wave * 2);
           final double scan = controller.value * (tickCount + 8) - 4;
+
+          // (angle, radius, length, thickness, brightness) of every tick
+          final List<(double, double, double, double, double)> ticks = [
+            for (int i = 0; i < tickCount; i++)
+              (
+                firstAngle + (lastAngle - firstAngle) * i / (tickCount - 1),
+                tickRadius,
+                i % 6 == 0 ? 40 : 28,
+                i % 6 == 0 ? 13 : 10,
+                0.75 + 0.25 * scanLight(i - scan),
+              ),
+            (needle + 4.5, tickRadius, 18, 8, 1),
+            (needle + 0.5, arcRadius - 42, 22, 10, 1),
+          ];
 
           return Transform.rotate(
             angle: rad(sway),
@@ -103,21 +76,50 @@ class _LiveGaugeState extends State<LiveGauge>
                     size: const Size(LiveGauge.size, LiveGauge.size),
                     painter: _ArcPainter(radius: arcRadius, glow: glow),
                   ),
-
-                  for (int i = 0; i < tickCount; i++)
-                    atAngle(
-                      firstAngle +
-                          (lastAngle - firstAngle) * i / (tickCount - 1),
-                      tickRadius,
-                      neonTick(
-                        i % 6 == 0 ? 40 : 28,
-                        i % 6 == 0 ? 13 : 10,
-                        0.75 + 0.25 * scanLight(i - scan),
+                  for (final tick in ticks)
+                    Transform.rotate(
+                      angle: rad(tick.$1),
+                      child: SizedBox(
+                        width: LiveGauge.size,
+                        height: LiveGauge.size,
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            left: LiveGauge.size / 2 + tick.$2,
+                          ),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Opacity(
+                              opacity: tick.$5,
+                              child: Container(
+                                width: tick.$3,
+                                height: tick.$4,
+                                decoration: BoxDecoration(
+                                  color: AppColors.white,
+                                  border: Border.all(
+                                    color: AppColors.red,
+                                    width: tick.$4 * 0.32,
+                                  ),
+                                  borderRadius:
+                                      BorderRadius.circular(tick.$4 / 2),
+                                  boxShadow: [
+                                    const BoxShadow(
+                                      color: AppColors.red,
+                                      blurRadius: 5,
+                                      spreadRadius: 1,
+                                    ),
+                                    BoxShadow(
+                                      color:
+                                          AppColors.red.withValues(alpha: 0.6),
+                                      blurRadius: 14,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-
-                  atAngle(needle + 4.5, tickRadius, neonTick(18, 8, 1)),
-                  atAngle(needle + 0.5, arcRadius - 42, neonTick(22, 10, 1)),
                 ],
               ),
             ),
