@@ -1,33 +1,41 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/code_input.dart';
 import 'package:moni_on_robot_display/custom widgets/red_button.dart';
 import 'package:moni_on_robot_display/custom widgets/robot_id_tag.dart';
+import 'package:moni_on_robot_display/onboarding and connection/cubits/connect_bloc.dart';
+import 'package:moni_on_robot_display/onboarding and connection/cubits/connect_event.dart';
+import 'package:moni_on_robot_display/onboarding and connection/cubits/connect_state.dart';
 import 'package:moni_on_robot_display/onboarding and connection/screens/loading_screen.dart';
 
-class ConnectScreen extends StatefulWidget {
+class ConnectScreen extends StatelessWidget {
   const ConnectScreen({super.key});
-
-  static const int idLength = 5;
 
   static const double designWidth = 834;
   static const double designHeight = 1194;
 
   @override
-  State<ConnectScreen> createState() => _ConnectScreenState();
-}
-
-class _ConnectScreenState extends State<ConnectScreen> {
-  String robotId = '';
-
-  void connect() {
-    if (robotId.length < ConnectScreen.idLength) return;
-    FocusScope.of(context).unfocus();
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (context) => const LoadingScreen()),
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => ConnectBloc(),
+      child: BlocListener<ConnectBloc, ConnectState>(
+        listenWhen: (_, current) => current.status == ConnectStatus.connected,
+        listener: (context, state) {
+          FocusScope.of(context).unfocus();
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (context) => const LoadingScreen()),
+          );
+        },
+        child: const _ConnectView(),
+      ),
     );
   }
+}
+
+class _ConnectView extends StatelessWidget {
+  const _ConnectView();
 
   @override
   Widget build(BuildContext context) {
@@ -126,15 +134,18 @@ class _ConnectScreenState extends State<ConnectScreen> {
                                 ),
                               ),
                               CodeInput(
-                                length: ConnectScreen.idLength,
-                                onChanged: (value) =>
-                                    setState(() => robotId = value),
+                                length: ConnectState.idLength,
+                                onChanged: (id) => context
+                                    .read<ConnectBloc>()
+                                    .add(ConnectIdChanged(id)),
                               ),
                               const SizedBox(height: 77),
                               RedButton(
                                   text: 'Connect →',
                                   width: 378,
-                                  onTap: connect),
+                                  onTap: () => context
+                                      .read<ConnectBloc>()
+                                      .add(const ConnectSubmitted())),
                             ],
                           ),
                         ),

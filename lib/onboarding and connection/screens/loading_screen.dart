@@ -1,37 +1,36 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/loading.dart';
+import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_bloc.dart';
+import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_event.dart';
+import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_state.dart';
 import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
 
-class LoadingScreen extends StatefulWidget {
+class LoadingScreen extends StatelessWidget {
   const LoadingScreen({super.key});
 
   @override
-  State<LoadingScreen> createState() => _LoadingScreenState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => LoadingBloc()..add(const LoadingStarted()),
+      child: BlocListener<LoadingBloc, LoadingState>(
+        listener: (context, state) {
+          if (state != LoadingState.done) return;
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(
+                builder: (context) => const ScanningConfirmation()),
+          );
+        },
+        child: const _LoadingView(),
+      ),
+    );
+  }
 }
 
-class _LoadingScreenState extends State<LoadingScreen> {
-  Timer? timer;
-
-  @override
-  void initState() {
-    super.initState();
-    timer = Timer(const Duration(seconds: 4), () {
-      if (!mounted) return;
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => const ScanningConfirmation()),
-      );
-    });
-  }
-
-  @override
-  void dispose() {
-    timer?.cancel();
-    super.dispose();
-  }
+class _LoadingView extends StatelessWidget {
+  const _LoadingView();
 
   @override
   Widget build(BuildContext context) {
