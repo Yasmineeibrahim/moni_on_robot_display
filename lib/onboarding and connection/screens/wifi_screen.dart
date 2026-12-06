@@ -61,12 +61,12 @@ class _WifiView extends StatelessWidget {
                 top: 60,
                 left: -300,
                 right: -300,
-                child: BigTitle('WI-FI', fontSize: 204),
+                child: BigTitle('WI-FI', fontSize: 360),
               ),
               Positioned(
                 left: 60,
                 right: 60,
-                top: 330,
+                top: 400,
                 child: Column(
                   children: [
                     Text(

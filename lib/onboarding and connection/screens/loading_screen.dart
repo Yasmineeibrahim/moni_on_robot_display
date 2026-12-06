@@ -6,7 +6,7 @@ import 'package:moni_on_robot_display/custom widgets/loading.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_bloc.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_event.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_state.dart';
-import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
+import 'package:moni_on_robot_display/onboarding and connection/screens/successful_connect.dart';
 import 'package:moni_on_robot_display/services/robot_ble_service.dart';
 
 class LoadingScreen extends StatelessWidget {
@@ -36,7 +36,7 @@ class LoadingScreen extends StatelessWidget {
           Navigator.of(context).pushReplacement(
             MaterialPageRoute(
               builder: (context) =>
-                  ScanningConfirmation(baseUrl: state.baseUrl),
+                  SuccessfulConnect(baseUrl: state.baseUrl),
             ),
           );
         },

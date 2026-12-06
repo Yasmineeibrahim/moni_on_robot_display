@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:moni_on_robot_display/onboarding and connection/screens/successful_connect.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/onboarding and connection/screens/start_screen.dart';
@@ -25,7 +26,7 @@ class MainApp extends StatelessWidget {
       theme: ThemeData(
         textTheme: GoogleFonts.interTextTheme(),
       ),
-      home: const StartScreen(),
+      home: const SuccessfulConnect(baseUrl: ''),
     );
   }
 }
