@@ -6,6 +6,7 @@ import 'package:moni_on_robot_display/custom widgets/loading.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_bloc.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_event.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_state.dart';
+import 'package:moni_on_robot_display/onboarding and connection/screens/connect_failed.dart';
 import 'package:moni_on_robot_display/onboarding and connection/screens/successful_connect.dart';
 import 'package:moni_on_robot_display/services/robot_ble_service.dart';
 
@@ -30,16 +31,28 @@ class LoadingScreen extends StatelessWidget {
           ssid: ssid,
           password: password,
         )),
-      child: BlocListener<LoadingBloc, LoadingState>(
-        listenWhen: (_, current) => current.status == LoadingStatus.done,
-        listener: (context, state) {
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(
-              builder: (context) =>
-                  SuccessfulConnect(baseUrl: state.baseUrl),
-            ),
-          );
-        },
+      child: MultiBlocListener(
+        listeners: [
+          BlocListener<LoadingBloc, LoadingState>(
+            listenWhen: (_, current) => current.status == LoadingStatus.done,
+            listener: (context, state) {
+              Navigator.of(context).pushReplacement(
+                MaterialPageRoute(
+                  builder: (context) =>
+                      SuccessfulConnect(baseUrl: state.baseUrl),
+                ),
+              );
+            },
+          ),
+          BlocListener<LoadingBloc, LoadingState>(
+            listenWhen: (_, current) => current.status == LoadingStatus.failed,
+            listener: (context, state) {
+              Navigator.of(context).pushReplacement(
+                MaterialPageRoute(builder: (context) => const ConnectFailed()),
+              );
+            },
+          ),
+        ],
         child: const _LoadingView(),
       ),
     );
@@ -114,28 +127,18 @@ class _LoadingView extends StatelessWidget {
             top: 1000,
             left: 0,
             right: 0,
-            child: BlocBuilder<LoadingBloc, LoadingState>(
-              builder: (context, state) {
-                final bool failed = state.status == LoadingStatus.failed;
-                return GestureDetector(
-                  onTap: failed ? () => Navigator.of(context).pop() : null,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 60),
-                    child: Text(
-                      failed
-                          ? '${state.error}\nTap to go back'
-                          : 'Connecting you...',
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.inter(
-                        fontSize: failed ? 32 : 46,
-                        fontWeight: failed ? FontWeight.w500 : FontWeight.w200,
-                        letterSpacing: failed ? 0 : 2,
-                        color: failed ? AppColors.red : AppColors.textDark,
-                      ),
-                    ),
-                  ),
-                );
-              },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 60),
+              child: Text(
+                'Connecting you...',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.inter(
+                  fontSize: 46,
+                  fontWeight: FontWeight.w200,
+                  letterSpacing: 2,
+                  color: AppColors.textDark,
+                ),
+              ),
             ),
           ),
         ],
