@@ -6,10 +6,28 @@ import 'package:moni_on_robot_display/custom widgets/red_button.dart';
 import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
 
 /// Shown once the robot has joined the Wi-Fi and is reachable.
-class SuccessfulConnect extends StatelessWidget {
+class SuccessfulConnect extends StatefulWidget {
   final String baseUrl;
 
   const SuccessfulConnect({super.key, required this.baseUrl});
+
+  @override
+  State<SuccessfulConnect> createState() => _SuccessfulConnectState();
+}
+
+class _SuccessfulConnectState extends State<SuccessfulConnect>
+    with SingleTickerProviderStateMixin {
+  // draws the circle, then writes the tick, holds, and loops
+  late final AnimationController draw = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 3000),
+  )..repeat();
+
+  @override
+  void dispose() {
+    draw.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -64,20 +82,14 @@ class SuccessfulConnect extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          SizedBox(
-                            width: 115,
-                            height: 70,
-                            child: OverflowBox(
-                              maxWidth: 115,
-                              maxHeight: 115,
-                              child: Stack(
-                                alignment: Alignment.center,
-                                children: [
-                                  Image.asset('lib/assets/Ellipse 13.png',
-                                      width: 115),
-                                  Image.asset('lib/assets/image 3.png',
-                                      width: 28),
-                                ],
+                          Padding(
+                            padding: const EdgeInsets.only(right: 16, top: 6),
+                            child: AnimatedBuilder(
+                              animation: draw,
+                              builder: (context, _) => CustomPaint(
+                                size: const Size.square(56),
+                                painter: _CheckPainter(
+                                    (draw.value * 3000 / 1600).clamp(0.0, 1.0)),
                               ),
                             ),
                           ),
@@ -132,7 +144,7 @@ class SuccessfulConnect extends StatelessWidget {
                       onTap: () => Navigator.of(context).pushReplacement(
                         MaterialPageRoute(
                           builder: (context) =>
-                              ScanningConfirmation(baseUrl: baseUrl),
+                              ScanningConfirmation(baseUrl: widget.baseUrl),
                         ),
                       ),
                     ),
@@ -145,4 +157,63 @@ class SuccessfulConnect extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A red circle that draws itself (first 55% of [t]), then a tick that is
+/// written inside it.
+class _CheckPainter extends CustomPainter {
+  final double t;
+
+  _CheckPainter(this.t);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double circleT = Curves.easeInOut.transform((t / 0.55).clamp(0, 1));
+    final double tickT =
+        Curves.easeOut.transform(((t - 0.6) / 0.4).clamp(0, 1));
+
+    final Rect rect = Offset.zero & size;
+    final Path circle = Path()..addArc(rect.deflate(2), -1.5708, 6.28318);
+
+    // soft fill + glow fade in with the circle
+    canvas.drawCircle(
+      rect.center,
+      size.width / 2 - 2,
+      Paint()
+        ..color = const Color(0xFFE3141B).withValues(alpha: 0.25 * circleT),
+    );
+    canvas.drawCircle(
+      rect.center,
+      size.width / 2,
+      Paint()
+        ..color = const Color(0xFFE3141B).withValues(alpha: 0.3 * circleT)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
+    );
+
+    final Paint ring = Paint()
+      ..color = const Color(0xFFE3141B)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round;
+    for (final m in circle.computeMetrics()) {
+      canvas.drawPath(m.extractPath(0, m.length * circleT), ring);
+    }
+
+    final Path tick = Path()
+      ..moveTo(size.width * 0.28, size.height * 0.52)
+      ..lineTo(size.width * 0.44, size.height * 0.68)
+      ..lineTo(size.width * 0.73, size.height * 0.35);
+    final Paint tickPaint = Paint()
+      ..color = const Color(0xFFE3141B)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    for (final m in tick.computeMetrics()) {
+      canvas.drawPath(m.extractPath(0, m.length * tickT), tickPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CheckPainter old) => old.t != t;
 }
