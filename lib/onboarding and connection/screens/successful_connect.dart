@@ -265,15 +265,65 @@ class _SignalRingsPainter extends CustomPainter {
 
       final Rect r = Rect.fromLTWH(centerX - w / 2, bottomY - h, w, h);
 
-      // glassy pink fill, stronger towards the rim
+      // thickness of the glass slab, a bit more for bigger (closer) rings
+      final double depth = 10 + 10 * grow;
+      final Rect low = r.shift(Offset(0, depth));
+
+      // soft shadow cast on the floor under the ring
+      canvas.drawOval(
+        low.shift(Offset(0, depth * 0.8)),
+        Paint()
+          ..color = const Color(0xFF3A0508).withValues(alpha: 0.10 * alpha)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14),
+      );
+
+      // side wall: the lower rim joined to the upper rim
+      // only the crescent visible below the top face (no overlap with it)
+      final Path slab = Path.combine(
+        PathOperation.union,
+        Path.combine(
+          PathOperation.union,
+          Path()..addOval(r),
+          Path()..addOval(low),
+        ),
+        Path()
+          ..addRect(
+            Rect.fromLTRB(r.left, r.center.dy, r.right, low.center.dy),
+          ),
+      );
+      final Path side =
+          Path.combine(PathOperation.difference, slab, Path()..addOval(r));
+      canvas.drawPath(
+        side,
+        Paint()
+          ..shader = LinearGradient(
+            colors: [
+              const Color(0xFFB30F15).withValues(alpha: 0.55 * alpha),
+              red.withValues(alpha: 0.30 * alpha),
+              const Color(0xFFB30F15).withValues(alpha: 0.55 * alpha),
+            ],
+          ).createShader(low),
+      );
+      // lower rim line
+      canvas.drawOval(
+        low,
+        Paint()
+          ..color = red.withValues(alpha: 0.55 * alpha)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5,
+      );
+
+      // glassy pink top face, stronger towards the rim
       canvas.drawOval(
         r,
         Paint()
           ..shader = RadialGradient(
             colors: [
-              red.withValues(alpha: 0.02 * alpha),
-              red.withValues(alpha: 0.22 * alpha),
+              Colors.white.withValues(alpha: 0.35 * alpha),
+              red.withValues(alpha: 0.06 * alpha),
+              red.withValues(alpha: 0.26 * alpha),
             ],
+            stops: const [0, 0.55, 1],
           ).createShader(r),
       );
       // blurred glow
@@ -292,6 +342,18 @@ class _SignalRingsPainter extends CustomPainter {
           ..color = red.withValues(alpha: 0.9 * alpha)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2,
+      );
+      // white highlight on the upper-left of the rim
+      canvas.drawArc(
+        r.deflate(3),
+        3.14159 * 0.95,
+        3.14159 * 0.6,
+        false,
+        Paint()
+          ..color = Colors.white.withValues(alpha: 0.85 * alpha)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5
+          ..strokeCap = StrokeCap.round,
       );
     }
   }
