@@ -16,15 +16,22 @@ class SuccessfulConnect extends StatefulWidget {
 }
 
 class _SuccessfulConnectState extends State<SuccessfulConnect>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   // draws the circle, then writes the tick, holds, and loops
   late final AnimationController draw = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 3000),
   )..repeat();
 
+  // drives the signal rings sent out from the lidar
+  late final AnimationController signal = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 4),
+  )..repeat();
+
   @override
   void dispose() {
+    signal.dispose();
     draw.dispose();
     super.dispose();
   }
@@ -65,12 +72,22 @@ class _SuccessfulConnectState extends State<SuccessfulConnect>
                   width: 780,
                   child: Image.asset('lib/assets/image 1.png'),
                 ),
-                // signal rings over the robot's sensor
+                // live signal rings sent out from the lidar
                 Positioned(
-                  left: 97,
-                  top: 103,
-                  width: 800,
-                  child: Image.asset('lib/assets/image 2.png'),
+                  left: 0,
+                  top: 0,
+                  width: 834,
+                  height: 560,
+                  child: IgnorePointer(
+                    child: RepaintBoundary(
+                      child: AnimatedBuilder(
+                        animation: signal,
+                        builder: (context, _) => CustomPaint(
+                          painter: _SignalRingsPainter(signal.value),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
                 // title
                 Positioned(
@@ -216,4 +233,69 @@ class _CheckPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_CheckPainter old) => old.t != t;
+}
+
+/// Flat glass rings that grow out of the lidar one after another, fading in
+/// at the start and out as they reach the edge. Their bottoms stay near the
+/// lidar so they look like they sit on the same 3D plane.
+class _SignalRingsPainter extends CustomPainter {
+  final double t;
+
+  _SignalRingsPainter(this.t);
+
+  static const int count = 4;
+  static const double centerX = 545;
+  static const double bottomY = 500; // lidar top, where the rings start
+  static const double minWidth = 300;
+  static const double maxWidth = 900;
+  static const double flatten = 0.47; // height / width (perspective)
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const Color red = Color(0xFFE3141B);
+
+    for (int i = 0; i < count; i++) {
+      final double p = (t + i / count) % 1;
+      final double grow = Curves.easeOut.transform(p);
+      final double w = minWidth + (maxWidth - minWidth) * grow;
+      final double h = w * flatten;
+      // quick fade in, long fade out
+      final double alpha =
+          (p < 0.12 ? p / 0.12 : 1 - (p - 0.12) / 0.88).clamp(0.0, 1.0);
+
+      final Rect r = Rect.fromLTWH(centerX - w / 2, bottomY - h, w, h);
+
+      // glassy pink fill, stronger towards the rim
+      canvas.drawOval(
+        r,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              red.withValues(alpha: 0.02 * alpha),
+              red.withValues(alpha: 0.22 * alpha),
+            ],
+          ).createShader(r),
+      );
+      // blurred glow
+      canvas.drawOval(
+        r,
+        Paint()
+          ..color = red.withValues(alpha: 0.35 * alpha)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 8
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
+      );
+      // thin crisp rim
+      canvas.drawOval(
+        r,
+        Paint()
+          ..color = red.withValues(alpha: 0.9 * alpha)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SignalRingsPainter old) => old.t != t;
 }
