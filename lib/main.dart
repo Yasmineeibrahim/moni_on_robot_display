@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/onboarding and connection/screens/start_screen.dart';
+import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
 
 void main() {
   GoogleFonts.config.allowRuntimeFetching = false;
@@ -25,7 +26,7 @@ class MainApp extends StatelessWidget {
       theme: ThemeData(
         textTheme: GoogleFonts.interTextTheme(),
       ),
-      home: const StartScreen(),
+      home: const ScanningConfirmation(baseUrl: String.fromEnvironment('BASE_URL'),),
     );
   }
 }

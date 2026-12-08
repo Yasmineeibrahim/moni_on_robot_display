@@ -4,14 +4,18 @@ import 'package:moni_on_robot_display/app_colors.dart';
 
 /// Round white status chip with an icon and an optional small label.
 class TopBarChip extends StatelessWidget {
-  final String asset;
+  final String? asset;
+
+  /// Used instead of [asset] when the icon is not an image.
+  final Widget? iconWidget;
   final String? label;
   final double iconSize;
   final VoidCallback? onTap;
 
   const TopBarChip({
     super.key,
-    required this.asset,
+    this.asset,
+    this.iconWidget,
     this.label,
     this.iconSize = 36,
     this.onTap,
@@ -42,7 +46,8 @@ class TopBarChip extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(asset, width: iconSize, height: iconSize),
+            iconWidget ??
+                Image.asset(asset!, width: iconSize, height: iconSize),
             if (label != null)
               Text(
                 label!,
