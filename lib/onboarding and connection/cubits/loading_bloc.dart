@@ -3,6 +3,7 @@ import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_e
 import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_state.dart';
 import 'package:moni_on_robot_display/scanning/services/robot_service.dart';
 import 'package:moni_on_robot_display/services/robot_ble_service.dart';
+import 'package:moni_on_robot_display/services/robot_ble_exception.dart';
 
 /// Gives the robot its Wi-Fi over Bluetooth and learns the robot's address.
 class LoadingBloc extends Bloc<LoadingEvent, LoadingState> {

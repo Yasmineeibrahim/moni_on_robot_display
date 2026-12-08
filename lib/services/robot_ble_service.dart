@@ -2,15 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
-
-class RobotBleException implements Exception {
-  final String message;
-
-  const RobotBleException(this.message);
-
-  @override
-  String toString() => message;
-}
+import 'package:moni_on_robot_display/services/robot_ble_exception.dart';
 
 /// Sets up the robot's Wi-Fi over Bluetooth Low Energy.
 ///

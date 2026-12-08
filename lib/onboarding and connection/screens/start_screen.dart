@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/borderd_button.dart';
-import 'package:moni_on_robot_display/custom widgets/lidar_rings.dart';
-import 'package:moni_on_robot_display/custom widgets/live_gauge.dart';
+import 'package:moni_on_robot_display/custom widgets/lidar_rings/widget/lidar_rings.dart';
+import 'package:moni_on_robot_display/custom widgets/live_gauge/widget/live_gauge.dart';
 import 'package:moni_on_robot_display/onboarding and connection/screens/connect_screen.dart';
 
 class StartScreen extends StatelessWidget {

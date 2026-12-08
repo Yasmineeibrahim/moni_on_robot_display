@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-
 class BigTitle extends StatelessWidget {
   final String text;
   final double fontSize;

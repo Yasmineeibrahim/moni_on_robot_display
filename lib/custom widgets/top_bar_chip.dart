@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// Round white status chip with an icon and an optional small label.
 class TopBarChip extends StatelessWidget {
   final String? asset;
 
-  /// Used instead of [asset] when the icon is not an image.
   final Widget? iconWidget;
   final String? label;
   final double iconSize;

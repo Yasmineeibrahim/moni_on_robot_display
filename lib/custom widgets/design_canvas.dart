@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 class DesignCanvas extends StatelessWidget {
   final double width;
   final double height;

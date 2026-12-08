@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:moni_on_robot_display/app_colors.dart';
+import 'package:moni_on_robot_display/custom widgets/top_bar/cubit/top_bar_cubit.dart';
+import 'package:moni_on_robot_display/custom widgets/top_bar/cubit/top_bar_state.dart';
+import 'package:moni_on_robot_display/custom widgets/top_bar_chip.dart';
+
+class TopBar extends StatelessWidget {
+  final String batteryText;
+  final String robotText;
+  final VoidCallback? onProfileTap;
+  final VoidCallback? onSettingsTap;
+
+  const TopBar({
+    super.key,
+    this.batteryText = '93%',
+    this.robotText = '100%',
+    this.onProfileTap,
+    this.onSettingsTap,
+  });
+
+  static const double gap = 16;
+  static const double step = TopBarChip.size + gap;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Widget> chips = [
+      const TopBarChip(asset: 'lib/assets/image 22.png', iconSize: 44),
+      TopBarChip(
+        asset: 'lib/assets/image 23.png',
+        label: batteryText,
+        iconSize: 34,
+      ),
+      TopBarChip(
+        asset: 'lib/assets/image 24.png',
+        label: robotText,
+        iconSize: 34,
+      ),
+      const TopBarChip(asset: 'lib/assets/image 25.png', iconSize: 38),
+    ];
+
+    return BlocProvider(
+      create: (_) => TopBarCubit(),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 28),
+        child: Row(
+          children: [
+            BlocBuilder<TopBarCubit, TopBarState>(
+              builder: (context, state) {
+                return SizedBox(
+                  width: TopBarChip.size + step * chips.length,
+                  height: TopBarChip.size,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      // chips slide out from under the toggle, one after another
+                      for (int i = 0; i < chips.length; i++)
+                        Positioned(
+                          left: step * (i + 1) * state.chipProgress(i),
+                          top: 0,
+                          child: IgnorePointer(
+                            ignoring: !state.open,
+                            child: Opacity(
+                              opacity: state.chipProgress(i).clamp(0.0, 1.0),
+                              child: chips[i],
+                            ),
+                          ),
+                        ),
+                      // the toggle icon, always on top
+                      Positioned(
+                        left: 0,
+                        top: 0,
+                        child: GestureDetector(
+                          onTap: context.read<TopBarCubit>().toggle,
+                          child: TopBarChip(
+                            iconWidget: AnimatedIcon(
+                              icon: AnimatedIcons.menu_close,
+                              progress: AlwaysStoppedAnimation(state.value),
+                              size: 38,
+                              color: AppColors.black,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+            const Spacer(),
+            TopBarChip(
+              asset: 'lib/assets/image 55.png',
+              iconSize: 38,
+              onTap: onProfileTap,
+            ),
+            const SizedBox(width: 6),
+            TopBarChip(
+              asset: 'lib/assets/image 27.png',
+              iconSize: 34,
+              onTap: onSettingsTap,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

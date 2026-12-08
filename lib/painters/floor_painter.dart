@@ -2,59 +2,13 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
+import 'package:moni_on_robot_display/models/wall_box.dart';
 
-class FloorPlan3D extends StatefulWidget {
-  final bool wholeArea;
-
-  const FloorPlan3D({super.key, required this.wholeArea});
-
-  @override
-  State<FloorPlan3D> createState() => _FloorPlan3DState();
-}
-
-class _FloorPlan3DState extends State<FloorPlan3D>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController spin = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 24),
-  )..repeat();
-
-  @override
-  void dispose() {
-    spin.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(end: widget.wholeArea ? 1 : 0),
-        duration: const Duration(milliseconds: 600),
-        curve: Curves.easeInOut,
-        builder: (context, whole, _) => AnimatedBuilder(
-          animation: spin,
-          builder: (context, _) => CustomPaint(
-            size: Size.infinite,
-            painter: _FloorPainter(spin.value, whole),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Box {
-  final double x1, y1, x2, y2, height;
-
-  const _Box(this.x1, this.y1, this.x2, this.y2, this.height);
-}
-
-class _FloorPainter extends CustomPainter {
+class FloorPainter extends CustomPainter {
   final double t; // 0..1 turn
   final double whole; // 0 = two rooms, 1 = whole floor
 
-  _FloorPainter(this.t, this.whole);
+  FloorPainter(this.t, this.whole);
 
   static const double width = 420;
   static const double depth = 300;
@@ -65,12 +19,12 @@ class _FloorPainter extends CustomPainter {
   static const double sinTilt = 0.62;
   static final double cosTilt = sqrt(1 - sinTilt * sinTilt);
 
-  static List<_Box> _walls() {
-    final List<_Box> w = [];
-    void h(double x1, double x2, double y) =>
-        w.add(_Box(x1, y - wallThick / 2, x2, y + wallThick / 2, wallHeight));
-    void v(double y1, double y2, double x) =>
-        w.add(_Box(x - wallThick / 2, y1, x + wallThick / 2, y2, wallHeight));
+  static List<WallBox> _walls() {
+    final List<WallBox> w = [];
+    void h(double x1, double x2, double y) => w
+        .add(WallBox(x1, y - wallThick / 2, x2, y + wallThick / 2, wallHeight));
+    void v(double y1, double y2, double x) => w
+        .add(WallBox(x - wallThick / 2, y1, x + wallThick / 2, y2, wallHeight));
 
     // outer walls
     h(0, width, 0);
@@ -99,7 +53,7 @@ class _FloorPainter extends CustomPainter {
     return w;
   }
 
-  static final List<_Box> walls = _walls();
+  static final List<WallBox> walls = _walls();
 
   // the two rooms that are highlighted, as x1,y1,x2,y2
   static const List<Rect> rooms = [
@@ -209,13 +163,13 @@ class _FloorPainter extends CustomPainter {
     highlight(const Rect.fromLTRB(4, 4, width - 4, depth - 4), whole);
 
     // walls, far to near
-    final List<_Box> sorted = [...walls]..sort((a, b) {
+    final List<WallBox> sorted = [...walls]..sort((a, b) {
         final double da = rot((a.x1 + a.x2) / 2, (a.y1 + a.y2) / 2).dy;
         final double db = rot((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2).dy;
         return da.compareTo(db);
       });
 
-    for (final _Box b in sorted) {
+    for (final WallBox b in sorted) {
       final List<Offset> base = [
         Offset(b.x1, b.y1),
         Offset(b.x2, b.y1),
@@ -312,5 +266,5 @@ class _FloorPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_FloorPainter old) => old.t != t || old.whole != whole;
+  bool shouldRepaint(FloorPainter old) => old.t != t || old.whole != whole;
 }

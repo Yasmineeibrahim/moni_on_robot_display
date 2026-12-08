@@ -1,172 +1,15 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-class RobotIdTag extends StatefulWidget {
-  final String id;
-
-  const RobotIdTag({super.key, this.id = 'XXXX'});
-
-  static const double width = 360;
-  static const double height = 170;
-
-  @override
-  State<RobotIdTag> createState() => _RobotIdTagState();
-}
-
-class _RobotIdTagState extends State<RobotIdTag> with TickerProviderStateMixin {
-  static const Rect bubble = Rect.fromLTWH(123, 22, 215, 58);
-  static const String decodeChars = '0123456789ABCDEFHKMNPRSTUVWXYZ';
-
-  late final AnimationController intro = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1800),
-  );
-  late final AnimationController loop = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 3200),
-  );
-
-  @override
-  void initState() {
-    super.initState();
-    intro.addStatusListener((status) {
-      if (status == AnimationStatus.completed) loop.repeat();
-    });
-    intro.forward();
-  }
-
-  @override
-  void dispose() {
-    intro.dispose();
-    loop.dispose();
-    super.dispose();
-  }
-
-  double phase(double t, double start, double end,
-      [Curve curve = Curves.easeInOut]) {
-    return curve.transform(((t - start) / (end - start)).clamp(0.0, 1.0));
-  }
-
-  double bump(double t, double start, double end) {
-    if (t <= start || t >= end) return 0;
-    return sin((t - start) / (end - start) * pi);
-  }
-
-  String idChar(int index, double t) {
-    final double settleAt = 0.72 + 0.06 * index;
-    if (t >= settleAt) return widget.id[index];
-    final int frame = (t * 60).floor();
-    return decodeChars[Random(frame * 31 + index).nextInt(decodeChars.length)];
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: SizedBox(
-        width: RobotIdTag.width,
-        height: RobotIdTag.height,
-        child: AnimatedBuilder(
-          animation: Listenable.merge([intro, loop]),
-          builder: (context, child) {
-            final double t = intro.value;
-            final bool looping = intro.isCompleted;
-            final double s = loop.value;
-
-            final double? scan = !looping
-                ? (t < 0.35 ? phase(t, 0, 0.35) : null)
-                : (s < 0.4 ? phase(s, 0, 0.4) : null);
-            final double? pulse =
-                looping && s > 0.3 && s < 0.85 ? phase(s, 0.3, 0.85) : null;
-            final double flash = looping ? bump(s, 0.7, 1) : bump(t, 0.6, 1);
-
-            return Stack(
-              clipBehavior: Clip.none,
-              children: [
-                CustomPaint(
-                  size: const Size(RobotIdTag.width, RobotIdTag.height),
-                  painter: _TagPainter(
-                    beam: phase(t, 0.2, 0.55),
-                    labelGlow: phase(t, 0, 0.3) *
-                        (0.6 + 0.4 * (scan == null ? 0 : sin(scan * pi))),
-                    scan: scan,
-                    pulse: pulse,
-                  ),
-                ),
-                Positioned.fromRect(
-                  rect: bubble,
-                  child: Opacity(
-                    opacity: phase(t, 0.45, 0.6),
-                    child: Transform.scale(
-                      scale:
-                          0.8 + 0.2 * phase(t, 0.45, 0.7, Curves.easeOutBack),
-                      alignment: Alignment.bottomLeft,
-                      child: Container(
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFFEDEC),
-                          border: Border.all(
-                            color: const Color(0xFFFD4B50),
-                            width: 2,
-                          ),
-                          borderRadius: BorderRadius.circular(12),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.red
-                                  .withValues(alpha: 0.4 + 0.3 * flash),
-                              blurRadius: 14 + 8 * flash,
-                              spreadRadius: 1,
-                            ),
-                          ],
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              'Robot ID: #',
-                              style: GoogleFonts.inter(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.black,
-                              ),
-                            ),
-                            for (int i = 0; i < widget.id.length; i++)
-                              SizedBox(
-                                width: 14,
-                                child: Text(
-                                  idChar(i, t),
-                                  textAlign: TextAlign.center,
-                                  style: GoogleFonts.inter(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.black,
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
-      ),
-    );
-  }
-}
-
-class _TagPainter extends CustomPainter {
+class TagPainter extends CustomPainter {
   final double beam;
   final double labelGlow;
   final double? scan;
   final double? pulse;
 
-  _TagPainter({
+  TagPainter({
     required this.beam,
     required this.labelGlow,
     required this.scan,
@@ -350,7 +193,7 @@ class _TagPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_TagPainter old) =>
+  bool shouldRepaint(TagPainter old) =>
       old.beam != beam ||
       old.labelGlow != labelGlow ||
       old.scan != scan ||
