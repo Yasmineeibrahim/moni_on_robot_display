@@ -36,6 +36,9 @@ class WifiSetupState {
   /// What the loading screen says while searching or joining.
   final String progress;
 
+  /// Extra line under the loading message (why Bluetooth setup is needed).
+  final String hint;
+
   /// Shown on the password step after a failed attempt (the user can retry).
   final String error;
 
@@ -54,6 +57,7 @@ class WifiSetupState {
     this.password = '',
     this.showPassword = false,
     this.progress = 'Looking for your robot...',
+    this.hint = '',
     this.error = '',
     this.failure = '',
     this.baseUrl = '',
@@ -71,6 +75,7 @@ class WifiSetupState {
     String? password,
     bool? showPassword,
     String? progress,
+    String? hint,
     String? error,
     String? failure,
     String? baseUrl,
@@ -84,6 +89,7 @@ class WifiSetupState {
       password: password ?? this.password,
       showPassword: showPassword ?? this.showPassword,
       progress: progress ?? this.progress,
+      hint: hint ?? this.hint,
       error: error ?? this.error,
       failure: failure ?? this.failure,
       baseUrl: baseUrl ?? this.baseUrl,

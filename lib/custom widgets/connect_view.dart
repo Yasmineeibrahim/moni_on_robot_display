@@ -119,13 +119,29 @@ class ConnectView extends StatelessWidget {
                                     .read<ConnectBloc>()
                                     .add(ConnectIdChanged(id)),
                               ),
-                              const SizedBox(height: 77),
+                              const SizedBox(height: 50),
                               RedButton(
                                   text: 'Connect →',
                                   width: 378,
                                   onTap: () => context
                                       .read<ConnectBloc>()
                                       .add(const ConnectSubmitted())),
+                              const SizedBox(height: 22),
+                              GestureDetector(
+                                onTap: () => context
+                                    .read<ConnectBloc>()
+                                    .add(const ConnectBluetoothRequested()),
+                                child: Text(
+                                  "Set up the robot's Wi-Fi",
+                                  style: GoogleFonts.inter(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.red,
+                                    decoration: TextDecoration.underline,
+                                    decorationColor: AppColors.red,
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
                         ),

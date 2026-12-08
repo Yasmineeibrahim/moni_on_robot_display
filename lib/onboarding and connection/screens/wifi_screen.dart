@@ -14,12 +14,15 @@ import 'package:moni_on_robot_display/onboarding and connection/screens/successf
 class WifiScreen extends StatelessWidget {
   final String robotId;
 
-  const WifiScreen({super.key, required this.robotId});
+  /// Extra line shown while looking for the robot (e.g. why we are here).
+  final String hint;
+
+  const WifiScreen({super.key, required this.robotId, this.hint = ''});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => WifiSetupCubit(robotId: robotId)..start(),
+      create: (_) => WifiSetupCubit(robotId: robotId, hint: hint)..start(),
       child: BlocConsumer<WifiSetupCubit, WifiSetupState>(
         listenWhen: (previous, current) => previous.step != current.step,
         listener: (context, state) {
@@ -39,11 +42,12 @@ class WifiScreen extends StatelessWidget {
         },
         buildWhen: (previous, current) =>
             previous.step != current.step ||
-            previous.progress != current.progress,
+            previous.progress != current.progress ||
+            previous.hint != current.hint,
         builder: (context, state) => switch (state.step) {
           WifiSetupStep.networks => const WifiNetworksView(),
           WifiSetupStep.password => const WifiPasswordView(),
-          _ => LoadingView(message: state.progress),
+          _ => LoadingView(message: state.progress, hint: state.hint),
         },
       ),
     );

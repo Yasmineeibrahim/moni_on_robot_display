@@ -34,7 +34,11 @@
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Used to send your Wi-Fi network to the robot</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Moni connects to the robot on your local network.</string>
+	<string>Find your MONI robot on this Wi-Fi</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_http._tcp</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

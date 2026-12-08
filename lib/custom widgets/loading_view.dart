@@ -7,7 +7,14 @@ class LoadingView extends StatelessWidget {
   /// Line under the big title.
   final String message;
 
-  const LoadingView({super.key, this.message = 'Connecting you...'});
+  /// Smaller line under [message] (optional).
+  final String hint;
+
+  const LoadingView({
+    super.key,
+    this.message = 'Connecting you...',
+    this.hint = '',
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -88,6 +95,26 @@ class LoadingView extends StatelessWidget {
               ),
             ),
           ),
+
+          if (hint.isNotEmpty)
+            Positioned(
+              top: 1062,
+              left: 0,
+              right: 0,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 60),
+                child: Text(
+                  hint,
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.inter(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w300,
+                    height: 1.2,
+                    color: AppColors.textDark,
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

@@ -14,20 +14,22 @@ class WifiSetupCubit extends Cubit<WifiSetupState> {
   static const Duration _reappearEvery = Duration(seconds: 3);
 
   final String robotId;
+  final String hint;
   final RobotWifiSetupService _ble;
   final RobotAddressStore _store;
 
   WifiSetupCubit({
     required this.robotId,
+    this.hint = '',
     RobotWifiSetupService? ble,
     RobotAddressStore? store,
   })  : _ble = ble ?? RobotWifiSetupService(),
         _store = store ?? RobotAddressStore(),
-        super(const WifiSetupState());
+        super(WifiSetupState(hint: hint));
 
   /// Finds the robot, connects and reads the network list.
   Future<void> start() async {
-    emit(const WifiSetupState());
+    emit(WifiSetupState(hint: hint));
     try {
       await _ble.connect(robotId);
       await _store.saveRobotId(robotId); // verified: remember it for next time
