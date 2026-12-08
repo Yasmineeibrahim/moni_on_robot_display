@@ -7,13 +7,20 @@ import 'package:moni_on_robot_display/custom widgets/button_unselected.dart';
 import 'package:moni_on_robot_display/custom widgets/design_canvas.dart';
 import 'package:moni_on_robot_display/custom widgets/floor_plan_3d.dart';
 import 'package:moni_on_robot_display/custom widgets/top_bar.dart';
+import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
 
 enum ScanMode { specificArea, wholeArea }
 
 /// Lets the user choose between scanning chosen rooms or the whole floor.
 /// The picked option shows as the selected (pink) button and its floor plan.
+///
+/// Tap an option to select it; tap the selected option again to continue to
+/// the scan screen.
 class ScanOptions extends StatefulWidget {
-  const ScanOptions({super.key});
+  /// Address of the robot on the Wi-Fi, passed on to the scan screen.
+  final String baseUrl;
+
+  const ScanOptions({super.key, required this.baseUrl});
 
   @override
   State<ScanOptions> createState() => _ScanOptionsState();
@@ -86,7 +93,18 @@ class _ScanOptionsState extends State<ScanOptions> {
   }
 
   Widget _option(ScanMode value, String text, String icon) {
-    void select() => setState(() => mode = value);
+    void select() {
+      if (mode == value) {
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => ScanningConfirmation(baseUrl: widget.baseUrl),
+          ),
+        );
+      } else {
+        setState(() => mode = value);
+      }
+    }
+
     return mode == value
         ? BottomSelected(text: text, iconAsset: icon, onTap: select)
         : ButtonUnselected(text: text, iconAsset: icon, onTap: select);

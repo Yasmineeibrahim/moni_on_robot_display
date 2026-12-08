@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/design_canvas.dart';
 import 'package:moni_on_robot_display/custom widgets/red_button.dart';
-import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
+import 'package:moni_on_robot_display/scanning/screens/scan_options.dart';
 
 /// Shown once the robot has joined the Wi-Fi and is reachable.
 class SuccessfulConnect extends StatefulWidget {
@@ -161,7 +161,7 @@ class _SuccessfulConnectState extends State<SuccessfulConnect>
                       onTap: () => Navigator.of(context).pushReplacement(
                         MaterialPageRoute(
                           builder: (context) =>
-                              ScanningConfirmation(baseUrl: widget.baseUrl),
+                              ScanOptions(baseUrl: widget.baseUrl),
                         ),
                       ),
                     ),
