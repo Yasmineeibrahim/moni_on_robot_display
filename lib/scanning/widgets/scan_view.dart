@@ -40,24 +40,6 @@ class ScanView extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  BlocBuilder<ScanBloc, ScanState>(
-                    builder: (context, state) => GestureDetector(
-                      onTap: state.canRetryConnection
-                          ? () => bloc.add(const ScanConnectRequested())
-                          : null,
-                      child: Text(
-                        state.message,
-                        style: GoogleFonts.inter(
-                          fontSize: 28,
-                          fontWeight: FontWeight.w500,
-                          color: state.hasError
-                              ? AppColors.red
-                              : AppColors.textDark,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
                   Text(
                     'Press & Hold',
                     style: GoogleFonts.inter(

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_bloc.dart';
-import 'package:moni_on_robot_display/scanning/cubits/scan_event.dart';
 import 'package:moni_on_robot_display/scanning/services/robot_service.dart';
 import 'package:moni_on_robot_display/scanning/widgets/scan_view.dart';
 
@@ -14,8 +13,7 @@ class ScanningConfirmation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => ScanBloc(RobotService(baseUrl: baseUrl))
-        ..add(const ScanConnectRequested()),
+      create: (_) => ScanBloc(RobotService(baseUrl: baseUrl)),
       child: const ScanView(),
     );
   }

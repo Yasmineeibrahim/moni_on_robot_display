@@ -164,9 +164,27 @@ class WifiSetupCubit extends Cubit<WifiSetupState> {
     );
   }
 
+  /// The robot says it is on the Wi-Fi: make sure the app can really reach
+  /// it before showing success, so a failure shows here and not on the scan
+  /// screen.
   Future<void> _succeed(String baseUrl) async {
-    await _store.save(baseUrl);
     await _ble.disconnect();
+    if (isClosed) return;
+    emit(state.copyWith(progress: 'Connecting to the robot...'));
+
+    final RobotService robot = RobotService(baseUrl: baseUrl);
+    final bool reachable = await robot.connect();
+    robot.dispose();
+    if (isClosed) return;
+    if (!reachable) {
+      _fail(
+        'The robot joined the Wi-Fi but the app could not reach it. '
+        'Make sure the iPad is on the same Wi-Fi as the robot.',
+      );
+      return;
+    }
+
+    await _store.save(baseUrl);
     if (isClosed) return;
     emit(state.copyWith(step: WifiSetupStep.connected, baseUrl: baseUrl));
   }

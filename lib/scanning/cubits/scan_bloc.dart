@@ -3,17 +3,11 @@ import 'package:moni_on_robot_display/scanning/cubits/scan_event.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_state.dart';
 import 'package:moni_on_robot_display/scanning/services/robot_service.dart';
 
-/// Connects the iPad to the Raspberry Pi and starts the robot's exploration.
+/// Starts the robot's exploration.
 class ScanBloc extends Bloc<ScanEvent, ScanState> {
   final RobotService _robot;
 
-  ScanBloc(this._robot) : super(const ScanState(ScanStatus.connecting)) {
-    on<ScanConnectRequested>((event, emit) async {
-      emit(const ScanState(ScanStatus.connecting));
-      final bool ok = await _robot.connect();
-      emit(ScanState(ok ? ScanStatus.connected : ScanStatus.connectionFailed));
-    });
-
+  ScanBloc(this._robot) : super(const ScanState(ScanStatus.ready)) {
     on<ScanStartRequested>((event, emit) async {
       if (!state.canStart) return;
       emit(const ScanState(ScanStatus.starting));
