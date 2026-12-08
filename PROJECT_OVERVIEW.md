@@ -48,8 +48,12 @@ The robot code is in `pi/ble_wifi_setup.py`.
 ## Robot HTTP API (port 8080)
 
 - `GET /state` - used to check the robot is reachable (2 s timeout, 4 tries).
-- `POST /scan/start` - old call still used by the scan screen; the new server expects
-  `/nav?c={"cmd":"explore_area",...}` instead (not switched yet).
+- `GET /nav?c=<json>` - scan commands: `explore` (whole area), `explore_area` with `poly`
+  (specific area), `pause`, `resume`, `area_finish`.
+- `GET /stop?all=1` - the red STOP button.
+- `GET /map.png` - map picture for drawing the area (size and position from `/state` -> `map`).
+- A scan only counts as started once `/state` shows `nav.mode` = `exploring` or `area`
+  (checked every 500 ms for up to 3 s); otherwise `nav.msg` and `health` reason are shown.
 
 ## Code structure
 
@@ -93,7 +97,8 @@ Rules used in the project:
 
 ## Known gaps
 
-- Scan start still uses the old `/scan/start` endpoint.
+- The `/state` field names for the map (`map.w`, `map.h`, `map.res`, `map.ox`, `map.oy`, `map.seq`)
+  and the scan values are assumed; `MOBILE_APP_BRIEF.md` is not in this repo to check them.
 - Not yet implemented from the robot brief: drive screen, map screen, area polygon scan,
   scans list, status bar, offline banner.
 - Nothing here has been tested against the real robot from the app yet.

@@ -12,6 +12,7 @@ import 'package:moni_on_robot_display/scanning/cubits/scan_options_cubit.dart';
 import 'package:moni_on_robot_display/scanning/models/scan_mode.dart';
 import 'package:moni_on_robot_display/settings/screens/settings_screen.dart';
 
+import 'package:moni_on_robot_display/scanning/screens/scan_select_area.dart';
 import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
 
 /// Lets the user choose between scanning chosen rooms or the whole floor.
@@ -119,7 +120,9 @@ class ScanOptions extends StatelessWidget {
       if (context.read<ScanOptionsCubit>().select(value)) {
         Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (context) => ScanningConfirmation(baseUrl: baseUrl),
+            builder: (context) => value == ScanMode.specificArea
+                ? ScanSelectArea(baseUrl: baseUrl)
+                : ScanningConfirmation(baseUrl: baseUrl, mode: value),
           ),
         );
       }

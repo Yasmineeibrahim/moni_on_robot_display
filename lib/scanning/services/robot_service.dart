@@ -1,10 +1,15 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:http/http.dart' as http;
 
 /// Talks to the Raspberry Pi on the robot over the local network.
 ///
 /// The Pi must be on the same Wi-Fi as the iPad and expose:
-///   GET  /state        -> 200 when the robot is ready
-///   POST /scan/start   -> 200 when the robot starts exploring
+///   GET  /state              -> robot state (200 when the robot is ready)
+///   GET  /nav?c={json}        -> a navigation command (explore, pause, ...)
+///   GET  /stop?all=1         -> stop everything
+///   GET  /map.png            -> the map picture
 class RobotService {
   static const int port = 8080;
 
@@ -30,9 +35,41 @@ class RobotService {
     return false;
   }
 
-  /// Tells the robot to start exploring. Returns true if it accepted.
-  Future<bool> startScan() =>
-      _call(() => _client.post(Uri.parse('$baseUrl/scan/start')));
+  /// Sends a navigation command, e.g. `{"cmd": "explore"}`. Returns true if
+  /// the robot accepted it.
+  Future<bool> sendNav(Map<String, dynamic> command) {
+    final Uri uri = Uri.parse('$baseUrl/nav')
+        .replace(queryParameters: {'c': jsonEncode(command)});
+    return _call(() => _client.get(uri));
+  }
+
+  /// Stops the robot (everything). Returns true if it accepted.
+  Future<bool> stop() =>
+      _call(() => _client.get(Uri.parse('$baseUrl/stop?all=1')));
+
+  /// The robot's state, or null when it does not answer.
+  Future<Map<String, dynamic>?> fetchState() async {
+    try {
+      final http.Response response =
+          await _client.get(Uri.parse('$baseUrl/state')).timeout(_timeout);
+      if (response.statusCode != 200) return null;
+      final Object? json = jsonDecode(response.body);
+      return json is Map<String, dynamic> ? json : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// The map picture, or null when there is none.
+  Future<Uint8List?> fetchMap() async {
+    try {
+      final http.Response response =
+          await _client.get(Uri.parse('$baseUrl/map.png')).timeout(_timeout);
+      return response.statusCode == 200 ? response.bodyBytes : null;
+    } catch (_) {
+      return null;
+    }
+  }
 
   Future<bool> _call(Future<http.Response> Function() request) async {
     try {
