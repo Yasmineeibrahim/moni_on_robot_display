@@ -18,9 +18,17 @@ class RobotService {
   RobotService({this.baseUrl = defaultBaseUrl, http.Client? client})
       : _client = client ?? http.Client();
 
-  /// Returns true if the Pi answers and says it is ready.
-  Future<bool> connect() =>
-      _call(() => _client.get(Uri.parse('$baseUrl/status')));
+  /// Returns true if the Pi answers and says it is ready. Tries a few times
+  /// because the Pi's server can take a moment after it joins the Wi-Fi.
+  Future<bool> connect({int attempts = 4}) async {
+    for (int i = 0; i < attempts; i++) {
+      if (await _call(() => _client.get(Uri.parse('$baseUrl/status')))) {
+        return true;
+      }
+      if (i < attempts - 1) await Future.delayed(const Duration(seconds: 2));
+    }
+    return false;
+  }
 
   /// Tells the robot to start exploring. Returns true if it accepted.
   Future<bool> startScan() =>
