@@ -8,6 +8,8 @@ import 'package:moni_on_robot_display/custom widgets/fading_image.dart';
 import 'package:moni_on_robot_display/custom widgets/record_button/widget/record_button.dart';
 import 'package:moni_on_robot_display/custom widgets/top_bar/widget/top_bar.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_bloc.dart';
+import 'package:moni_on_robot_display/settings/screens/settings_screen.dart';
+
 import 'package:moni_on_robot_display/scanning/cubits/scan_event.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_state.dart';
 
@@ -32,7 +34,16 @@ class ScanView extends StatelessWidget {
               right: -300,
               child: BigTitle('SCAN'),
             ),
-            const Positioned(left: 0, right: 0, top: 24, child: TopBar()),
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 24,
+              child: TopBar(
+                onSettingsTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                ),
+              ),
+            ),
             Positioned(
               left: 0,
               right: 0,

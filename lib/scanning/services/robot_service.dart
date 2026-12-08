@@ -3,14 +3,14 @@ import 'package:http/http.dart' as http;
 /// Talks to the Raspberry Pi on the robot over the local network.
 ///
 /// The Pi must be on the same Wi-Fi as the iPad and expose:
-///   GET  /status       -> 200 when the robot is ready
+///   GET  /state        -> 200 when the robot is ready
 ///   POST /scan/start   -> 200 when the robot starts exploring
 class RobotService {
   static const int port = 8080;
 
   /// Fallback address, used only when no address was found over Bluetooth.
   static const String defaultBaseUrl = 'http://192.168.137.115:$port';
-  static const Duration _timeout = Duration(seconds: 5);
+  static const Duration _timeout = Duration(seconds: 2);
 
   final String baseUrl;
   final http.Client _client;
@@ -22,7 +22,7 @@ class RobotService {
   /// because the Pi's server can take a moment after it joins the Wi-Fi.
   Future<bool> connect({int attempts = 4}) async {
     for (int i = 0; i < attempts; i++) {
-      if (await _call(() => _client.get(Uri.parse('$baseUrl/status')))) {
+      if (await _call(() => _client.get(Uri.parse('$baseUrl/state')))) {
         return true;
       }
       if (i < attempts - 1) await Future.delayed(const Duration(seconds: 2));

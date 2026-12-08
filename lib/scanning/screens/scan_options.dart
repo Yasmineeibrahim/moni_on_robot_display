@@ -10,6 +10,8 @@ import 'package:moni_on_robot_display/custom widgets/floor_plan_3d/widget/floor_
 import 'package:moni_on_robot_display/custom widgets/top_bar/widget/top_bar.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_options_cubit.dart';
 import 'package:moni_on_robot_display/scanning/models/scan_mode.dart';
+import 'package:moni_on_robot_display/settings/screens/settings_screen.dart';
+
 import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
 
 /// Lets the user choose between scanning chosen rooms or the whole floor.
@@ -90,7 +92,16 @@ class ScanOptions extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Positioned(left: 0, right: 0, top: 24, child: TopBar()),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 24,
+                  child: TopBar(
+                    onSettingsTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
