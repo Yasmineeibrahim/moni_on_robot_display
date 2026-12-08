@@ -4,7 +4,10 @@ import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/loading_rings/widget/loading_rings.dart';
 
 class LoadingView extends StatelessWidget {
-  const LoadingView({super.key});
+  /// Line under the big title.
+  final String message;
+
+  const LoadingView({super.key, this.message = 'Connecting you...'});
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +77,7 @@ class LoadingView extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 60),
               child: Text(
-                'Connecting you...',
+                message,
                 textAlign: TextAlign.center,
                 style: GoogleFonts.inter(
                   fontSize: 46,

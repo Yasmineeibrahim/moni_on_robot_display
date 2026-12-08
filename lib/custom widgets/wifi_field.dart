@@ -7,11 +7,15 @@ class WifiField extends StatelessWidget {
   final bool obscure;
   final ValueChanged<String> onChanged;
 
+  /// Optional widget at the end of the field (e.g. a show/hide eye).
+  final Widget? suffix;
+
   const WifiField({
     super.key,
     required this.hint,
     required this.onChanged,
     this.obscure = false,
+    this.suffix,
   });
 
   @override
@@ -28,6 +32,7 @@ class WifiField extends StatelessWidget {
       ),
       decoration: InputDecoration(
         hintText: hint,
+        suffixIcon: suffix,
         hintStyle: GoogleFonts.inter(
           fontSize: 30,
           color: AppColors.borderGrey,

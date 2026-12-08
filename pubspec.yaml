@@ -13,6 +13,7 @@ dependencies:
   flutter_blue_plus: ^2.3.16
   google_fonts: ^8.2.1
   http: ^1.6.0
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:

@@ -10,7 +10,14 @@ import 'package:moni_on_robot_display/painters/floating_dots_painter.dart';
 /// Shown when the robot could not be reached. "Try Again" goes back to the
 /// previous screen (the Wi-Fi details).
 class ConnectFailed extends StatelessWidget {
-  const ConnectFailed({super.key});
+  static const String defaultMessage =
+      'The robot could not be connected. Please check the robot number, '
+      'the network, and try again.';
+
+  /// Why it failed, shown under the title.
+  final String message;
+
+  const ConnectFailed({super.key, this.message = defaultMessage});
 
   @override
   Widget build(BuildContext context) {

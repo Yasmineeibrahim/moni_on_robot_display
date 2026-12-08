@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_bloc.dart';
-import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_state.dart';
-import 'package:moni_on_robot_display/onboarding and connection/screens/loading_screen.dart';
-import 'package:moni_on_robot_display/custom%20widgets/wifi_view.dart';
+import 'package:moni_on_robot_display/custom widgets/loading_view.dart';
+import 'package:moni_on_robot_display/custom widgets/wifi_networks_view.dart';
+import 'package:moni_on_robot_display/custom widgets/wifi_password_view.dart';
+import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_setup_cubit.dart';
+import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_setup_state.dart';
+import 'package:moni_on_robot_display/onboarding and connection/screens/connect_failed.dart';
+import 'package:moni_on_robot_display/onboarding and connection/screens/successful_connect.dart';
 
-/// Asks for the Wi-Fi the robot should join. The details are sent to the
-/// robot over Bluetooth on the next screen.
+/// Sets up the robot's Wi-Fi over Bluetooth: finds the robot, lists the
+/// networks it sees, asks for the password and waits until it has joined.
+/// Leaving the screen cancels the scan and drops the Bluetooth link.
 class WifiScreen extends StatelessWidget {
   final String robotId;
 
@@ -15,22 +19,32 @@ class WifiScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => WifiBloc(),
-      child: BlocListener<WifiBloc, WifiState>(
-        listenWhen: (_, current) => current.status == WifiStatus.submitted,
+      create: (_) => WifiSetupCubit(robotId: robotId)..start(),
+      child: BlocConsumer<WifiSetupCubit, WifiSetupState>(
+        listenWhen: (previous, current) => previous.step != current.step,
         listener: (context, state) {
-          FocusScope.of(context).unfocus();
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => LoadingScreen(
-                robotId: robotId,
-                ssid: state.ssid.trim(),
-                password: state.password,
+          if (state.step == WifiSetupStep.connected) {
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(
+                builder: (context) => SuccessfulConnect(baseUrl: state.baseUrl),
               ),
-            ),
-          );
+            );
+          } else if (state.step == WifiSetupStep.failed) {
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(
+                builder: (context) => ConnectFailed(message: state.failure),
+              ),
+            );
+          }
         },
-        child: const WifiView(),
+        buildWhen: (previous, current) =>
+            previous.step != current.step ||
+            previous.progress != current.progress,
+        builder: (context, state) => switch (state.step) {
+          WifiSetupStep.networks => const WifiNetworksView(),
+          WifiSetupStep.password => const WifiPasswordView(),
+          _ => LoadingView(message: state.progress),
+        },
       ),
     );
   }

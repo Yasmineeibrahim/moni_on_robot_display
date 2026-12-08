@@ -6,7 +6,7 @@ import 'package:http/http.dart' as http;
 ///   GET  /status       -> 200 when the robot is ready
 ///   POST /scan/start   -> 200 when the robot starts exploring
 class RobotService {
-  static const int port = 8000;
+  static const int port = 8080;
 
   /// Fallback address, used only when no address was found over Bluetooth.
   static const String defaultBaseUrl = 'http://192.168.137.115:$port';
