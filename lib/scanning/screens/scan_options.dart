@@ -5,6 +5,7 @@ import 'package:moni_on_robot_display/custom widgets/big_title.dart';
 import 'package:moni_on_robot_display/custom widgets/bottom_selected.dart';
 import 'package:moni_on_robot_display/custom widgets/button_unselected.dart';
 import 'package:moni_on_robot_display/custom widgets/design_canvas.dart';
+import 'package:moni_on_robot_display/custom widgets/floor_plan_3d.dart';
 import 'package:moni_on_robot_display/custom widgets/top_bar.dart';
 
 enum ScanMode { specificArea, wholeArea }
@@ -51,20 +52,11 @@ class _ScanOptionsState extends State<ScanOptions> {
             ),
             // floor plan that matches the selected option
             Positioned(
-              left: 37,
-              right: 37,
-              top: 410,
-              height: 420,
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 400),
-                child: Image.asset(
-                  mode == ScanMode.specificArea
-                      ? 'lib/assets/image 11.png'
-                      : 'lib/assets/image 16.png',
-                  key: ValueKey(mode),
-                  fit: BoxFit.contain,
-                ),
-              ),
+              left: 0,
+              right: 0,
+              top: 430,
+              height: 520,
+              child: FloorPlan3D(wholeArea: mode == ScanMode.wholeArea),
             ),
             Positioned(
               left: 80,
