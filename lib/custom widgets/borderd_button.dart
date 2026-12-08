@@ -7,7 +7,6 @@ class BorderedButton extends StatelessWidget {
   final VoidCallback? onTap;
   final double? width;
 
-  /// Optional icon shown before the text.
   final Widget? icon;
 
   const BorderedButton({

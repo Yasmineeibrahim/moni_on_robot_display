@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// Option button in its selected state: pink with a red outline.
 class BottomSelected extends StatelessWidget {
   final String text;
   final String iconAsset;

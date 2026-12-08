@@ -3,11 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// A small 3D floor plan that slowly turns around. Walls are drawn as real
-/// boxes and sorted by depth, so the view changes as it rotates. Highlights
-/// show either two chosen rooms or the whole floor and fade between them.
 class FloorPlan3D extends StatefulWidget {
-  /// true highlights the whole floor, false highlights the two rooms.
   final bool wholeArea;
 
   const FloorPlan3D({super.key, required this.wholeArea});

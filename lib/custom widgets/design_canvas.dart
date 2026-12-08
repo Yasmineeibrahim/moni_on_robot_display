@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Lays [child] out on a fixed design canvas (e.g. 834 x 1194) and scales it
-/// to fit the screen. An optional [backdrop] is placed at [backdropTop]
-/// (in design units) but stretched over the full screen width, so it never
-/// shows an edge at the sides.
+
 class DesignCanvas extends StatelessWidget {
   final double width;
   final double height;
