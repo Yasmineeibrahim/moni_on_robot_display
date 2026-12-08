@@ -4,7 +4,9 @@ import 'package:moni_on_robot_display/onboarding and connection/cubits/connect_s
 
 /// Handles the robot ID typed on the connect screen.
 class ConnectBloc extends Bloc<ConnectEvent, ConnectState> {
-  ConnectBloc() : super(const ConnectState()) {
+  /// [initialId] is the last robot ID that worked ('' if none).
+  ConnectBloc({String initialId = ''})
+      : super(ConnectState(robotId: initialId)) {
     on<ConnectIdChanged>(
       (event, emit) => emit(ConnectState(robotId: event.id)),
     );

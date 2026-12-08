@@ -30,6 +30,7 @@ class WifiSetupCubit extends Cubit<WifiSetupState> {
     emit(const WifiSetupState());
     try {
       await _ble.connect(robotId);
+      await _store.saveRobotId(robotId); // verified: remember it for next time
       final List<WifiNetwork> networks = await _ble.readNetworks();
       if (isClosed) return;
       emit(state.copyWith(step: WifiSetupStep.networks, networks: networks));
@@ -103,6 +104,7 @@ class WifiSetupCubit extends Cubit<WifiSetupState> {
         switch (status.kind) {
           case RobotWifiStatusKind.idle:
           case RobotWifiStatusKind.connecting:
+          case RobotWifiStatusKind.verified:
             last = status;
           case RobotWifiStatusKind.connected:
             await _succeed('http://${status.ip}:${RobotService.port}');
@@ -114,7 +116,10 @@ class WifiSetupCubit extends Cubit<WifiSetupState> {
             );
             return;
           case RobotWifiStatusKind.wrongId:
-            _fail('This robot is not $robotId.');
+            _fail(RobotWifiSetupService.wrongIdMessage);
+            return;
+          case RobotWifiStatusKind.locked:
+            _fail(RobotWifiSetupService.lockedMessage);
             return;
           case RobotWifiStatusKind.linkLost:
             await _waitForRobot(ssid);

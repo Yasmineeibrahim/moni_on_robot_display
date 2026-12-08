@@ -113,6 +113,8 @@ class ConnectView extends StatelessWidget {
                               ),
                               CodeInput(
                                 length: ConnectState.idLength,
+                                initialText:
+                                    context.read<ConnectBloc>().state.robotId,
                                 onChanged: (id) => context
                                     .read<ConnectBloc>()
                                     .add(ConnectIdChanged(id)),

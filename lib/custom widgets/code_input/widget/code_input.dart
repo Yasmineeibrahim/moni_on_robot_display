@@ -12,18 +12,22 @@ class CodeInput extends StatelessWidget {
   final double height;
   final ValueChanged<String>? onChanged;
 
+  /// Digits to show already filled in.
+  final String initialText;
+
   const CodeInput({
     super.key,
     this.length = 5,
     this.width = 489,
     this.height = 86,
     this.onChanged,
+    this.initialText = '',
   });
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => CodeInputCubit(length),
+      create: (_) => CodeInputCubit(length, initialText: initialText),
       child: Builder(
         builder: (context) => SizedBox(
           width: width,
@@ -34,6 +38,7 @@ class CodeInput extends StatelessWidget {
                 child: Opacity(
                   opacity: 0,
                   child: TextField(
+                    controller: context.read<CodeInputCubit>().controller,
                     keyboardType: TextInputType.number,
                     inputFormatters: [
                       FilteringTextInputFormatter.digitsOnly,

@@ -6,12 +6,15 @@ import 'package:moni_on_robot_display/onboarding and connection/screens/wifi_scr
 import 'package:moni_on_robot_display/custom%20widgets/connect_view.dart';
 
 class ConnectScreen extends StatelessWidget {
-  const ConnectScreen({super.key});
+  /// Robot ID to show already filled in (the last one used).
+  final String initialId;
+
+  const ConnectScreen({super.key, this.initialId = ''});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => ConnectBloc(),
+      create: (_) => ConnectBloc(initialId: initialId),
       child: BlocListener<ConnectBloc, ConnectState>(
         listenWhen: (_, current) => current.status == ConnectStatus.connected,
         listener: (context, state) {
