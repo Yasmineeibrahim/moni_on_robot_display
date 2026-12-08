@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/connect_bloc.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/connect_state.dart';
 import 'package:moni_on_robot_display/onboarding and connection/screens/wifi_screen.dart';
-import 'package:moni_on_robot_display/onboarding and connection/widgets/connect_view.dart';
+import 'package:moni_on_robot_display/custom%20widgets/connect_view.dart';
 
 class ConnectScreen extends StatelessWidget {
   const ConnectScreen({super.key});

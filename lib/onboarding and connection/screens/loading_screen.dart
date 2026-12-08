@@ -5,7 +5,7 @@ import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_e
 import 'package:moni_on_robot_display/onboarding and connection/cubits/loading_state.dart';
 import 'package:moni_on_robot_display/onboarding and connection/screens/connect_failed.dart';
 import 'package:moni_on_robot_display/onboarding and connection/screens/successful_connect.dart';
-import 'package:moni_on_robot_display/onboarding and connection/widgets/loading_view.dart';
+import 'package:moni_on_robot_display/custom%20widgets/loading_view.dart';
 import 'package:moni_on_robot_display/services/robot_ble_service.dart';
 
 class LoadingScreen extends StatelessWidget {

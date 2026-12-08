@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_bloc.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_state.dart';
 import 'package:moni_on_robot_display/onboarding and connection/screens/loading_screen.dart';
-import 'package:moni_on_robot_display/onboarding and connection/widgets/wifi_view.dart';
+import 'package:moni_on_robot_display/custom%20widgets/wifi_view.dart';
 
 /// Asks for the Wi-Fi the robot should join. The details are sent to the
 /// robot over Bluetooth on the next screen.

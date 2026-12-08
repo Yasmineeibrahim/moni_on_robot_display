@@ -7,7 +7,7 @@ import 'package:moni_on_robot_display/custom widgets/design_canvas.dart';
 import 'package:moni_on_robot_display/custom widgets/red_button.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_bloc.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_event.dart';
-import 'package:moni_on_robot_display/onboarding and connection/widgets/wifi_field.dart';
+import 'package:moni_on_robot_display/custom%20widgets/wifi_field.dart';
 
 class WifiView extends StatelessWidget {
   const WifiView({super.key});
