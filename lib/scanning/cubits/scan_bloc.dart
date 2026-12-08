@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:moni_on_robot_display/models/map_info.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_on_robot_display/models/scan_progress.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_event.dart';
@@ -99,7 +101,12 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
       last = ScanProgress.fromState(json);
       if (last.isActive) {
         if (isClosed) return;
-        emit(ScanState(ScanStatus.running, progress: last));
+        emit(ScanState(
+          ScanStatus.running,
+          progress: last,
+          startedAt: DateTime.now(),
+        ));
+        _refreshMap(emit, json);
         await _follow(emit);
         return;
       }
@@ -126,7 +133,24 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
         return;
       }
       emit(state.copyWith(progress: progress));
+      _refreshMap(emit, json);
     }
+  }
+
+  bool _loadingMap = false;
+
+  /// Downloads the map picture when the robot has a new one (its `seq`
+  /// changed). Runs in the background so the polling never waits for it.
+  void _refreshMap(Emitter<ScanState> emit, Map<String, dynamic> json) {
+    final MapInfo? info = MapInfo.fromJson(json['map']);
+    if (info == null || _loadingMap) return;
+    if (state.mapImage != null && info.seq == state.mapInfo?.seq) return;
+    _loadingMap = true;
+    _robot.fetchMap().then((image) {
+      _loadingMap = false;
+      if (image == null || isClosed || emit.isDone) return;
+      emit(state.copyWith(mapImage: image, mapInfo: info));
+    });
   }
 
   @override

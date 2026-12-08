@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_bloc.dart';
 import 'package:moni_on_robot_display/scanning/models/scan_mode.dart';
 import 'package:moni_on_robot_display/scanning/services/robot_service.dart';
-import 'package:moni_on_robot_display/scanning/widgets/scan_view.dart';
+import 'package:moni_on_robot_display/custom widgets/scan_view.dart';
 
 class ScanningConfirmation extends StatelessWidget {
   /// Address of the robot on the Wi-Fi, e.g. http://192.168.1.42:8080

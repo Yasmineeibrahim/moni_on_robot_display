@@ -83,14 +83,20 @@ class LoadingView extends StatelessWidget {
             right: 0,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 60),
-              child: Text(
-                message,
-                textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
-                  fontSize: 46,
-                  fontWeight: FontWeight.w200,
-                  letterSpacing: 2,
-                  color: AppColors.textDark,
+              // one line: shrinks instead of wrapping onto a second line
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  message,
+                  maxLines: 1,
+                  softWrap: false,
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.inter(
+                    fontSize: 32,
+                    fontWeight: FontWeight.w300,
+                    letterSpacing: 1,
+                    color: AppColors.textDark,
+                  ),
                 ),
               ),
             ),
