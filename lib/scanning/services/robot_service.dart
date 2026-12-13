@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
+import 'package:moni_on_robot_display/scanning/services/map_image_cleaner.dart';
 
 /// Talks to the Raspberry Pi on the robot over the local network.
 ///
@@ -65,7 +66,8 @@ class RobotService {
     try {
       final http.Response response =
           await _client.get(Uri.parse('$baseUrl/map.png')).timeout(_timeout);
-      return response.statusCode == 200 ? response.bodyBytes : null;
+      if (response.statusCode != 200) return null;
+      return makeUnknownTransparent(response.bodyBytes);
     } catch (_) {
       return null;
     }
