@@ -1,39 +1,64 @@
-import 'dart:typed_data';
 import 'dart:ui';
-
-import 'package:moni_on_robot_display/models/map_info.dart';
 
 enum AreaSelectStatus { loading, ready, failed }
 
 class AreaSelectState {
-  final AreaSelectStatus status;
-  final MapInfo? map;
-  final Uint8List? image;
+  /// Pixels per metre limits of the editor (the zoom).
+  static const double minScale = 30;
+  static const double maxScale = 400;
+  static const double defaultScale = 100;
 
-  /// Corners of the area in map metres, in the order they were tapped.
+  final AreaSelectStatus status;
+
+  /// Where the robot is on its map in metres (null when it did not say) and
+  /// its heading in radians. The area is measured from the robot.
+  final Offset? robot;
+  final double yaw;
+
+  /// Corners of the area in metres from the robot (x right, y up). A
+  /// rectangle is always 4 corners: top-left, top-right, bottom-right,
+  /// bottom-left.
   final List<Offset> corners;
+
+  /// False: a rectangle. True: any polygon with 3 or more corners.
+  final bool polygonMode;
+
+  /// Pixels per metre.
+  final double scale;
 
   const AreaSelectState({
     this.status = AreaSelectStatus.loading,
-    this.map,
-    this.image,
+    this.robot,
+    this.yaw = 0,
     this.corners = const [],
+    this.polygonMode = false,
+    this.scale = defaultScale,
   });
 
   /// An area needs at least three corners.
   bool get canStart => corners.length >= 3;
 
+  /// The corners on the robot's map (what the robot is sent).
+  List<Offset> get worldCorners {
+    final Offset origin = robot ?? Offset.zero;
+    return [for (final Offset c in corners) c + origin];
+  }
+
   AreaSelectState copyWith({
     AreaSelectStatus? status,
-    MapInfo? map,
-    Uint8List? image,
+    Offset? robot,
+    double? yaw,
     List<Offset>? corners,
+    bool? polygonMode,
+    double? scale,
   }) {
     return AreaSelectState(
       status: status ?? this.status,
-      map: map ?? this.map,
-      image: image ?? this.image,
+      robot: robot ?? this.robot,
+      yaw: yaw ?? this.yaw,
       corners: corners ?? this.corners,
+      polygonMode: polygonMode ?? this.polygonMode,
+      scale: scale ?? this.scale,
     );
   }
 }

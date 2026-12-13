@@ -2,19 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
+import 'package:moni_on_robot_display/custom widgets/area_editor.dart';
+import 'package:moni_on_robot_display/custom widgets/area_mode_pill.dart';
+import 'package:moni_on_robot_display/custom widgets/area_status_message.dart';
 import 'package:moni_on_robot_display/custom widgets/big_title.dart';
-import 'package:moni_on_robot_display/custom widgets/borderd_button.dart';
 import 'package:moni_on_robot_display/custom widgets/design_canvas.dart';
 import 'package:moni_on_robot_display/custom widgets/red_button.dart';
-import 'package:moni_on_robot_display/painters/area_polygon_painter.dart';
 import 'package:moni_on_robot_display/scanning/cubits/area_select_cubit.dart';
 import 'package:moni_on_robot_display/scanning/cubits/area_select_state.dart';
 import 'package:moni_on_robot_display/scanning/models/scan_mode.dart';
 import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
 import 'package:moni_on_robot_display/scanning/services/robot_service.dart';
 
-/// "Select specific area": tap the corners of the area on the robot's map
-/// (pinch to zoom), then continue to the scan screen.
+/// "Select specific area": the robot sits in the middle of a metric grid.
+/// Drag the corners or sides to shape the area (a rectangle or any polygon),
+/// pinch to zoom, then confirm.
 class ScanSelectArea extends StatelessWidget {
   /// Address of the robot on the Wi-Fi.
   final String baseUrl;
@@ -28,159 +30,103 @@ class ScanSelectArea extends StatelessWidget {
       child: Scaffold(
         backgroundColor: AppColors.white,
         body: DesignCanvas(
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              const Positioned(
-                top: 60,
-                left: -300,
-                right: -300,
-                child: BigTitle('AREA', fontSize: 320),
-              ),
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 380,
-                child: Text(
-                  'Tap the corners of the area to scan',
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.inter(
-                    fontSize: 32,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.textDark,
+          child: BlocBuilder<AreaSelectCubit, AreaSelectState>(
+            builder: (context, state) {
+              final AreaSelectCubit cubit = context.read<AreaSelectCubit>();
+              final bool ready = state.status == AreaSelectStatus.ready;
+
+              return Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  const Positioned(
+                    top: 90,
+                    left: -300,
+                    right: -300,
+                    child: BigTitle('SELECT AREA', fontSize: 120),
                   ),
-                ),
-              ),
-              Positioned(
-                left: 60,
-                right: 60,
-                top: 450,
-                height: 540,
-                child: BlocBuilder<AreaSelectCubit, AreaSelectState>(
-                  builder: (context, state) => _MapBox(state: state),
-                ),
-              ),
-              Positioned(
-                left: 60,
-                right: 60,
-                top: 1020,
-                child: BlocBuilder<AreaSelectCubit, AreaSelectState>(
-                  builder: (context, state) {
-                    final AreaSelectCubit cubit =
-                        context.read<AreaSelectCubit>();
-                    return Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            BorderedButton(text: 'Undo', onTap: cubit.undo),
-                            const SizedBox(width: 24),
-                            BorderedButton(text: 'Clear', onTap: cubit.clear),
-                          ],
-                        ),
-                        const SizedBox(height: 24),
-                        Opacity(
-                          opacity: state.canStart ? 1 : 0.4,
-                          child: RedButton(
-                            text: 'Start →',
-                            width: 378,
-                            onTap: state.canStart
-                                ? () => Navigator.of(context).push(
-                                      MaterialPageRoute(
-                                        builder: (_) => ScanningConfirmation(
-                                          baseUrl: baseUrl,
-                                          mode: ScanMode.specificArea,
-                                          polygon: state.corners,
-                                        ),
-                                      ),
-                                    )
-                                : null,
+                  Positioned(
+                    left: 60,
+                    right: 60,
+                    top: 250,
+                    child: Text(
+                      state.polygonMode
+                          ? 'Drag a corner to move it. Drag a side to add a corner. Double-tap a corner to remove it.'
+                          : 'Drag a corner or a side to resize. Pinch to zoom.',
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.inter(
+                        fontSize: 24,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.textDark,
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    left: 40,
+                    right: 40,
+                    top: 340,
+                    height: 640,
+                    child: ready
+                        ? const AreaEditor()
+                        : AreaStatusMessage(
+                            loading: state.status == AreaSelectStatus.loading,
+                            onRetry: cubit.load,
                           ),
+                  ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 1005,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        AreaModePill(
+                          text: 'Rectangle',
+                          selected: !state.polygonMode,
+                          onTap: () => cubit.setPolygonMode(false),
+                        ),
+                        const SizedBox(width: 16),
+                        AreaModePill(
+                          text: 'Polygon',
+                          selected: state.polygonMode,
+                          onTap: () => cubit.setPolygonMode(true),
+                        ),
+                        const SizedBox(width: 16),
+                        AreaModePill(
+                          text: 'Reset',
+                          selected: false,
+                          onTap: cubit.reset,
                         ),
                       ],
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// The map picture with the drawn corners, or a message while it loads.
-class _MapBox extends StatelessWidget {
-  final AreaSelectState state;
-
-  const _MapBox({required this.state});
-
-  @override
-  Widget build(BuildContext context) {
-    final map = state.map;
-    final image = state.image;
-
-    if (state.status == AreaSelectStatus.ready &&
-        map != null &&
-        image != null) {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(18),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            border: Border.all(color: AppColors.borderGrey, width: 2),
-            borderRadius: BorderRadius.circular(18),
-          ),
-          child: InteractiveViewer(
-            maxScale: 8,
-            child: FittedBox(
-              child: GestureDetector(
-                onTapUp: (details) => context
-                    .read<AreaSelectCubit>()
-                    .tapped(details.localPosition),
-                child: SizedBox(
-                  width: map.width.toDouble(),
-                  height: map.height.toDouble(),
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Image.memory(image,
-                          fit: BoxFit.fill, gaplessPlayback: true),
-                      CustomPaint(
-                        painter: AreaPolygonPainter(
-                          map: map,
-                          corners: state.corners,
+                    ),
+                  ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 1090,
+                    child: Center(
+                      child: Opacity(
+                        opacity: ready && state.canStart ? 1 : 0.4,
+                        child: RedButton(
+                          text: 'Confirm Area',
+                          width: 378,
+                          onTap: ready && state.canStart
+                              ? () => Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (_) => ScanningConfirmation(
+                                        baseUrl: baseUrl,
+                                        mode: ScanMode.specificArea,
+                                        polygon: state.worldCorners,
+                                      ),
+                                    ),
+                                  )
+                              : null,
                         ),
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
-    final bool loading = state.status == AreaSelectStatus.loading;
-    return GestureDetector(
-      onTap: loading ? null : context.read<AreaSelectCubit>().load,
-      child: Container(
-        alignment: Alignment.center,
-        padding: const EdgeInsets.all(40),
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColors.borderGrey, width: 2),
-          borderRadius: BorderRadius.circular(18),
-        ),
-        child: Text(
-          loading
-              ? 'Loading the map...'
-              : 'Could not load the map. Is the iPad on the same Wi-Fi as the robot? Tap to try again.',
-          textAlign: TextAlign.center,
-          style: GoogleFonts.inter(
-            fontSize: 26,
-            fontWeight: FontWeight.w300,
-            color: loading ? AppColors.textDark : AppColors.red,
+                ],
+              );
+            },
           ),
         ),
       ),
