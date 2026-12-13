@@ -15,6 +15,11 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
   static const Duration _pollEvery = Duration(milliseconds: 500);
   static const Duration _startTimeout = Duration(seconds: 3);
 
+  /// How long the robot may report "not scanning" before the scan counts as
+  /// over. It can briefly report another mode (planning, switching phases),
+  /// which must not end the scan.
+  static const Duration _idleGrace = Duration(seconds: 8);
+
   final RobotService _robot;
   final ScanMode mode;
 
@@ -120,15 +125,18 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
 
   /// Follows the scan until the robot is no longer scanning.
   Future<void> _follow(Emitter<ScanState> emit) async {
-    int idlePolls = 0;
+    DateTime? idleSince;
     while (!isClosed) {
       await Future.delayed(_pollEvery);
       if (isClosed) return;
       final Map<String, dynamic>? json = await _robot.fetchState();
       if (json == null || isClosed) continue;
       final ScanProgress progress = ScanProgress.fromState(json);
-      idlePolls = (progress.isActive || state.paused) ? 0 : idlePolls + 1;
-      if (idlePolls >= 2) {
+      idleSince = (progress.isActive || state.paused)
+          ? null
+          : (idleSince ?? DateTime.now());
+      if (idleSince != null &&
+          DateTime.now().difference(idleSince) >= _idleGrace) {
         emit(state.copyWith(status: ScanStatus.finished, progress: progress));
         return;
       }

@@ -34,7 +34,7 @@ class ScanningProgress extends StatelessWidget {
               top: 40,
               left: -300,
               right: -300,
-              child: BigTitle('MAPPING', fontSize: 240),
+              child: BigTitle('MAPPING', fontSize: 180),
             ),
             Positioned(
               left: 40,
