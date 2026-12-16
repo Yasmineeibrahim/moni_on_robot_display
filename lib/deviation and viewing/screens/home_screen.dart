@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
+import 'package:moni_on_robot_display/camera/screens/camera_view.dart';
 import 'package:moni_on_robot_display/custom widgets/layout/big_title.dart';
 import 'package:moni_on_robot_display/custom widgets/layout/design_canvas.dart';
 import 'package:moni_on_robot_display/custom widgets/navigation/bottom_nav_bar.dart';
@@ -35,6 +36,7 @@ class HomeScreen extends StatelessWidget {
               final bool reports = state.navIndex == 3;
               final bool projects = state.navIndex == 4;
               final bool settings = state.navIndex == HomeState.settingsIndex;
+              final bool camera = state.navIndex == HomeState.cameraIndex;
 
               return Stack(
                 clipBehavior: Clip.none,
@@ -48,31 +50,45 @@ class HomeScreen extends StatelessWidget {
                     left: -300,
                     right: -300,
                     // the bottom bar picks what this screen shows
-                    child: deviation
-                        ? const BigTitle('DEVIATION', fontSize: 174)
-                        : projects
-                            ? const BigTitle('PROJECTS', fontSize: 164)
-                            : settings
-                                ? const BigTitle('SETTINGS', fontSize: 164)
-                                : reports
-                                    ? const BigTitle('REPORTS', fontSize: 180)
-                                    : BigTitle(
-                                        state.navIndex == 0
-                                            ? '2D MODEL'
-                                            : '3D MODEL',
-                                        fontSize: 190,
-                                      ),
+                    child: camera
+                        ? const BigTitle('CAMERA', fontSize: 196)
+                        : deviation
+                            ? const BigTitle('DEVIATION', fontSize: 174)
+                            : projects
+                                ? const BigTitle('PROJECTS', fontSize: 164)
+                                : settings
+                                    ? const BigTitle('SETTINGS', fontSize: 164)
+                                    : reports
+                                        ? const BigTitle('REPORTS',
+                                            fontSize: 180)
+                                        : BigTitle(
+                                            state.navIndex == 0
+                                                ? '2D MODEL'
+                                                : '3D MODEL',
+                                            fontSize: 190,
+                                          ),
                   ),
                   Positioned(
                     left: 0,
                     right: 0,
                     top: 30,
                     child: TopBar(
+                      profileActive: camera,
+                      onProfileTap: () => cubit.selectNav(
+                        camera ? 1 : HomeState.cameraIndex,
+                      ),
                       onSettingsTap: () =>
                           cubit.selectNav(HomeState.settingsIndex),
                     ),
                   ),
-                  if (deviation)
+                  if (camera)
+                    const Positioned(
+                      left: 70,
+                      right: 70,
+                      top: 300,
+                      child: CameraView(),
+                    )
+                  else if (deviation)
                     const Positioned(
                       left: 75,
                       right: 75,
@@ -146,38 +162,39 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                   ],
-                  Positioned(
-                    left: 24,
-                    right: 24,
-                    top: 1078,
-                    child: Row(
-                      children: [
-                        NavFab(
-                          icon: Image.asset(
-                            'lib/assets/nav-scan-add-icon_image-42@2x.png',
-                            width: 44,
-                            height: 44,
-                            color: AppColors.red,
+                  if (!camera)
+                    Positioned(
+                      left: 24,
+                      right: 24,
+                      top: 1078,
+                      child: Row(
+                        children: [
+                          NavFab(
+                            icon: Image.asset(
+                              'lib/assets/nav-scan-add-icon_image-42@2x.png',
+                              width: 44,
+                              height: 44,
+                              color: AppColors.red,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 18),
-                        Expanded(
-                          child: BottomNavBar(
-                            selected: state.navIndex,
-                            onSelected: cubit.selectNav,
+                          const SizedBox(width: 18),
+                          Expanded(
+                            child: BottomNavBar(
+                              selected: state.navIndex,
+                              onSelected: cubit.selectNav,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 18),
-                        const NavFab(
-                          icon: Icon(
-                            Icons.refresh_rounded,
-                            size: 40,
-                            color: AppColors.textDark,
+                          const SizedBox(width: 18),
+                          const NavFab(
+                            icon: Icon(
+                              Icons.refresh_rounded,
+                              size: 40,
+                              color: AppColors.textDark,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
                 ],
               );
             },

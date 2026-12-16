@@ -6,6 +6,7 @@ enum ModelTool { layers, measure, laser }
 
 class HomeState {
   static const int settingsIndex = 5;
+  static const int cameraIndex = 6;
 
   final ModelView view;
   final ModelTool tool;

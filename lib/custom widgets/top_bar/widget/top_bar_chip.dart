@@ -11,6 +11,7 @@ class TopBarChip extends StatelessWidget {
   final String? label;
   final double iconSize;
   final VoidCallback? onTap;
+  final bool active;
 
   const TopBarChip({
     super.key,
@@ -19,6 +20,7 @@ class TopBarChip extends StatelessWidget {
     this.label,
     this.iconSize = 36,
     this.onTap,
+    this.active = false,
   });
 
   static const double size = 66;
@@ -32,10 +34,12 @@ class TopBarChip extends StatelessWidget {
         height: size,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(22),
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [AppColors.white, Color(0xFFF3F3F5)],
+            colors: active
+                ? const [AppColors.red, AppColors.red]
+                : const [AppColors.white, Color(0xFFF3F3F5)],
           ),
           border: Border.all(color: const Color(0xFFE6E6EA), width: 1.2),
           boxShadow: [
@@ -50,7 +54,12 @@ class TopBarChip extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             iconWidget ??
-                Image.asset(asset!, width: iconSize, height: iconSize),
+                Image.asset(
+                  asset!,
+                  width: iconSize,
+                  height: iconSize,
+                  color: active ? AppColors.white : null,
+                ),
             if (label != null)
               Text(
                 label!,

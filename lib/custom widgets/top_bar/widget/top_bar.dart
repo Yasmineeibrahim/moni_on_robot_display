@@ -10,6 +10,7 @@ class TopBar extends StatelessWidget {
   final String robotText;
   final VoidCallback? onProfileTap;
   final VoidCallback? onSettingsTap;
+  final bool profileActive;
 
   const TopBar({
     super.key,
@@ -17,6 +18,7 @@ class TopBar extends StatelessWidget {
     this.robotText = '100%',
     this.onProfileTap,
     this.onSettingsTap,
+    this.profileActive = false,
   });
 
   static const double gap = 16;
@@ -92,6 +94,7 @@ class TopBar extends StatelessWidget {
               asset: 'lib/assets/image 55.png',
               iconSize: 38,
               onTap: onProfileTap,
+              active: profileActive,
             ),
             const SizedBox(width: 6),
             TopBarChip(
