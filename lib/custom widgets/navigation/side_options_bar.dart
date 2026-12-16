@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// A small upright bar of icon buttons; the selected one is filled red.
+/// A floating upright capsule of round icon buttons; the selected one is
+/// filled red and glows.
 class SideOptionsBar extends StatelessWidget {
-  /// Picture of each option.
-  final List<String> icons;
+  final List<IconData> icons;
   final int selected;
   final ValueChanged<int> onSelected;
 
@@ -15,33 +15,62 @@ class SideOptionsBar extends StatelessWidget {
     required this.onSelected,
   });
 
-  static const double width = 76;
+  static const double _button = 56;
+  static const double _padding = 7;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: width,
+      padding: const EdgeInsets.all(_padding),
       decoration: BoxDecoration(
-        color: const Color(0xFFE4E4E4),
-        borderRadius: BorderRadius.circular(18),
+        color: AppColors.white.withValues(alpha: 0.94),
+        borderRadius: BorderRadius.circular(_button / 2 + _padding),
+        border: Border.all(color: const Color(0xFFE6E6EA), width: 1.2),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.black.withValues(alpha: 0.10),
+            blurRadius: 22,
+            offset: const Offset(0, 10),
+          ),
+        ],
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          for (int i = 0; i < icons.length; i++)
+          for (int i = 0; i < icons.length; i++) ...[
+            if (i > 0) const SizedBox(height: 8),
             GestureDetector(
               onTap: () => onSelected(i),
-              child: Container(
-                width: width,
-                height: width,
-                alignment: Alignment.center,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                width: _button,
+                height: _button,
                 decoration: BoxDecoration(
-                  color: i == selected ? AppColors.red : null,
-                  borderRadius: BorderRadius.circular(18),
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: i == selected
+                        ? const [AppColors.red, AppColors.darkRed]
+                        : const [Color(0xFFF4F4F6), Color(0xFFF4F4F6)],
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.red
+                          .withValues(alpha: i == selected ? 0.40 : 0),
+                      blurRadius: 16,
+                      offset: const Offset(0, 5),
+                    ),
+                  ],
                 ),
-                child: Image.asset(icons[i], width: 46, height: 46),
+                child: Icon(
+                  icons[i],
+                  size: 28,
+                  color: i == selected ? AppColors.white : AppColors.textDark,
+                ),
               ),
             ),
+          ],
         ],
       ),
     );

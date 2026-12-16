@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/layout/big_title.dart';
 import 'package:moni_on_robot_display/custom widgets/layout/design_canvas.dart';
 import 'package:moni_on_robot_display/custom widgets/navigation/bottom_nav_bar.dart';
 import 'package:moni_on_robot_display/custom widgets/navigation/model_viewing_bar.dart';
+import 'package:moni_on_robot_display/custom widgets/navigation/nav_fab.dart';
 import 'package:moni_on_robot_display/custom widgets/navigation/side_options_bar.dart';
 import 'package:moni_on_robot_display/custom widgets/top_bar/widget/top_bar.dart';
 import 'package:moni_on_robot_display/deviation and viewing/cubits/model_3d_cubit.dart';
@@ -30,11 +30,15 @@ class Model3dScreen extends StatelessWidget {
               return Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  const Positioned(
+                  Positioned(
                     top: 105,
                     left: -300,
                     right: -300,
-                    child: BigTitle('3D MODEL', fontSize: 190),
+                    child: BigTitle(
+                      // the 2D item of the bottom bar shows the same screen
+                      state.navIndex == 0 ? '2D MODEL' : '3D MODEL',
+                      fontSize: 190,
+                    ),
                   ),
                   Positioned(
                     left: 0,
@@ -65,30 +69,6 @@ class Model3dScreen extends StatelessWidget {
                   Positioned(
                     left: 0,
                     right: 0,
-                    top: 385,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'Last Scan Date: 23/11/2026',
-                          style: GoogleFonts.inter(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.textDark,
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Image.asset(
-                          'lib/assets/refresh-icon_image-5@2x.png',
-                          width: 20,
-                          height: 20,
-                        ),
-                      ],
-                    ),
-                  ),
-                  Positioned(
-                    left: 0,
-                    right: 0,
                     top: 420,
                     height: 620,
                     child: InteractiveViewer(
@@ -104,20 +84,43 @@ class Model3dScreen extends StatelessWidget {
                     top: 450,
                     child: SideOptionsBar(
                       icons: const [
-                        'lib/assets/layers-toggle-icon_image-12@2x.png',
-                        'lib/assets/tape-measure-icon_image-49@2x.png',
+                        Icons.layers_outlined,
+                        Icons.straighten,
                       ],
                       selected: state.tool.index,
                       onSelected: (i) => cubit.selectTool(ModelTool.values[i]),
                     ),
                   ),
                   Positioned(
-                    left: 117,
-                    right: 117,
+                    left: 24,
+                    right: 24,
                     top: 1078,
-                    child: BottomNavBar(
-                      selected: state.navIndex,
-                      onSelected: cubit.selectNav,
+                    child: Row(
+                      children: [
+                        NavFab(
+                          icon: Image.asset(
+                            'lib/assets/nav-scan-add-icon_image-42@2x.png',
+                            width: 44,
+                            height: 44,
+                            color: AppColors.red,
+                          ),
+                        ),
+                        const SizedBox(width: 18),
+                        Expanded(
+                          child: BottomNavBar(
+                            selected: state.navIndex,
+                            onSelected: cubit.selectNav,
+                          ),
+                        ),
+                        const SizedBox(width: 18),
+                        const NavFab(
+                          icon: Icon(
+                            Icons.refresh_rounded,
+                            size: 40,
+                            color: AppColors.textDark,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

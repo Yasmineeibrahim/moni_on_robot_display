@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
+/// One rounded-square button of the top bar: a picture or widget, and an
+/// optional small label under it.
 class TopBarChip extends StatelessWidget {
   final String? asset;
 
@@ -29,15 +31,18 @@ class TopBarChip extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: AppColors.white,
-          border:
-              Border.all(color: AppColors.borderGrey.withValues(alpha: 0.6)),
+          borderRadius: BorderRadius.circular(22),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.white, Color(0xFFF3F3F5)],
+          ),
+          border: Border.all(color: const Color(0xFFE6E6EA), width: 1.2),
           boxShadow: [
             BoxShadow(
-              color: AppColors.black.withValues(alpha: 0.18),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
+              color: AppColors.black.withValues(alpha: 0.08),
+              blurRadius: 18,
+              offset: const Offset(0, 8),
             ),
           ],
         ),
