@@ -8,24 +8,27 @@ import 'package:moni_on_robot_display/custom widgets/navigation/model_viewing_ba
 import 'package:moni_on_robot_display/custom widgets/navigation/nav_fab.dart';
 import 'package:moni_on_robot_display/custom widgets/navigation/side_options_bar.dart';
 import 'package:moni_on_robot_display/custom widgets/top_bar/widget/top_bar.dart';
-import 'package:moni_on_robot_display/deviation and viewing/cubits/model_3d_cubit.dart';
-import 'package:moni_on_robot_display/deviation and viewing/cubits/model_3d_state.dart';
+import 'package:moni_on_robot_display/deviation and viewing/cubits/home_cubit.dart';
+import 'package:moni_on_robot_display/deviation and viewing/cubits/home_state.dart';
+import 'package:moni_on_robot_display/deviation and viewing/screens/deviation_upload.dart';
 import 'package:moni_on_robot_display/settings/screens/settings_screen.dart';
 
-/// The 3D model home screen: as-built scan, design (BIM) or deviation.
-class Model3dScreen extends StatelessWidget {
-  const Model3dScreen({super.key});
+/// The home screen. The bottom bar picks the 2D or 3D model (as-built scan,
+/// design (BIM) or deviation) or, on its middle item, the deviation uploads.
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => Model3dCubit(),
+      create: (_) => HomeCubit(),
       child: Scaffold(
         backgroundColor: AppColors.white,
         body: DesignCanvas(
-          child: BlocBuilder<Model3dCubit, Model3dState>(
+          child: BlocBuilder<HomeCubit, HomeState>(
             builder: (context, state) {
-              final Model3dCubit cubit = context.read<Model3dCubit>();
+              final HomeCubit cubit = context.read<HomeCubit>();
+              final bool deviation = state.navIndex == 2;
 
               return Stack(
                 clipBehavior: Clip.none,
@@ -34,11 +37,13 @@ class Model3dScreen extends StatelessWidget {
                     top: 105,
                     left: -300,
                     right: -300,
-                    child: BigTitle(
-                      // the 2D item of the bottom bar shows the same screen
-                      state.navIndex == 0 ? '2D MODEL' : '3D MODEL',
-                      fontSize: 190,
-                    ),
+                    // the bottom bar picks what this screen shows
+                    child: deviation
+                        ? const BigTitle('DEVIATION', fontSize: 174)
+                        : BigTitle(
+                            state.navIndex == 0 ? '2D MODEL' : '3D MODEL',
+                            fontSize: 190,
+                          ),
                   ),
                   Positioned(
                     left: 0,
@@ -52,45 +57,55 @@ class Model3dScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Positioned(
-                    left: 107,
-                    right: 107,
-                    top: 305,
-                    child: ModelViewingBar(
-                      labels: const [
-                        'As Built Scan',
-                        'Design (BIM)',
-                        'Deviation',
-                      ],
-                      selected: state.view.index,
-                      onSelected: (i) => cubit.showView(ModelView.values[i]),
-                    ),
-                  ),
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    top: 420,
-                    height: 620,
-                    child: InteractiveViewer(
-                      maxScale: 4,
-                      child: Image.asset(
-                        'lib/assets/3d-floor-plan_image-50@2x.png',
-                        fit: BoxFit.contain,
+                  if (deviation)
+                    const Positioned(
+                      left: 75,
+                      right: 75,
+                      top: 380,
+                      child: DeviationUpload(),
+                    )
+                  else ...[
+                    Positioned(
+                      left: 107,
+                      right: 107,
+                      top: 305,
+                      child: ModelViewingBar(
+                        labels: const [
+                          'As Built Scan',
+                          'Design (BIM)',
+                          'Deviation',
+                        ],
+                        selected: state.view.index,
+                        onSelected: (i) => cubit.showView(ModelView.values[i]),
                       ),
                     ),
-                  ),
-                  Positioned(
-                    right: 24,
-                    top: 450,
-                    child: SideOptionsBar(
-                      icons: const [
-                        Icons.layers_outlined,
-                        Icons.straighten,
-                      ],
-                      selected: state.tool.index,
-                      onSelected: (i) => cubit.selectTool(ModelTool.values[i]),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      top: 420,
+                      height: 620,
+                      child: InteractiveViewer(
+                        maxScale: 4,
+                        child: Image.asset(
+                          'lib/assets/3d-floor-plan_image-50@2x.png',
+                          fit: BoxFit.contain,
+                        ),
+                      ),
                     ),
-                  ),
+                    Positioned(
+                      right: 24,
+                      top: 450,
+                      child: SideOptionsBar(
+                        icons: const [
+                          Icons.layers_outlined,
+                          Icons.straighten,
+                        ],
+                        selected: state.tool.index,
+                        onSelected: (i) =>
+                            cubit.selectTool(ModelTool.values[i]),
+                      ),
+                    ),
+                  ],
                   Positioned(
                     left: 24,
                     right: 24,

@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:moni_on_robot_display/deviation and viewing/screens/3d/model_3d_screen.dart';
+import 'package:moni_on_robot_display/deviation and viewing/screens/home_screen.dart';
 
 void main() {
   GoogleFonts.config.allowRuntimeFetching = false;
@@ -25,8 +25,8 @@ class MainApp extends StatelessWidget {
       theme: ThemeData(
         textTheme: GoogleFonts.interTextTheme(),
       ),
-      // temporary, to check the 3D screen: the app normally opens StartScreen
-      home: const Model3dScreen(),
+      // temporary, to check the home screen: the app normally opens StartScreen
+      home: const HomeScreen(),
     );
   }
 }

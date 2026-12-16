@@ -4,21 +4,21 @@ enum ModelView { asBuilt, design, deviation }
 /// The tools in the side bar.
 enum ModelTool { layers, measure }
 
-class Model3dState {
+class HomeState {
   final ModelView view;
   final ModelTool tool;
 
   /// Selected item of the bottom bar (1 is the 3D model).
   final int navIndex;
 
-  const Model3dState({
+  const HomeState({
     this.view = ModelView.asBuilt,
     this.tool = ModelTool.measure,
     this.navIndex = 1,
   });
 
-  Model3dState copyWith({ModelView? view, ModelTool? tool, int? navIndex}) {
-    return Model3dState(
+  HomeState copyWith({ModelView? view, ModelTool? tool, int? navIndex}) {
+    return HomeState(
       view: view ?? this.view,
       tool: tool ?? this.tool,
       navIndex: navIndex ?? this.navIndex,

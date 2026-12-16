@@ -17,14 +17,15 @@ class BottomNavBar extends StatelessWidget {
   static const double _circle = 64;
   static const Duration _slide = Duration(milliseconds: 320);
 
-  /// Icon and the size of its picture. The 2D picture has a wide empty border,
-  /// so it is drawn larger and cropped.
-  static const List<(String, double)> _icons = [
-    ('lib/assets/nav-2d-icon_image-40@2x.png', 70),
-    ('lib/assets/nav-3d-model-icon-active_image-46@2x.png', 42),
-    ('lib/assets/nav-target-icon_image-43@2x.png', 39),
-    ('lib/assets/nav-chart-icon_image-44@2x.png', 35),
-    ('lib/assets/nav-report-settings-icon_image-52@2x.png', 37),
+  /// Icon, the size of its picture, and the shift that centres its drawing.
+  /// The 2D picture has a wide empty border, so it is drawn larger and cropped,
+  /// and its drawing sits right of and below the middle.
+  static const List<(String, double, Offset)> _icons = [
+    ('lib/assets/nav-2d-icon_image-40@2x.png', 70, Offset(-5.3, -1.6)),
+    ('lib/assets/nav-3d-model-icon-active_image-46@2x.png', 42, Offset.zero),
+    ('lib/assets/nav-target-icon_image-43@2x.png', 39, Offset.zero),
+    ('lib/assets/nav-chart-icon_image-44@2x.png', 35, Offset.zero),
+    ('lib/assets/nav-report-settings-icon_image-52@2x.png', 37, Offset.zero),
   ];
 
   @override
@@ -87,14 +88,17 @@ class BottomNavBar extends StatelessWidget {
                       height: _circle,
                       child: ClipOval(
                         child: Center(
-                          child: Image.asset(
-                            _icons[i].$1,
-                            width: _icons[i].$2,
-                            height: _icons[i].$2,
-                            fit: BoxFit.cover,
-                            color: i == selected
-                                ? AppColors.white
-                                : const Color(0xFF5C5C63),
+                          child: Transform.translate(
+                            offset: _icons[i].$3,
+                            child: Image.asset(
+                              _icons[i].$1,
+                              width: _icons[i].$2,
+                              height: _icons[i].$2,
+                              fit: BoxFit.cover,
+                              color: i == selected
+                                  ? AppColors.white
+                                  : const Color(0xFF5C5C63),
+                            ),
                           ),
                         ),
                       ),
