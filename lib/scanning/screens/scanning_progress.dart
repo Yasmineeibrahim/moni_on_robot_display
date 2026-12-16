@@ -5,6 +5,7 @@ import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/layout/big_title.dart';
 import 'package:moni_on_robot_display/custom widgets/buttons/borderd_button.dart';
 import 'package:moni_on_robot_display/custom widgets/layout/design_canvas.dart';
+import 'package:moni_on_robot_display/deviation and viewing/screens/home_screen.dart';
 import 'package:moni_on_robot_display/custom widgets/buttons/red_button.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_bloc.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_event.dart';
@@ -108,12 +109,24 @@ class ScanningProgress extends StatelessWidget {
                     a.status != b.status || a.paused != b.paused,
                 builder: (context, state) {
                   if (state.status == ScanStatus.finished) {
-                    return Center(
-                      child: RedButton(
-                        text: 'Done',
-                        width: 378,
-                        onTap: () => Navigator.of(context).pop(),
-                      ),
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        BorderedButton(
+                          text: 'Rescan',
+                          onTap: () => bloc.add(const ScanAgainRequested()),
+                        ),
+                        const SizedBox(width: 24),
+                        RedButton(
+                          text: 'Go to Home',
+                          onTap: () => Navigator.of(context).pushAndRemoveUntil(
+                            MaterialPageRoute(
+                              builder: (_) => const HomeScreen(),
+                            ),
+                            (route) => false,
+                          ),
+                        ),
+                      ],
                     );
                   }
                   return Row(

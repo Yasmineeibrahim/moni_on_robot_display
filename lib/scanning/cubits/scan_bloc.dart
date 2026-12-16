@@ -45,6 +45,12 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
       }
     });
 
+    on<ScanAgainRequested>((event, emit) {
+      if (state.status == ScanStatus.finished) {
+        emit(const ScanState(ScanStatus.ready));
+      }
+    });
+
     on<ScanPauseRequested>((event, emit) async {
       if (await _robot.sendNav({'cmd': 'pause'}) && !isClosed) {
         emit(state.copyWith(paused: true));

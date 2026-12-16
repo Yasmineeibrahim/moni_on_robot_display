@@ -29,3 +29,7 @@ class ScanFinishRequested extends ScanEvent {
 class ScanStopRequested extends ScanEvent {
   const ScanStopRequested();
 }
+
+class ScanAgainRequested extends ScanEvent {
+  const ScanAgainRequested();
+}
