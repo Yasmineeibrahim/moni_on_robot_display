@@ -15,6 +15,9 @@ import 'package:moni_on_robot_display/deviation and viewing/cubits/home_state.da
 import 'package:moni_on_robot_display/deviation and viewing/screens/deviation_upload.dart';
 import 'package:moni_on_robot_display/projects/screens/projects_screen.dart';
 import 'package:moni_on_robot_display/reports/screens/reports_screen.dart';
+import 'package:moni_on_robot_display/scanning/models/scan_mode.dart';
+import 'package:moni_on_robot_display/scanning/screens/scan_options.dart';
+import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
 import 'package:moni_on_robot_display/settings/screens/settings_list.dart';
 
 /// The home screen. The bottom bar picks the 2D or 3D model (as-built scan,
@@ -170,6 +173,15 @@ class HomeScreen extends StatelessWidget {
                       child: Row(
                         children: [
                           NavFab(
+                            onTap: () async {
+                              final String baseUrl = await cubit.robotUrl();
+                              if (!context.mounted) return;
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => ScanOptions(baseUrl: baseUrl),
+                                ),
+                              );
+                            },
                             icon: Image.asset(
                               'lib/assets/nav-scan-add-icon_image-42@2x.png',
                               width: 44,
@@ -185,8 +197,20 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 18),
-                          const NavFab(
-                            icon: Icon(
+                          NavFab(
+                            onTap: () async {
+                              final String baseUrl = await cubit.robotUrl();
+                              if (!context.mounted) return;
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => ScanningConfirmation(
+                                    baseUrl: baseUrl,
+                                    mode: ScanMode.wholeArea,
+                                  ),
+                                ),
+                              );
+                            },
+                            icon: const Icon(
                               Icons.refresh_rounded,
                               size: 40,
                               color: AppColors.textDark,
