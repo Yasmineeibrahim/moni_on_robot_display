@@ -70,7 +70,14 @@ class ScanStatsCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 14),
-              AppProgressBar(value: progress.progress),
+              AppProgressBar(
+                // exploring everything has no percentage: show it is working
+                value: progress.coverage == null &&
+                        state.status == ScanStatus.running &&
+                        !state.paused
+                    ? null
+                    : progress.progress,
+              ),
               const SizedBox(height: 22),
               const Divider(height: 1, color: Color(0xFFE6E6E6)),
               const SizedBox(height: 18),

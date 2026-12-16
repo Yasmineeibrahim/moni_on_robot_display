@@ -38,12 +38,8 @@ class ScanProgress {
     this.yaw = 0,
   });
 
-  /// Mapping progress 0..1 (from the coverage).
-  double get progress {
-    final double? value = coverage;
-    if (value == null) return 0;
-    return (value <= 1 ? value : value / 100).clamp(0.0, 1.0);
-  }
+  /// Mapping progress 0..1 (from the coverage, which is a percentage).
+  double get progress => ((coverage ?? 0) / 100).clamp(0.0, 1.0);
 
   bool get isActive => activeModes.contains(mode);
 
@@ -51,7 +47,7 @@ class ScanProgress {
   String get coverageText {
     final double? value = coverage;
     if (value == null) return '-';
-    return '${(value <= 1 ? value * 100 : value).round()}%';
+    return '${value.round()}%';
   }
 
   /// Why the scan did not start, for the user.
@@ -71,7 +67,7 @@ class ScanProgress {
 
     final Map<String, dynamic> nav = section(state['nav']);
     final Map<String, dynamic> health = section(state['health']);
-    final Map<String, dynamic> area = section(state['area']);
+    final Map<String, dynamic> area = section(nav['area']);
     final Map<String, dynamic> scan3d = section(state['scan3d']);
     final Map<String, dynamic> navHealth = section(nav['health']);
 
