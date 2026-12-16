@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:moni_on_robot_display/custom widgets/zoom_buttons.dart';
+import 'package:moni_on_robot_display/custom widgets/area/zoom_buttons.dart';
 import 'package:moni_on_robot_display/models/area_viewport.dart';
 import 'package:moni_on_robot_display/painters/area_shape_painter.dart';
 import 'package:moni_on_robot_display/painters/robot_top_painter.dart';

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:moni_on_robot_display/custom widgets/loading_view.dart';
-import 'package:moni_on_robot_display/custom widgets/wifi_networks_view.dart';
-import 'package:moni_on_robot_display/custom widgets/wifi_password_view.dart';
+import 'package:moni_on_robot_display/custom widgets/layout/loading_view.dart';
+import 'package:moni_on_robot_display/custom widgets/wifi/wifi_networks_view.dart';
+import 'package:moni_on_robot_display/custom widgets/wifi/wifi_password_view.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_setup_cubit.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_setup_state.dart';
 import 'package:moni_on_robot_display/onboarding and connection/screens/connect_failed.dart';

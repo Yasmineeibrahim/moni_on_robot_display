@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
-import 'package:moni_on_robot_display/custom widgets/progress_bar.dart';
+import 'package:moni_on_robot_display/custom widgets/scan/progress_bar.dart';
 import 'package:moni_on_robot_display/models/scan_progress.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_bloc.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_state.dart';
-import 'package:moni_on_robot_display/custom widgets/scan_stat.dart';
+import 'package:moni_on_robot_display/custom widgets/scan/scan_stat.dart';
 
 /// Card under the live map: map progress bar plus time, area and points.
 class ScanStatsCard extends StatelessWidget {

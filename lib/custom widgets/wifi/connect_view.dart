@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/code_input/widget/code_input.dart';
-import 'package:moni_on_robot_display/custom widgets/red_button.dart';
+import 'package:moni_on_robot_display/custom widgets/buttons/red_button.dart';
 import 'package:moni_on_robot_display/custom widgets/robot_id_tag/widget/robot_id_tag.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/connect_bloc.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/connect_event.dart';

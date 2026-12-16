@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/top_bar/cubit/top_bar_cubit.dart';
 import 'package:moni_on_robot_display/custom widgets/top_bar/cubit/top_bar_state.dart';
-import 'package:moni_on_robot_display/custom widgets/top_bar_chip.dart';
+import 'package:moni_on_robot_display/custom widgets/top_bar/widget/top_bar_chip.dart';
 
 class TopBar extends StatelessWidget {
   final String batteryText;

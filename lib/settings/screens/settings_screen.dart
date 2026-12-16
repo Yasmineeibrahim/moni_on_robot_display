@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
-import 'package:moni_on_robot_display/custom widgets/big_title.dart';
-import 'package:moni_on_robot_display/custom widgets/design_canvas.dart';
+import 'package:moni_on_robot_display/custom widgets/layout/big_title.dart';
+import 'package:moni_on_robot_display/custom widgets/layout/design_canvas.dart';
 import 'package:moni_on_robot_display/settings/cubits/settings_cubit.dart';
 import 'package:moni_on_robot_display/settings/cubits/settings_state.dart';
 

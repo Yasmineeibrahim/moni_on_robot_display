@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
-import 'package:moni_on_robot_display/custom widgets/big_title.dart';
-import 'package:moni_on_robot_display/custom widgets/borderd_button.dart';
-import 'package:moni_on_robot_display/custom widgets/design_canvas.dart';
-import 'package:moni_on_robot_display/custom widgets/red_button.dart';
-import 'package:moni_on_robot_display/custom widgets/wifi_field.dart';
+import 'package:moni_on_robot_display/custom widgets/layout/big_title.dart';
+import 'package:moni_on_robot_display/custom widgets/buttons/borderd_button.dart';
+import 'package:moni_on_robot_display/custom widgets/layout/design_canvas.dart';
+import 'package:moni_on_robot_display/custom widgets/buttons/red_button.dart';
+import 'package:moni_on_robot_display/custom widgets/wifi/wifi_field.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_setup_cubit.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_setup_state.dart';
 

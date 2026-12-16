@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:moni_on_robot_display/custom widgets/round_icon_button.dart';
+import 'package:moni_on_robot_display/custom widgets/buttons/round_icon_button.dart';
 
 /// A small "+" and "-" pair for zooming.
 class ZoomButtons extends StatelessWidget {

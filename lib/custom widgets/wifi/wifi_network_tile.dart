@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
-import 'package:moni_on_robot_display/custom widgets/signal_bars.dart';
+import 'package:moni_on_robot_display/custom widgets/wifi/signal_bars.dart';
 import 'package:moni_on_robot_display/models/wifi_network.dart';
 
 class WifiNetworkTile extends StatelessWidget {

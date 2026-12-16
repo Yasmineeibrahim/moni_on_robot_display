@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
-import 'package:moni_on_robot_display/custom widgets/big_title.dart';
-import 'package:moni_on_robot_display/custom widgets/borderd_button.dart';
-import 'package:moni_on_robot_display/custom widgets/design_canvas.dart';
-import 'package:moni_on_robot_display/custom widgets/red_button.dart';
+import 'package:moni_on_robot_display/custom widgets/layout/big_title.dart';
+import 'package:moni_on_robot_display/custom widgets/buttons/borderd_button.dart';
+import 'package:moni_on_robot_display/custom widgets/layout/design_canvas.dart';
+import 'package:moni_on_robot_display/custom widgets/buttons/red_button.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_bloc.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_event.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_state.dart';
 import 'package:moni_on_robot_display/scanning/models/scan_mode.dart';
-import 'package:moni_on_robot_display/custom widgets/live_map.dart';
-import 'package:moni_on_robot_display/custom widgets/scan_stats_card.dart';
+import 'package:moni_on_robot_display/custom widgets/scan/live_map.dart';
+import 'package:moni_on_robot_display/custom widgets/scan/scan_stats_card.dart';
 
 /// Shown while the robot maps: the live map, progress, time, area and
 /// points, with Pause / Enough / STOP. Uses the scan bloc of the scan screen.

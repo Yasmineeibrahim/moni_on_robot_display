@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
-import 'package:moni_on_robot_display/custom widgets/big_title.dart';
-import 'package:moni_on_robot_display/custom widgets/design_canvas.dart';
-import 'package:moni_on_robot_display/custom widgets/fading_image.dart';
+import 'package:moni_on_robot_display/custom widgets/layout/big_title.dart';
+import 'package:moni_on_robot_display/custom widgets/layout/design_canvas.dart';
+import 'package:moni_on_robot_display/custom widgets/layout/fading_image.dart';
 import 'package:moni_on_robot_display/custom widgets/top_bar/widget/top_bar.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_bloc.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_event.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_state.dart';
 import 'package:moni_on_robot_display/scanning/models/scan_mode.dart';
 import 'package:moni_on_robot_display/scanning/screens/scanning_progress.dart';
-import 'package:moni_on_robot_display/custom widgets/hold_to_start.dart';
-import 'package:moni_on_robot_display/custom widgets/whole_area_dialog.dart';
+import 'package:moni_on_robot_display/custom widgets/scan/hold_to_start.dart';
+import 'package:moni_on_robot_display/custom widgets/scan/whole_area_dialog.dart';
 import 'package:moni_on_robot_display/settings/screens/settings_screen.dart';
 
 class ScanView extends StatelessWidget {
