@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
+import 'package:moni_on_robot_display/scanning/models/map_readiness.dart';
 import 'package:moni_on_robot_display/scanning/services/map_image_cleaner.dart';
 
 /// Talks to the Raspberry Pi on the robot over the local network.
@@ -59,6 +60,50 @@ class RobotService {
     } catch (_) {
       return null;
     }
+  }
+
+  /// Makes sure the robot has a map to scan on. When it says this place
+  /// matches none of its saved maps (the first scan here), a new map is
+  /// started; then waits until the robot is done with "Where am I?".
+  Future<MapReadiness> ensureMap({
+    Duration timeout = const Duration(seconds: 40),
+  }) async {
+    final DateTime deadline = DateTime.now().add(timeout);
+    bool askedForNewMap = false;
+    int misses = 0;
+    while (DateTime.now().isBefore(deadline)) {
+      final Map<String, dynamic>? json = await fetchState();
+      if (json == null) {
+        if (++misses >= 3) break;
+      } else {
+        misses = 0;
+        final Object? nav = json['nav'];
+        final Object? whereAmI = nav is Map ? nav['whereami'] : null;
+        final Object? state = whereAmI is Map ? whereAmI['state'] : null;
+        if (state == null || state == 'idle') return MapReadiness.ready;
+        if (state == 'ask' || state == 'newspace') {
+          return MapReadiness.needsAnswer;
+        }
+        if (state == 'nomatch' && !askedForNewMap) {
+          askedForNewMap = await sendNav({
+            'cmd': 'whereami_answer',
+            'a': 'new',
+            'name': _newMapName(),
+          });
+        }
+        // otherwise it is still checking or switching: wait
+      }
+      await Future.delayed(const Duration(seconds: 1));
+    }
+    return MapReadiness.unreachable;
+  }
+
+  /// A name made from the date and time, e.g. "Scan 2026-12-16 17.43".
+  static String _newMapName() {
+    final DateTime now = DateTime.now();
+    String two(int n) => n.toString().padLeft(2, '0');
+    return 'Scan ${now.year}-${two(now.month)}-${two(now.day)} '
+        '${two(now.hour)}.${two(now.minute)}';
   }
 
   /// The map picture, or null when there is none.

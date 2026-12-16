@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_on_robot_display/models/scan_progress.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_event.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_state.dart';
+import 'package:moni_on_robot_display/scanning/models/map_readiness.dart';
 import 'package:moni_on_robot_display/scanning/models/scan_mode.dart';
 import 'package:moni_on_robot_display/scanning/services/robot_service.dart';
 
@@ -86,6 +87,13 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
 
   Future<void> _start(Emitter<ScanState> emit) async {
     emit(const ScanState(ScanStatus.starting));
+
+    final MapReadiness map = await _robot.ensureMap();
+    if (isClosed) return;
+    if (map != MapReadiness.ready) {
+      emit(ScanState(ScanStatus.startFailed, message: map.failureText));
+      return;
+    }
 
     if (!await _robot.sendNav(_startCommand)) {
       if (isClosed) return;

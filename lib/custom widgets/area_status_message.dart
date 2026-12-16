@@ -6,11 +6,15 @@ import 'package:moni_on_robot_display/app_colors.dart';
 /// when it could not be loaded (tap to try again).
 class AreaStatusMessage extends StatelessWidget {
   final bool loading;
+
+  /// Why it failed.
+  final String message;
   final VoidCallback onRetry;
 
   const AreaStatusMessage({
     super.key,
     required this.loading,
+    required this.message,
     required this.onRetry,
   });
 
@@ -26,9 +30,7 @@ class AreaStatusMessage extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
         ),
         child: Text(
-          loading
-              ? 'Connecting to the robot...'
-              : 'Could not reach the robot. Is the iPad on the same Wi-Fi as the robot? Tap to try again.',
+          loading ? 'Getting the robot ready...' : '$message Tap to try again.',
           textAlign: TextAlign.center,
           style: GoogleFonts.inter(
             fontSize: 26,

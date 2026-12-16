@@ -69,6 +69,7 @@ class ScanSelectArea extends StatelessWidget {
                         ? const AreaEditor()
                         : AreaStatusMessage(
                             loading: state.status == AreaSelectStatus.loading,
+                            message: state.message,
                             onRetry: cubit.load,
                           ),
                   ),

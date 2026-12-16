@@ -10,6 +10,9 @@ class AreaSelectState {
 
   final AreaSelectStatus status;
 
+  /// Why it failed (when [status] is failed).
+  final String message;
+
   /// Where the robot is on its map in metres (null when it did not say) and
   /// its heading in radians. The area is measured from the robot.
   final Offset? robot;
@@ -28,6 +31,7 @@ class AreaSelectState {
 
   const AreaSelectState({
     this.status = AreaSelectStatus.loading,
+    this.message = '',
     this.robot,
     this.yaw = 0,
     this.corners = const [],
@@ -54,6 +58,7 @@ class AreaSelectState {
   }) {
     return AreaSelectState(
       status: status ?? this.status,
+      message: message,
       robot: robot ?? this.robot,
       yaw: yaw ?? this.yaw,
       corners: corners ?? this.corners,

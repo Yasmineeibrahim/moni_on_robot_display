@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_on_robot_display/models/scan_progress.dart';
 import 'package:moni_on_robot_display/scanning/cubits/area_select_state.dart';
+import 'package:moni_on_robot_display/scanning/models/map_readiness.dart';
 import 'package:moni_on_robot_display/scanning/services/robot_service.dart';
 
 /// Holds the area being edited around the robot: a rectangle or a polygon,
@@ -28,13 +29,23 @@ class AreaSelectCubit extends Cubit<AreaSelectState> {
 
   AreaSelectCubit(this._robot) : super(const AreaSelectState());
 
-  /// Reads where the robot is, then shows the default area around it.
+  /// Gets the robot's map ready first (a new one on the first scan), so that
+  /// the area is measured on the map it will scan. Then reads where the robot
+  /// is and shows the default area around it.
   Future<void> load() async {
     emit(const AreaSelectState());
-    final Map<String, dynamic>? json = await _robot.fetchState();
+    final MapReadiness map = await _robot.ensureMap();
+    if (isClosed) return;
+    final Map<String, dynamic>? json =
+        map == MapReadiness.ready ? await _robot.fetchState() : null;
     if (isClosed) return;
     if (json == null) {
-      emit(const AreaSelectState(status: AreaSelectStatus.failed));
+      emit(AreaSelectState(
+        status: AreaSelectStatus.failed,
+        message: map == MapReadiness.ready
+            ? MapReadiness.unreachable.failureText
+            : map.failureText,
+      ));
       return;
     }
     final ScanProgress progress = ScanProgress.fromState(json);
