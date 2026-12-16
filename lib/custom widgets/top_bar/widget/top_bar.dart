@@ -1,21 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
+import 'package:moni_on_robot_display/custom widgets/top_bar/cubit/robot_status_cubit.dart';
+import 'package:moni_on_robot_display/custom widgets/top_bar/cubit/robot_status_state.dart';
 import 'package:moni_on_robot_display/custom widgets/top_bar/cubit/top_bar_cubit.dart';
 import 'package:moni_on_robot_display/custom widgets/top_bar/cubit/top_bar_state.dart';
 import 'package:moni_on_robot_display/custom widgets/top_bar/widget/top_bar_chip.dart';
 
 class TopBar extends StatelessWidget {
-  final String batteryText;
-  final String robotText;
   final VoidCallback? onProfileTap;
   final VoidCallback? onSettingsTap;
   final bool profileActive;
 
   const TopBar({
     super.key,
-    this.batteryText = '93%',
-    this.robotText = '100%',
     this.onProfileTap,
     this.onSettingsTap,
     this.profileActive = false,
@@ -26,16 +24,38 @@ class TopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => RobotStatusCubit()..check(),
+      child: BlocBuilder<RobotStatusCubit, RobotStatusState>(
+        builder: (context, robot) => _bar(robot),
+      ),
+    );
+  }
+
+  Widget _bar(RobotStatusState robot) {
+    final int? battery = robot.battery;
+    final int? wheels = robot.wheels;
     final List<Widget> chips = [
-      const TopBarChip(asset: 'lib/assets/image 22.png', iconSize: 44),
+      if (robot.connected)
+        const TopBarChip(asset: 'lib/assets/image 22.png', iconSize: 44)
+      else
+        const TopBarChip(
+          iconWidget: Icon(
+            Icons.wifi_off_rounded,
+            size: 36,
+            color: AppColors.red,
+          ),
+        ),
       TopBarChip(
         asset: 'lib/assets/image 23.png',
-        label: batteryText,
+        label: battery == null ? '--' : '$battery%',
+        labelColor: robot.batteryLow ? AppColors.red : AppColors.black,
         iconSize: 34,
       ),
       TopBarChip(
         asset: 'lib/assets/image 24.png',
-        label: robotText,
+        label: wheels == null ? '--' : '$wheels%',
+        labelColor: robot.wheelsBad ? AppColors.red : AppColors.black,
         iconSize: 34,
       ),
       const TopBarChip(asset: 'lib/assets/image 25.png', iconSize: 38),

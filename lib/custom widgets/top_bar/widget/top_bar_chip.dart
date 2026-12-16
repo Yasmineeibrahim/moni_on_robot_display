@@ -9,6 +9,7 @@ class TopBarChip extends StatelessWidget {
 
   final Widget? iconWidget;
   final String? label;
+  final Color labelColor;
   final double iconSize;
   final VoidCallback? onTap;
   final bool active;
@@ -18,6 +19,7 @@ class TopBarChip extends StatelessWidget {
     this.asset,
     this.iconWidget,
     this.label,
+    this.labelColor = AppColors.black,
     this.iconSize = 36,
     this.onTap,
     this.active = false,
@@ -67,7 +69,7 @@ class TopBarChip extends StatelessWidget {
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   height: 1,
-                  color: AppColors.black,
+                  color: labelColor,
                 ),
               ),
           ],
