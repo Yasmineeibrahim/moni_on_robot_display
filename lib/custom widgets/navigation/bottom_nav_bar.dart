@@ -48,30 +48,39 @@ class BottomNavBar extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // the circle moves to the slot of the selected item
-          AnimatedAlign(
+          AnimatedOpacity(
             duration: _slide,
-            curve: Curves.easeOutCubic,
-            alignment: Alignment(-1 + 2 * selected / (_icons.length - 1), 0),
-            child: FractionallySizedBox(
-              widthFactor: 1 / _icons.length,
-              child: Center(
-                child: Container(
-                  width: _circle,
-                  height: _circle,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [AppColors.red, AppColors.darkRed],
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.red.withValues(alpha: 0.40),
-                        blurRadius: 16,
+            opacity: selected < _icons.length ? 1 : 0,
+            child: AnimatedAlign(
+              duration: _slide,
+              curve: Curves.easeOutCubic,
+              alignment: Alignment(
+                -1 +
+                    2 *
+                        selected.clamp(0, _icons.length - 1) /
+                        (_icons.length - 1),
+                0,
+              ),
+              child: FractionallySizedBox(
+                widthFactor: 1 / _icons.length,
+                child: Center(
+                  child: Container(
+                    width: _circle,
+                    height: _circle,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [AppColors.red, AppColors.darkRed],
                       ),
-                    ],
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.red.withValues(alpha: 0.40),
+                          blurRadius: 16,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

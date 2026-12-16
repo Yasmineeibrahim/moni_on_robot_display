@@ -12,8 +12,9 @@ import 'package:moni_on_robot_display/custom widgets/top_bar/widget/top_bar.dart
 import 'package:moni_on_robot_display/deviation and viewing/cubits/home_cubit.dart';
 import 'package:moni_on_robot_display/deviation and viewing/cubits/home_state.dart';
 import 'package:moni_on_robot_display/deviation and viewing/screens/deviation_upload.dart';
+import 'package:moni_on_robot_display/projects/screens/projects_screen.dart';
 import 'package:moni_on_robot_display/reports/screens/reports_screen.dart';
-import 'package:moni_on_robot_display/settings/screens/settings_screen.dart';
+import 'package:moni_on_robot_display/settings/screens/settings_list.dart';
 
 /// The home screen. The bottom bar picks the 2D or 3D model (as-built scan,
 /// design (BIM) or deviation) or, on its middle item, the deviation uploads.
@@ -32,11 +33,13 @@ class HomeScreen extends StatelessWidget {
               final HomeCubit cubit = context.read<HomeCubit>();
               final bool deviation = state.navIndex == 2;
               final bool reports = state.navIndex == 3;
+              final bool projects = state.navIndex == 4;
+              final bool settings = state.navIndex == HomeState.settingsIndex;
 
               return Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  if (reports)
+                  if (reports || projects || settings)
                     const Positioned.fill(
                       child: OrbitRings(center: Offset(417, 490)),
                     ),
@@ -47,23 +50,26 @@ class HomeScreen extends StatelessWidget {
                     // the bottom bar picks what this screen shows
                     child: deviation
                         ? const BigTitle('DEVIATION', fontSize: 174)
-                        : reports
-                            ? const BigTitle('REPORTS', fontSize: 180)
-                            : BigTitle(
-                                state.navIndex == 0 ? '2D MODEL' : '3D MODEL',
-                                fontSize: 190,
-                              ),
+                        : projects
+                            ? const BigTitle('PROJECTS', fontSize: 164)
+                            : settings
+                                ? const BigTitle('SETTINGS', fontSize: 164)
+                                : reports
+                                    ? const BigTitle('REPORTS', fontSize: 180)
+                                    : BigTitle(
+                                        state.navIndex == 0
+                                            ? '2D MODEL'
+                                            : '3D MODEL',
+                                        fontSize: 190,
+                                      ),
                   ),
                   Positioned(
                     left: 0,
                     right: 0,
                     top: 30,
                     child: TopBar(
-                      onSettingsTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const SettingsScreen(),
-                        ),
-                      ),
+                      onSettingsTap: () =>
+                          cubit.selectNav(HomeState.settingsIndex),
                     ),
                   ),
                   if (deviation)
@@ -80,6 +86,22 @@ class HomeScreen extends StatelessWidget {
                       top: 288,
                       bottom: 130,
                       child: Reports(),
+                    )
+                  else if (projects)
+                    const Positioned(
+                      left: 0,
+                      right: 0,
+                      top: 288,
+                      bottom: 130,
+                      child: Projects(),
+                    )
+                  else if (settings)
+                    const Positioned(
+                      left: 0,
+                      right: 0,
+                      top: 288,
+                      bottom: 130,
+                      child: Settings(),
                     )
                   else ...[
                     Positioned(

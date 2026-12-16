@@ -5,6 +5,8 @@ enum ModelView { asBuilt, design, deviation }
 enum ModelTool { layers, measure, laser }
 
 class HomeState {
+  static const int settingsIndex = 5;
+
   final ModelView view;
   final ModelTool tool;
 
