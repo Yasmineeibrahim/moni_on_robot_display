@@ -2,7 +2,7 @@
 enum ModelView { asBuilt, design, deviation }
 
 /// The tools in the side bar.
-enum ModelTool { layers, measure }
+enum ModelTool { layers, measure, laser }
 
 class HomeState {
   final ModelView view;

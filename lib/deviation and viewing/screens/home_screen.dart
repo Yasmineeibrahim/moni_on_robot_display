@@ -99,6 +99,7 @@ class HomeScreen extends StatelessWidget {
                         icons: const [
                           Icons.layers_outlined,
                           Icons.straighten,
+                          Icons.flare,
                         ],
                         selected: state.tool.index,
                         onSelected: (i) =>
