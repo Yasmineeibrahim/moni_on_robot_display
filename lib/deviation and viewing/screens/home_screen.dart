@@ -7,11 +7,11 @@ import 'package:moni_on_robot_display/custom widgets/navigation/bottom_nav_bar.d
 import 'package:moni_on_robot_display/custom widgets/navigation/model_viewing_bar.dart';
 import 'package:moni_on_robot_display/custom widgets/navigation/nav_fab.dart';
 import 'package:moni_on_robot_display/custom widgets/navigation/side_options_bar.dart';
+import 'package:moni_on_robot_display/custom widgets/orbit_rings/widget/orbit_rings.dart';
 import 'package:moni_on_robot_display/custom widgets/top_bar/widget/top_bar.dart';
 import 'package:moni_on_robot_display/deviation and viewing/cubits/home_cubit.dart';
 import 'package:moni_on_robot_display/deviation and viewing/cubits/home_state.dart';
 import 'package:moni_on_robot_display/deviation and viewing/screens/deviation_upload.dart';
-import 'package:moni_on_robot_display/painters/orbit_painter.dart';
 import 'package:moni_on_robot_display/reports/screens/reports_screen.dart';
 import 'package:moni_on_robot_display/settings/screens/settings_screen.dart';
 
@@ -37,10 +37,8 @@ class HomeScreen extends StatelessWidget {
                 clipBehavior: Clip.none,
                 children: [
                   if (reports)
-                    Positioned.fill(
-                      child: CustomPaint(
-                        painter: OrbitPainter(center: const Offset(417, 490)),
-                      ),
+                    const Positioned.fill(
+                      child: OrbitRings(center: Offset(417, 490)),
                     ),
                   Positioned(
                     top: 105,
