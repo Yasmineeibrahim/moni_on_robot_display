@@ -65,16 +65,20 @@ class RobotService {
   /// Makes sure the robot has a map to scan on. When it says this place
   /// matches none of its saved maps (the first scan here), a new map is
   /// started; then waits until the robot is done with "Where am I?".
+  ///
+  /// The robot can stop answering for a while as it restarts its software for
+  /// the new map, so silence after that request is not a lost connection.
   Future<MapReadiness> ensureMap({
-    Duration timeout = const Duration(seconds: 40),
+    Duration timeout = const Duration(seconds: 90),
   }) async {
     final DateTime deadline = DateTime.now().add(timeout);
     bool askedForNewMap = false;
+    bool accepted = false;
     int misses = 0;
     while (DateTime.now().isBefore(deadline)) {
       final Map<String, dynamic>? json = await fetchState();
       if (json == null) {
-        if (++misses >= 3) break;
+        if (!askedForNewMap && ++misses >= 5) break;
       } else {
         misses = 0;
         final Object? nav = json['nav'];
@@ -84,8 +88,11 @@ class RobotService {
         if (state == 'ask' || state == 'newspace') {
           return MapReadiness.needsAnswer;
         }
-        if (state == 'nomatch' && !askedForNewMap) {
-          askedForNewMap = await sendNav({
+        if (state == 'nomatch' && !accepted) {
+          // the reply may be lost while the robot restarts, so count the
+          // request as made even when it is not confirmed
+          askedForNewMap = true;
+          accepted = await sendNav({
             'cmd': 'whereami_answer',
             'a': 'new',
             'name': _newMapName(),
