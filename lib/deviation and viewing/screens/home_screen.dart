@@ -11,6 +11,8 @@ import 'package:moni_on_robot_display/custom widgets/top_bar/widget/top_bar.dart
 import 'package:moni_on_robot_display/deviation and viewing/cubits/home_cubit.dart';
 import 'package:moni_on_robot_display/deviation and viewing/cubits/home_state.dart';
 import 'package:moni_on_robot_display/deviation and viewing/screens/deviation_upload.dart';
+import 'package:moni_on_robot_display/painters/orbit_painter.dart';
+import 'package:moni_on_robot_display/reports/screens/reports_screen.dart';
 import 'package:moni_on_robot_display/settings/screens/settings_screen.dart';
 
 /// The home screen. The bottom bar picks the 2D or 3D model (as-built scan,
@@ -29,10 +31,17 @@ class HomeScreen extends StatelessWidget {
             builder: (context, state) {
               final HomeCubit cubit = context.read<HomeCubit>();
               final bool deviation = state.navIndex == 2;
+              final bool reports = state.navIndex == 3;
 
               return Stack(
                 clipBehavior: Clip.none,
                 children: [
+                  if (reports)
+                    Positioned.fill(
+                      child: CustomPaint(
+                        painter: OrbitPainter(center: const Offset(417, 490)),
+                      ),
+                    ),
                   Positioned(
                     top: 105,
                     left: -300,
@@ -40,10 +49,12 @@ class HomeScreen extends StatelessWidget {
                     // the bottom bar picks what this screen shows
                     child: deviation
                         ? const BigTitle('DEVIATION', fontSize: 174)
-                        : BigTitle(
-                            state.navIndex == 0 ? '2D MODEL' : '3D MODEL',
-                            fontSize: 190,
-                          ),
+                        : reports
+                            ? const BigTitle('REPORTS', fontSize: 180)
+                            : BigTitle(
+                                state.navIndex == 0 ? '2D MODEL' : '3D MODEL',
+                                fontSize: 190,
+                              ),
                   ),
                   Positioned(
                     left: 0,
@@ -63,6 +74,14 @@ class HomeScreen extends StatelessWidget {
                       right: 75,
                       top: 380,
                       child: DeviationUpload(),
+                    )
+                  else if (reports)
+                    const Positioned(
+                      left: 0,
+                      right: 0,
+                      top: 288,
+                      bottom: 130,
+                      child: Reports(),
                     )
                   else ...[
                     Positioned(
