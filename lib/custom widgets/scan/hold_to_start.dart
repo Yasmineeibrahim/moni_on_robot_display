@@ -7,7 +7,6 @@ import 'package:moni_on_robot_display/scanning/cubits/scan_bloc.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_event.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_state.dart';
 
-/// The "Press & Hold" button. Sends the start once, when the hold completes.
 class HoldToStart extends StatelessWidget {
   final ScanBloc bloc;
 

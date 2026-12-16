@@ -25,5 +25,13 @@ flutter:
   uses-material-design: true
 
   assets:
-    - lib/assets/
+    - lib/assets/onboarding/
+    - lib/assets/scanning/
+    - lib/assets/home/
+    - lib/assets/deviation/
+    - lib/assets/reports/
+    - lib/assets/projects/
+    - lib/assets/settings/
+    - lib/assets/top_bar/
+    - lib/assets/navigation/
     - lib/assets/fonts/

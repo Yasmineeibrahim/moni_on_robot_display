@@ -4,19 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/models/area_viewport.dart';
 
-/// The grid and the two rulers (left and bottom). Both rulers count the
-/// distance from the robot, so each reads 0.00 at the robot and grows
-/// outwards. The ticks follow the zoom.
 class RulerGridPainter extends CustomPainter {
   static const List<double> _labelSteps = [
-    0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, //
+    0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50,
   ];
 
   final AreaViewport view;
 
   RulerGridPainter({required this.view});
 
-  /// Metres between two numbered ticks at this zoom.
   static double labelStep(double scale) {
     for (final double step in _labelSteps) {
       if (step * scale >= 30) return step;
@@ -24,7 +20,6 @@ class RulerGridPainter extends CustomPainter {
     return _labelSteps.last;
   }
 
-  /// Metres between two small ticks (a fraction of [labelStep]).
   static double minorStep(double scale, double labelStep) {
     for (final int parts in [5, 2]) {
       if (labelStep / parts * scale >= 6) return labelStep / parts;
@@ -51,7 +46,6 @@ class RulerGridPainter extends CustomPainter {
     final double ry = view.horizontalRulerY;
     final Offset o = view.origin;
 
-    // vertical ruler: upwards and downwards from the robot's height
     canvas.drawLine(Offset(rx, 6), Offset(rx, ry), line);
     for (final int dir in [1, -1]) {
       for (int n = 0;; n++) {
@@ -74,7 +68,6 @@ class RulerGridPainter extends CustomPainter {
       }
     }
 
-    // horizontal ruler: left and right of the robot
     canvas.drawLine(Offset(rx, ry), Offset(size.width - 6, ry), line);
     for (final int dir in [1, -1]) {
       for (int n = 0;; n++) {
@@ -122,8 +115,6 @@ class RulerGridPainter extends CustomPainter {
     }
   }
 
-  /// Draws [text] so that [anchor] (0..1 in each direction) of it sits on
-  /// [at]. Rotated text reads bottom-to-top, like the ruler in the design.
   static void _text(
     Canvas canvas,
     String text,

@@ -13,7 +13,7 @@ class Settings extends StatelessWidget {
       create: (_) => SettingsCubit()..load(),
       child: BlocBuilder<SettingsCubit, SettingsState>(
         builder: (context, state) => IllustratedList(
-          image: 'lib/assets/image 66.png',
+          image: 'lib/assets/settings/image 66.png',
           imageWidth: 400,
           heading: 'Connection',
           count: state.hasRobot ? 'Robot saved' : 'No robot',

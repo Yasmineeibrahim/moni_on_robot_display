@@ -7,8 +7,6 @@ import 'package:moni_on_robot_display/custom widgets/loading_rings/cubit/loading
 import 'package:moni_on_robot_display/custom widgets/loading_rings/cubit/loading_rings_state.dart';
 import 'package:moni_on_robot_display/painters/red_arcs_painter.dart';
 
-/// Glass rings around the robot. Every ring has two red arcs and all of
-/// them spin and pulse together (used on the loading screen).
 class LoadingRings extends StatelessWidget {
   const LoadingRings({super.key});
 
@@ -27,9 +25,7 @@ class LoadingRings extends StatelessWidget {
               return Stack(
                 alignment: Alignment.center,
                 children: [
-                  // colour behind the glass so the blur is visible
-                  Image.asset('lib/assets/red-glow.png', width: 620),
-                  // frosted glass circles with their red loading arcs
+                  Image.asset('lib/assets/onboarding/red-glow.png', width: 620),
                   for (int i = 0; i < LoadingRingsState.diameters.length; i++)
                     Transform.scale(
                       scale: state.scale,
@@ -74,7 +70,7 @@ class LoadingRings extends StatelessWidget {
                         ),
                       ),
                     ),
-                  Image.asset('lib/assets/image 7.png', height: 300),
+                  Image.asset('lib/assets/onboarding/image 7.png', height: 300),
                 ],
               );
             },

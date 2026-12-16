@@ -7,7 +7,7 @@ class Reports extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const IllustratedList(
-      image: 'lib/assets/reports-illustration_image-61@2x.png',
+      image: 'lib/assets/reports/reports-illustration_image-61@2x.png',
       imageWidth: 440,
       heading: 'Recent Reports',
       count: '2 rooms',

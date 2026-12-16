@@ -5,16 +5,12 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/models/area_viewport.dart';
 
-/// The area being edited: its fill and outline, the length of every side,
-/// the handles to drag, and red badges on the rulers that show how far each
-/// edge is from the robot.
 class AreaShapePainter extends CustomPainter {
   static const double cornerRadius = 15;
   static const double sideHandleRadius = 7;
 
   final AreaViewport view;
 
-  /// Corners in metres from the robot.
   final List<Offset> corners;
 
   AreaShapePainter({required this.view, required this.corners});
@@ -55,7 +51,6 @@ class AreaShapePainter extends CustomPainter {
     }
   }
 
-  /// "1.20 m" on every side, just outside it.
   void _sideLengths(Canvas canvas, List<Offset> px) {
     double twiceArea = 0;
     for (int i = 0; i < px.length; i++) {
@@ -97,7 +92,6 @@ class AreaShapePainter extends CustomPainter {
     painter.paint(canvas, box.topLeft + const Offset(7, 3));
   }
 
-  /// Red pills on the rulers at the area's four extremes.
   void _rulerBadges(Canvas canvas) {
     double minX = corners.first.dx, maxX = minX;
     double minY = corners.first.dy, maxY = minY;
@@ -138,9 +132,9 @@ class AreaShapePainter extends CustomPainter {
     canvas.translate(at.dx, at.dy);
     if (rotate) {
       canvas.rotate(-pi / 2);
-      canvas.translate(-pill.width / 2, 0); // hangs below the ruler
+      canvas.translate(-pill.width / 2, 0);
     } else {
-      canvas.translate(-pill.width / 2, 0); // sits left of the ruler
+      canvas.translate(-pill.width / 2, 0);
     }
     canvas.drawRRect(
       RRect.fromRectAndRadius(pill, const Radius.circular(9)),

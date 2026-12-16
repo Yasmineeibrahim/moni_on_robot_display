@@ -3,16 +3,11 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/models/area_viewport.dart';
 
-/// The robot seen from above, in the middle of the area editor. The front
-/// (the screen side) points the way the robot faces.
 class RobotTopPainter extends CustomPainter {
-  /// Real size of the robot's footprint in metres.
   static const double _sizeMetres = 0.5;
 
   final AreaViewport view;
 
-  /// Heading in radians (counter-clockwise from the right), or null to show
-  /// the robot facing up.
   final double? yaw;
 
   RobotTopPainter({required this.view, required this.yaw});
@@ -41,7 +36,6 @@ class RobotTopPainter extends CustomPainter {
         ..strokeWidth = 1.5,
     );
 
-    // screen on the front
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromCenter(
@@ -54,7 +48,6 @@ class RobotTopPainter extends CustomPainter {
       Paint()..color = const Color(0xFF2B2B2B),
     );
 
-    // yellow sensor strip at the front edge
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromCenter(
@@ -67,7 +60,6 @@ class RobotTopPainter extends CustomPainter {
       Paint()..color = const Color(0xFFF2C200),
     );
 
-    // lidar cap
     canvas.drawCircle(
       Offset(0, side * 0.14),
       side * 0.1,

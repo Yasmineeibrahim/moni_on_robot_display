@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/models/map_info.dart';
 
-/// The robot on the live map: a small white square with a red view cone in
-/// the direction it faces.
 class RobotPosePainter extends CustomPainter {
   final MapInfo map;
   final Offset? pose;
@@ -22,7 +20,7 @@ class RobotPosePainter extends CustomPainter {
 
     canvas.save();
     canvas.translate(center.dx, center.dy);
-    canvas.rotate(-yaw); // the picture's y axis points down
+    canvas.rotate(-yaw);
 
     final Path cone = Path()
       ..moveTo(0, 0)

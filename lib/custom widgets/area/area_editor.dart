@@ -8,11 +8,7 @@ import 'package:moni_on_robot_display/painters/ruler_grid_painter.dart';
 import 'package:moni_on_robot_display/scanning/cubits/area_select_cubit.dart';
 import 'package:moni_on_robot_display/scanning/cubits/area_select_state.dart';
 
-/// The robot in the middle of a metric grid with rulers. Drag a corner or
-/// the middle of a side to change the area; pinch (or use the buttons) to
-/// zoom, which changes the scale of the rulers.
 class AreaEditor extends StatelessWidget {
-  /// How close a finger must be to a handle to pick it up, in pixels.
   static const double _grabPixels = 34;
 
   const AreaEditor({super.key});

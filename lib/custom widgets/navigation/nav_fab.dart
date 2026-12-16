@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// A round floating button beside the bottom bar: a white shell around a
-/// light grey circle. It is never filled red, which marks a selected item.
 class NavFab extends StatelessWidget {
   final Widget icon;
   final VoidCallback? onTap;

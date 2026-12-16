@@ -6,17 +6,6 @@ import 'package:moni_on_robot_display/models/robot_wifi_status.dart';
 import 'package:moni_on_robot_display/models/wifi_network.dart';
 import 'package:moni_on_robot_display/services/robot_ble_exception.dart';
 
-/// Sets up the robot's Wi-Fi over Bluetooth Low Energy.
-///
-/// When the robot has had no Wi-Fi for about a minute it advertises as
-/// `MONI` (the robot ID is not in the name). There is no pairing: we connect
-/// straight from the app, prove the robot ID, read the networks it can see,
-/// write the chosen network, then poll its status until it reports the
-/// address it got.
-///
-/// Usage: [connect] (finds a robot and verifies the ID), then
-/// [readNetworks] (as often as needed), then [join]. Call [dispose] when
-/// leaving the screen.
 class RobotWifiSetupService {
   static final Guid serviceUuid = Guid('6d6f6e69-0001-4000-8000-526f626f7400');
   static final Guid wifiUuid = Guid('6d6f6e69-0002-4000-8000-526f626f7400');
@@ -27,7 +16,6 @@ class RobotWifiSetupService {
   static const String bleName = 'MONI';
   static const Duration scanTimeout = Duration(seconds: 20);
 
-  /// After the first robot is seen, keep scanning a little for other robots.
   static const Duration gatherOthers = Duration(seconds: 2);
   static const Duration connectTimeout = Duration(seconds: 15);
   static const Duration verifyTimeout = Duration(seconds: 3);
@@ -55,11 +43,8 @@ class RobotWifiSetupService {
   Completer<void>? _firstRobot;
   bool _disposed = false;
 
-  /// True while the Bluetooth link to the robot is up.
   bool get isConnected => _device?.isConnected ?? false;
 
-  /// Finds a robot and proves the robot ID to it. If several robots are
-  /// nearby, tries them strongest signal first until one accepts the ID.
   Future<void> connect(String robotId) async {
     await _checkBluetooth();
     final List<BluetoothDevice> robots = await _findRobots();
@@ -92,9 +77,6 @@ class RobotWifiSetupService {
     throw lastError ?? const RobotBleException(notFoundMessage);
   }
 
-  /// Reads the Wi-Fi networks the robot can see, strongest first (the robot
-  /// scans when this is read, which can take a few seconds). Only works after
-  /// [connect] verified the ID; before that the robot answers with [].
   Future<List<WifiNetwork>> readNetworks() async {
     final List<int> bytes;
     try {
@@ -121,10 +103,6 @@ class RobotWifiSetupService {
     }
   }
 
-  /// Sends the Wi-Fi details, then reports the robot's status once a second
-  /// until it connects, fails, refuses the ID, the Bluetooth link drops or
-  /// [joinTimeout] passes. The ID is verified for 10 minutes only, so if the
-  /// robot answers `wrong_id` we verify again once and resend.
   Stream<RobotWifiStatus> join({
     required String robotId,
     required String ssid,
@@ -136,8 +114,6 @@ class RobotWifiSetupService {
     bool reverified = false;
     final DateTime deadline = DateTime.now().add(joinTimeout);
 
-    // The robot sets "connecting" a moment after the write; an older answer
-    // (e.g. a previous "failed") must not be taken for this attempt.
     await Future.delayed(pollEvery);
 
     while (!_disposed && DateTime.now().isBefore(deadline)) {
@@ -167,14 +143,12 @@ class RobotWifiSetupService {
     }
   }
 
-  /// Cancels any scan and drops the Bluetooth link.
   Future<void> disconnect() async {
     await _stopScan();
     final BluetoothDevice? device = _device;
     if (device != null) await _safeDisconnect(device);
   }
 
-  /// Call when leaving the screen.
   Future<void> dispose() async {
     _disposed = true;
     final Completer<void>? scanning = _firstRobot;
@@ -202,8 +176,6 @@ class RobotWifiSetupService {
     }
   }
 
-  /// Sends the typed robot ID and reads the robot's answer: verified,
-  /// wrongId or locked. Waits up to [verifyTimeout] if it still says idle.
   Future<RobotWifiStatusKind> _verify(String robotId) async {
     try {
       await _id!.write(utf8.encode(jsonEncode({'id': robotId})));
@@ -255,8 +227,6 @@ class RobotWifiSetupService {
     }
   }
 
-  /// Scans for robots (they advertise the setup service and the name MONI)
-  /// and returns every one seen, strongest signal first.
   Future<List<BluetoothDevice>> _findRobots() async {
     final Map<DeviceIdentifier, ScanResult> found = {};
     final Completer<void> first = Completer();
@@ -317,7 +287,6 @@ class RobotWifiSetupService {
   Future<void> _connectDevice(BluetoothDevice device) async {
     try {
       await device.connect(
-        // flutter_blue_plus is free for educational / non-profit use only.
         license: License.nonprofit,
         timeout: connectTimeout,
       );
@@ -365,9 +334,6 @@ class RobotWifiSetupService {
     }
   }
 
-  /// Reconnects if the link dropped between steps (e.g. after a failed join).
-  /// The robot remembers a verified ID for 10 minutes, so no new check is
-  /// needed; [join] verifies again if the robot says wrong_id.
   Future<void> _ensureConnected() async {
     final BluetoothDevice? device = _device;
     if (device == null) {

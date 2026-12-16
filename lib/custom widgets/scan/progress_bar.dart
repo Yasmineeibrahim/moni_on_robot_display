@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
 class AppProgressBar extends StatelessWidget {
-  /// 0..1, or null while working with no known percentage (a moving bar).
   final double? value;
   final double height;
   final Color trackColor;
@@ -33,7 +32,7 @@ class AppProgressBar extends StatelessWidget {
       duration: const Duration(milliseconds: 400),
       curve: Curves.easeOut,
       builder: (context, fill, _) => Container(
-        width: double.infinity, // or an empty bar would have no width
+        width: double.infinity,
         height: height,
         decoration: BoxDecoration(
           color: trackColor,

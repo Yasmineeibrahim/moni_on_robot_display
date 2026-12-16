@@ -4,8 +4,6 @@ import 'package:flutter/animation.dart';
 import 'package:moni_on_robot_display/core/animation/animated_cubit.dart';
 import 'package:moni_on_robot_display/custom widgets/record_button/cubit/record_button_state.dart';
 
-/// Press and hold: the red dot grows until it fills the screen, then
-/// [onCompleted] fires. Letting go early shrinks it back.
 class RecordButtonCubit extends AnimatedCubit<RecordButtonState> {
   final double size;
   VoidCallback? onCompleted;
@@ -26,8 +24,6 @@ class RecordButtonCubit extends AnimatedCubit<RecordButtonState> {
       });
   }
 
-  /// Starts filling. [center] is the button centre on screen, [unit] the
-  /// screen pixels per design unit (the canvas is scaled to fit).
   void start({
     required Size screen,
     required Offset center,
@@ -51,7 +47,6 @@ class RecordButtonCubit extends AnimatedCubit<RecordButtonState> {
     }
   }
 
-  /// Enabled again after a failure: shrink the red fill back to the button.
   void setEnabled(bool enabled) {
     if (enabled == state.enabled) return;
     emit(state.copyWith(enabled: enabled));

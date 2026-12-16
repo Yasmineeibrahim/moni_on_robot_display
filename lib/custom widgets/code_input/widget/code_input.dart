@@ -12,7 +12,6 @@ class CodeInput extends StatelessWidget {
   final double height;
   final ValueChanged<String>? onChanged;
 
-  /// Digits to show already filled in.
   final String initialText;
 
   const CodeInput({

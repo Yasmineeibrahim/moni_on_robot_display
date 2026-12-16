@@ -7,7 +7,6 @@ class WifiField extends StatelessWidget {
   final bool obscure;
   final ValueChanged<String> onChanged;
 
-  /// Optional widget at the end of the field (e.g. a show/hide eye).
   final Widget? suffix;
 
   const WifiField({

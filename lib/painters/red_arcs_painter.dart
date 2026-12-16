@@ -3,7 +3,6 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// Two red arcs on opposite sides of a circle that fade out at their ends.
 class RedArcsPainter extends CustomPainter {
   final double rotation;
 
@@ -26,7 +25,6 @@ class RedArcsPainter extends CustomPainter {
       ],
     );
 
-    // blurred glow
     canvas.drawArc(
       rect,
       0,
@@ -39,7 +37,6 @@ class RedArcsPainter extends CustomPainter {
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
     );
 
-    // sharp line on top
     canvas.drawArc(
       rect,
       0,
@@ -61,8 +58,8 @@ class RedArcsPainter extends CustomPainter {
 
     canvas.save();
     canvas.translate(size.width / 2, size.height / 2);
-    drawArc(canvas, radius, rotation - pi * 0.5); // top right
-    drawArc(canvas, radius, rotation + pi * 0.5); // bottom left
+    drawArc(canvas, radius, rotation - pi * 0.5);
+    drawArc(canvas, radius, rotation + pi * 0.5);
     canvas.restore();
   }
 

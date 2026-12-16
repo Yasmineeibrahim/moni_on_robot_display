@@ -3,19 +3,14 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/glow_border/widget/glow_border.dart';
 
-/// A large choice card: a picture, a thin divider, then a title and a short
-/// description, on a soft pink gradient.
 class DeviationCard extends StatelessWidget {
   final String iconAsset;
 
-  /// Width of the picture file when drawn, and the shift that centres its
-  /// drawing: the files have uneven empty borders.
   final double iconWidth;
   final Offset iconShift;
   final String title;
   final String description;
 
-  /// Gradient from the top left to the bottom right corner.
   final List<Color> colors;
   final VoidCallback? onTap;
 

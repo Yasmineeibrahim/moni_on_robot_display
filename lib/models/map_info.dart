@@ -1,18 +1,13 @@
 import 'dart:ui';
 
-/// Where the robot's map image sits in the world (from `/state` -> `map`).
 class MapInfo {
-  /// Changes whenever the robot has a new map picture.
   final int seq;
 
-  /// Size of the map picture in pixels.
   final int width;
   final int height;
 
-  /// Metres per pixel.
   final double resolution;
 
-  /// World position (metres) of the bottom-left corner of the picture.
   final double originX;
   final double originY;
 
@@ -25,8 +20,6 @@ class MapInfo {
     required this.originY,
   });
 
-  /// Reads the `map` object of `/state`. Returns null when it is missing or
-  /// incomplete (no map yet).
   static MapInfo? fromJson(Object? json) {
     if (json is! Map) return null;
     double? number(String key) {
@@ -50,13 +43,11 @@ class MapInfo {
     );
   }
 
-  /// World metres -> map picture pixels (y goes down in the picture).
   Offset worldToPixel(double x, double y) => Offset(
         (x - originX) / resolution,
         height - (y - originY) / resolution,
       );
 
-  /// Map picture pixels -> world metres.
   Offset pixelToWorld(Offset pixel) => Offset(
         pixel.dx * resolution + originX,
         (height - pixel.dy) * resolution + originY,

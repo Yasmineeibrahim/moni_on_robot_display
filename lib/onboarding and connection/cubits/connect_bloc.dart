@@ -5,13 +5,10 @@ import 'package:moni_on_robot_display/onboarding and connection/cubits/connect_s
 import 'package:moni_on_robot_display/services/robot_address_store.dart';
 import 'package:moni_on_robot_display/services/robot_finder.dart';
 
-/// Handles the robot ID typed on the connect screen and looks for the robot
-/// on the Wi-Fi before any Bluetooth setup.
 class ConnectBloc extends Bloc<ConnectEvent, ConnectState> {
   final RobotFinder _finder;
   final RobotAddressStore _store;
 
-  /// [initialId] is the last robot ID that worked ('' if none).
   ConnectBloc({
     String initialId = '',
     RobotFinder? finder,

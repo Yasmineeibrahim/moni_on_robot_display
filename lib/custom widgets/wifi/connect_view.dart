@@ -78,7 +78,7 @@ class ConnectView extends StatelessWidget {
                           left: -490,
                           top: 177,
                           width: 1163,
-                          child: Image.asset('lib/assets/connect-image-2.png'),
+                          child: Image.asset('lib/assets/onboarding/connect-image-2.png'),
                         ),
                         const Positioned(
                             left: 436, top: 425, child: RobotIdTag()),

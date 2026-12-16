@@ -2,12 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// Shown in place of the area editor while the robot's position loads, or
-/// when it could not be loaded (tap to try again).
 class AreaStatusMessage extends StatelessWidget {
   final bool loading;
 
-  /// Why it failed.
   final String message;
   final VoidCallback onRetry;
 

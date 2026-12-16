@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/custom widgets/cards/deviation_card.dart';
 
-/// Choose what to compare the scan with: 2D drawings or a 3D model. Shown on
-/// the home screen when the middle item of the bottom bar is selected.
 class DeviationUpload extends StatelessWidget {
   const DeviationUpload({super.key});
 
@@ -11,7 +9,7 @@ class DeviationUpload extends StatelessWidget {
     return const Column(
       children: [
         DeviationCard(
-          iconAsset: 'lib/assets/cad-upload-icon_image-53@2x.png',
+          iconAsset: 'lib/assets/deviation/cad-upload-icon_image-53@2x.png',
           iconWidth: 310,
           iconShift: Offset(-17, -15),
           title: '2D DEVIATION',
@@ -20,7 +18,7 @@ class DeviationUpload extends StatelessWidget {
         ),
         SizedBox(height: 96),
         DeviationCard(
-          iconAsset: 'lib/assets/3d-model-scan-icon_image-54@2x.png',
+          iconAsset: 'lib/assets/deviation/3d-model-scan-icon_image-54@2x.png',
           iconWidth: 290,
           iconShift: Offset(16, -5),
           title: '3D DEVIATION',

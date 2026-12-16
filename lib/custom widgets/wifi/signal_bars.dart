@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// Wi-Fi strength as four bars; [bars] of them are filled.
 class SignalBars extends StatelessWidget {
   final int bars;
   final double height;

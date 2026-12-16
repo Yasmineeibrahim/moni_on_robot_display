@@ -13,8 +13,6 @@ import 'package:moni_on_robot_display/scanning/models/scan_mode.dart';
 import 'package:moni_on_robot_display/custom widgets/scan/live_map.dart';
 import 'package:moni_on_robot_display/custom widgets/scan/scan_stats_card.dart';
 
-/// Shown while the robot maps: the live map, progress, time, area and
-/// points, with Pause / Enough / STOP. Uses the scan bloc of the scan screen.
 class ScanningProgress extends StatelessWidget {
   final ScanMode mode;
 

@@ -20,8 +20,6 @@ import 'package:moni_on_robot_display/scanning/screens/scan_options.dart';
 import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
 import 'package:moni_on_robot_display/settings/screens/settings_list.dart';
 
-/// The home screen. The bottom bar picks the 2D or 3D model (as-built scan,
-/// design (BIM) or deviation) or, on its middle item, the deviation uploads.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -52,7 +50,6 @@ class HomeScreen extends StatelessWidget {
                     top: 105,
                     left: -300,
                     right: -300,
-                    // the bottom bar picks what this screen shows
                     child: camera
                         ? const BigTitle('CAMERA', fontSize: 196)
                         : deviation
@@ -145,7 +142,7 @@ class HomeScreen extends StatelessWidget {
                       child: InteractiveViewer(
                         maxScale: 4,
                         child: Image.asset(
-                          'lib/assets/3d-floor-plan_image-50@2x.png',
+                          'lib/assets/home/3d-floor-plan_image-50@2x.png',
                           fit: BoxFit.contain,
                         ),
                       ),
@@ -183,7 +180,7 @@ class HomeScreen extends StatelessWidget {
                               );
                             },
                             icon: Image.asset(
-                              'lib/assets/nav-scan-add-icon_image-42@2x.png',
+                              'lib/assets/navigation/nav-scan-add-icon_image-42@2x.png',
                               width: 44,
                               height: 44,
                               color: AppColors.red,

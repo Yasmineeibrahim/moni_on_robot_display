@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// A white circle with a red outline and a red icon.
 class RoundIconButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;

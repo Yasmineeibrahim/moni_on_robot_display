@@ -19,7 +19,7 @@ class StartScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 318),
             child: Image.asset(
-              'lib/assets/moni-wordmark.png',
+              'lib/assets/onboarding/moni-wordmark.png',
               width: double.infinity,
               fit: BoxFit.fitWidth,
             ),
@@ -30,7 +30,7 @@ class StartScreen extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.only(top: 10),
-            child: Image.asset('lib/assets/robot-image-3.png', width: 808),
+            child: Image.asset('lib/assets/onboarding/robot-image-3.png', width: 808),
           ),
           const Padding(
             padding: EdgeInsets.only(left: 100, top: 80),
@@ -99,7 +99,6 @@ class StartScreen extends StatelessWidget {
                       BorderedButton(
                         text: 'Ready When You Are →',
                         onTap: () async {
-                          // fill in the robot ID used last time
                           final String lastId =
                               await RobotAddressStore().loadRobotId();
                           if (!context.mounted) return;

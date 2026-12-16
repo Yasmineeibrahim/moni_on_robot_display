@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_on_robot_display/services/robot_address_store.dart';
 import 'package:moni_on_robot_display/settings/cubits/settings_state.dart';
 
-/// Loads the robot address saved by the Wi-Fi setup.
 class SettingsCubit extends Cubit<SettingsState> {
   final RobotAddressStore _store;
 

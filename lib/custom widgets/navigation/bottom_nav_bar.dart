@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// The floating white bar at the bottom: 2D, 3D model, target, chart,
-/// report. A glowing red circle slides to the selected item.
 class BottomNavBar extends StatelessWidget {
   final int selected;
   final ValueChanged<int> onSelected;
@@ -17,15 +15,12 @@ class BottomNavBar extends StatelessWidget {
   static const double _circle = 64;
   static const Duration _slide = Duration(milliseconds: 320);
 
-  /// Icon, the size of its picture, and the shift that centres its drawing.
-  /// The 2D picture has a wide empty border, so it is drawn larger and cropped,
-  /// and its drawing sits right of and below the middle.
   static const List<(String, double, Offset)> _icons = [
-    ('lib/assets/nav-2d-icon_image-40@2x.png', 70, Offset(-5.3, -1.6)),
-    ('lib/assets/nav-3d-model-icon-active_image-46@2x.png', 42, Offset.zero),
-    ('lib/assets/nav-target-icon_image-43@2x.png', 39, Offset.zero),
-    ('lib/assets/nav-chart-icon_image-44@2x.png', 35, Offset.zero),
-    ('lib/assets/nav-report-settings-icon_image-52@2x.png', 37, Offset.zero),
+    ('lib/assets/navigation/nav-2d-icon_image-40@2x.png', 70, Offset(-5.3, -1.6)),
+    ('lib/assets/navigation/nav-3d-model-icon-active_image-46@2x.png', 42, Offset.zero),
+    ('lib/assets/navigation/nav-target-icon_image-43@2x.png', 39, Offset.zero),
+    ('lib/assets/navigation/nav-chart-icon_image-44@2x.png', 35, Offset.zero),
+    ('lib/assets/navigation/nav-report-settings-icon_image-52@2x.png', 37, Offset.zero),
   ];
 
   @override

@@ -1,10 +1,8 @@
 import 'package:flutter/animation.dart';
 
 class RecordButtonState {
-  /// How far the button has been held, 0..1.
   final double progress;
 
-  /// Scale the inner dot needs to cover the screen from the button centre.
   final double maxScale;
 
   final bool enabled;
@@ -15,7 +13,6 @@ class RecordButtonState {
     this.enabled = true,
   });
 
-  /// Current scale of the red dot.
   double get scale => 1 + (maxScale - 1) * Curves.easeIn.transform(progress);
 
   RecordButtonState copyWith({

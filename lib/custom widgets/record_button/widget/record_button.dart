@@ -29,7 +29,6 @@ class RecordButton extends StatelessWidget {
       ),
       child: Builder(builder: (context) {
         final RecordButtonCubit cubit = context.read<RecordButtonCubit>();
-        // keep the cubit in step with what the parent passes in
         cubit.onCompleted = onCompleted;
         if (cubit.state.enabled != enabled) {
           WidgetsBinding.instance.addPostFrameCallback((_) {

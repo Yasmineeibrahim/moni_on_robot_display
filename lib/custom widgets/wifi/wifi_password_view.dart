@@ -10,8 +10,6 @@ import 'package:moni_on_robot_display/custom widgets/wifi/wifi_field.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_setup_cubit.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_setup_state.dart';
 
-/// Step 5: the password (skipped for open networks) and the Connect button.
-/// For "Other network..." the name is typed here too.
 class WifiPasswordView extends StatelessWidget {
   const WifiPasswordView({super.key});
 

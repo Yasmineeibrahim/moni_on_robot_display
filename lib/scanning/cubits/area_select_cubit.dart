@@ -6,13 +6,10 @@ import 'package:moni_on_robot_display/scanning/cubits/area_select_state.dart';
 import 'package:moni_on_robot_display/scanning/models/map_readiness.dart';
 import 'package:moni_on_robot_display/scanning/services/robot_service.dart';
 
-/// Holds the area being edited around the robot: a rectangle or a polygon,
-/// in metres from the robot. All the geometry of dragging lives here.
 class AreaSelectCubit extends Cubit<AreaSelectState> {
   static const double _snap = 0.05;
   static const double _minSide = 0.2;
 
-  /// A new area: a 2 m square around the robot.
   static const List<Offset> _defaultCorners = [
     Offset(-1, 1),
     Offset(1, 1),
@@ -22,16 +19,12 @@ class AreaSelectCubit extends Cubit<AreaSelectState> {
 
   final RobotService _robot;
 
-  /// What the finger is dragging right now (not shown, so not in the state).
   int? _cornerDrag;
   int? _edgeDrag;
   double _baseScale = AreaSelectState.defaultScale;
 
   AreaSelectCubit(this._robot) : super(const AreaSelectState());
 
-  /// Gets the robot's map ready first (a new one on the first scan), so that
-  /// the area is measured on the map it will scan. Then reads where the robot
-  /// is and shows the default area around it.
   Future<void> load() async {
     emit(const AreaSelectState());
     final MapReadiness map = await _robot.ensureMap();
@@ -63,7 +56,6 @@ class AreaSelectCubit extends Cubit<AreaSelectState> {
         scale: AreaSelectState.defaultScale,
       ));
 
-  /// Switching to a rectangle squares the area off to its bounding box.
   void setPolygonMode(bool polygon) {
     if (polygon == state.polygonMode) return;
     emit(state.copyWith(
@@ -71,8 +63,6 @@ class AreaSelectCubit extends Cubit<AreaSelectState> {
       corners: polygon ? state.corners : _boundingBox(state.corners),
     ));
   }
-
-  // ----- zoom -----
 
   void zoomBy(double factor) => _setScale(state.scale * factor);
 
@@ -82,13 +72,8 @@ class AreaSelectCubit extends Cubit<AreaSelectState> {
 
   void pinchStart() => _baseScale = state.scale;
 
-  /// [factor] is the pinch size since it started.
   void pinchUpdate(double factor) => _setScale(_baseScale * factor);
 
-  // ----- dragging -----
-
-  /// A finger went down at [point] (metres). Picks up a corner or the middle
-  /// of a side when one is within [radius] metres. Returns true if it did.
   bool grab(Offset point, double radius) {
     _cornerDrag = null;
     _edgeDrag = null;
@@ -121,7 +106,6 @@ class AreaSelectCubit extends Cubit<AreaSelectState> {
     if (edge == null) return false;
 
     if (state.polygonMode) {
-      // dragging the middle of a side pulls out a new corner
       final List<Offset> next = [...c]..insert(edge + 1, midpoint(edge));
       emit(state.copyWith(corners: next));
       _cornerDrag = edge + 1;
@@ -138,7 +122,6 @@ class AreaSelectCubit extends Cubit<AreaSelectState> {
     _edgeDrag = null;
   }
 
-  /// The finger moved to [point] (metres).
   void dragTo(Offset point) {
     final Offset p = Offset(_round(point.dx), _round(point.dy));
     final int? corner = _cornerDrag;
@@ -162,12 +145,10 @@ class AreaSelectCubit extends Cubit<AreaSelectState> {
     final double dy = _keepApart(p.dy, opposite.dy);
     final bool left = dx < opposite.dx;
     final bool top = dy > opposite.dy;
-    // the dragged corner may cross over the opposite one
     _cornerDrag = left ? (top ? 0 : 3) : (top ? 1 : 2);
     emit(state.copyWith(corners: _rect(dx, dy, opposite.dx, opposite.dy)));
   }
 
-  /// Sides: 0 top, 1 right, 2 bottom, 3 left. Moves only that side.
   void _dragRectEdge(int edge, Offset p) {
     final List<Offset> c = state.corners;
     final double minX = c[0].dx, maxX = c[1].dx, maxY = c[0].dy, minY = c[2].dy;
@@ -191,7 +172,6 @@ class AreaSelectCubit extends Cubit<AreaSelectState> {
     }
   }
 
-  /// Double-tap on a corner of a polygon removes it (3 corners stay).
   void removeCorner(Offset point, double radius) {
     if (!state.polygonMode || state.corners.length <= 3) return;
     for (int i = 0; i < state.corners.length; i++) {
@@ -202,9 +182,6 @@ class AreaSelectCubit extends Cubit<AreaSelectState> {
     }
   }
 
-  // ----- geometry helpers -----
-
-  /// Middle of the side that starts at corner [i].
   Offset midpoint(int i) {
     final List<Offset> c = state.corners;
     return (c[i] + c[(i + 1) % c.length]) / 2;
@@ -236,7 +213,6 @@ class AreaSelectCubit extends Cubit<AreaSelectState> {
     return _rect(r.left, r.bottom, r.right, r.top);
   }
 
-  /// Rectangle corners from any two opposite corners.
   List<Offset> _rect(double x1, double y1, double x2, double y2) {
     final double left = x1 < x2 ? x1 : x2;
     final double right = x1 < x2 ? x2 : x1;

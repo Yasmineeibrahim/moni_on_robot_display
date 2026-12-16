@@ -3,12 +3,6 @@ import 'dart:ui' as ui;
 
 import 'package:moni_on_robot_display/models/map_picture.dart';
 
-/// The robot's map picture paints cells it has not seen yet in grey. This
-/// makes those cells transparent so only the mapped area is drawn, and counts
-/// the floor and wall cells.
-///
-/// Walls (dark) and free space (light) are kept; anything in between is
-/// treated as "unknown". Returns the original bytes if decoding fails.
 Future<MapPicture> readMapPicture(Uint8List png) async {
   try {
     final ui.Codec codec = await ui.instantiateImageCodec(png);

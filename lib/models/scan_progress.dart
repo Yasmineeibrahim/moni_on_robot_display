@@ -1,14 +1,11 @@
 import 'dart:ui';
 
-/// What the robot says about the scan it is running (from `/state`).
 class ScanProgress {
-  /// Modes in which the robot is scanning.
   static const List<String> activeModes = ['exploring', 'area', 'paused'];
 
   final String mode;
   final String message;
 
-  /// Why the robot is not healthy (only when `health.ok` is false).
   final String healthWhy;
 
   final double? coverage;
@@ -16,14 +13,11 @@ class ScanProgress {
   final String quality;
   final int? frames;
 
-  /// Name of the 3D scan being recorded (null when not recording).
   final String? session;
 
-  /// Area mapped so far in square metres, and 3D points collected.
   final double? areaM2;
   final int? points;
 
-  /// Robot position on the map in metres, and its heading in radians.
   final Offset? pose;
   final double yaw;
 
@@ -42,19 +36,16 @@ class ScanProgress {
     this.yaw = 0,
   });
 
-  /// Mapping progress 0..1 (from the coverage, which is a percentage).
   double get progress => ((coverage ?? 0) / 100).clamp(0.0, 1.0);
 
   bool get isActive => activeModes.contains(mode);
 
-  /// Coverage as a text like "42%". The robot reports 0..1.
   String get coverageText {
     final double? value = coverage;
     if (value == null) return '-';
     return '${value.round()}%';
   }
 
-  /// Why the scan did not start, for the user.
   String get failureText {
     final List<String> parts = [
       if (message.isNotEmpty) message,

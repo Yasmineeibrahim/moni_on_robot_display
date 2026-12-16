@@ -15,13 +15,7 @@ import 'package:moni_on_robot_display/settings/screens/settings_screen.dart';
 import 'package:moni_on_robot_display/scanning/screens/scan_select_area.dart';
 import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
 
-/// Lets the user choose between scanning chosen rooms or the whole floor.
-/// The picked option shows as the selected (pink) button and its floor plan.
-///
-/// Tap an option to select it; tap the selected option again to continue to
-/// the scan screen.
 class ScanOptions extends StatelessWidget {
-  /// Address of the robot on the Wi-Fi, passed on to the scan screen.
   final String baseUrl;
 
   const ScanOptions({super.key, required this.baseUrl});
@@ -56,7 +50,6 @@ class ScanOptions extends StatelessWidget {
                     ),
                   ),
                 ),
-                // floor plan that matches the selected option
                 Positioned(
                   left: 0,
                   right: 0,
@@ -79,7 +72,7 @@ class ScanOptions extends StatelessWidget {
                           mode,
                           ScanMode.specificArea,
                           'Select Specific Area',
-                          'lib/assets/scan-layers-icon.png',
+                          'lib/assets/scanning/scan-layers-icon.png',
                         ),
                         const SizedBox(height: 24),
                         _option(
@@ -87,7 +80,7 @@ class ScanOptions extends StatelessWidget {
                           mode,
                           ScanMode.wholeArea,
                           'Explore The Whole Area',
-                          'lib/assets/scan-area-icon.png',
+                          'lib/assets/scanning/scan-area-icon.png',
                         ),
                       ],
                     ),

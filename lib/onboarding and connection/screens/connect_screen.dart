@@ -8,14 +8,11 @@ import 'package:moni_on_robot_display/onboarding and connection/screens/connect_
 import 'package:moni_on_robot_display/onboarding and connection/screens/successful_connect.dart';
 import 'package:moni_on_robot_display/onboarding and connection/screens/wifi_screen.dart';
 
-/// Asks for the robot ID, then looks for the robot on the Wi-Fi. Only when
-/// no robot answers there does it continue with the Bluetooth Wi-Fi setup.
 class ConnectScreen extends StatelessWidget {
   static const String notOnWifiHint =
       'Robot not found on this Wi-Fi. If it has no Wi-Fi, wait 1 minute for it '
       'to start Bluetooth setup.';
 
-  /// Robot ID to show already filled in (the last one used).
   final String initialId;
 
   const ConnectScreen({super.key, this.initialId = ''});

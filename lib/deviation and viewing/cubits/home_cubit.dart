@@ -3,7 +3,6 @@ import 'package:moni_on_robot_display/deviation and viewing/cubits/home_state.da
 import 'package:moni_on_robot_display/scanning/services/robot_service.dart';
 import 'package:moni_on_robot_display/services/robot_address_store.dart';
 
-/// What is selected on the home screen.
 class HomeCubit extends Cubit<HomeState> {
   final RobotAddressStore _store;
 

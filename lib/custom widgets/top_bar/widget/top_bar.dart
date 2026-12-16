@@ -37,7 +37,7 @@ class TopBar extends StatelessWidget {
     final int? wheels = robot.wheels;
     final List<Widget> chips = [
       if (robot.connected)
-        const TopBarChip(asset: 'lib/assets/image 22.png', iconSize: 44)
+        const TopBarChip(asset: 'lib/assets/top_bar/image 22.png', iconSize: 44)
       else
         const TopBarChip(
           iconWidget: Icon(
@@ -47,18 +47,18 @@ class TopBar extends StatelessWidget {
           ),
         ),
       TopBarChip(
-        asset: 'lib/assets/image 23.png',
+        asset: 'lib/assets/top_bar/image 23.png',
         label: battery == null ? '--' : '$battery%',
         labelColor: robot.batteryLow ? AppColors.red : AppColors.black,
         iconSize: 34,
       ),
       TopBarChip(
-        asset: 'lib/assets/image 24.png',
+        asset: 'lib/assets/top_bar/image 24.png',
         label: wheels == null ? '--' : '$wheels%',
         labelColor: robot.wheelsBad ? AppColors.red : AppColors.black,
         iconSize: 34,
       ),
-      const TopBarChip(asset: 'lib/assets/image 25.png', iconSize: 38),
+      const TopBarChip(asset: 'lib/assets/top_bar/image 25.png', iconSize: 38),
     ];
 
     return BlocProvider(
@@ -75,7 +75,6 @@ class TopBar extends StatelessWidget {
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      // chips slide out from under the toggle, one after another
                       for (int i = 0; i < chips.length; i++)
                         Positioned(
                           left: step * (i + 1) * state.chipProgress(i),
@@ -88,7 +87,6 @@ class TopBar extends StatelessWidget {
                             ),
                           ),
                         ),
-                      // the toggle icon, always on top
                       Positioned(
                         left: 0,
                         top: 0,
@@ -111,14 +109,14 @@ class TopBar extends StatelessWidget {
             ),
             const Spacer(),
             TopBarChip(
-              asset: 'lib/assets/image 55.png',
+              asset: 'lib/assets/top_bar/image 55.png',
               iconSize: 38,
               onTap: onProfileTap,
               active: profileActive,
             ),
             const SizedBox(width: 6),
             TopBarChip(
-              asset: 'lib/assets/image 27.png',
+              asset: 'lib/assets/top_bar/image 27.png',
               iconSize: 34,
               onTap: onSettingsTap,
             ),

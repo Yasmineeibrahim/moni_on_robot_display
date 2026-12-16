@@ -7,7 +7,7 @@ class Projects extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const IllustratedList(
-      image: 'lib/assets/image 67.png',
+      image: 'lib/assets/projects/image 67.png',
       imageWidth: 390,
       heading: 'Recent Projects',
       count: '2 projects',

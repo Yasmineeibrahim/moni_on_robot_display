@@ -1,6 +1,5 @@
 import 'dart:math';
 
-/// One red tick of the gauge. Angles are in radians.
 class GaugeTick {
   final double angle;
   final double radius;
@@ -24,10 +23,8 @@ class LiveGaugeState {
   static const double firstAngle = 152;
   static const double lastAngle = 254;
 
-  /// Tilt of the whole gauge, radians.
   final double sway;
 
-  /// Brightness of the arc glow, 0.5..1.
   final double glow;
   final List<GaugeTick> ticks;
 
@@ -39,7 +36,6 @@ class LiveGaugeState {
 
   static double _rad(double degrees) => degrees * pi / 180;
 
-  /// A bright spot running along the ticks: 1 at its centre, 0 beyond 3 ticks.
   static double _scanLight(double distance) {
     if (distance.abs() >= 3) return 0;
     return 0.5 + 0.5 * cos(distance / 3 * pi);

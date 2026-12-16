@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:moni_on_robot_display/core/animation/animated_cubit.dart';
 
-/// Runs one endless 0..1 loop and emits `toState(progress)` on every frame.
 abstract class LoopCubit<S> extends AnimatedCubit<S> {
   final S Function(double progress) _toState;
 

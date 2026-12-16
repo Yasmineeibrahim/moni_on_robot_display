@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// A floating upright capsule of round icon buttons; the selected one is
-/// filled red and glows.
 class SideOptionsBar extends StatelessWidget {
   final List<IconData> icons;
   final int selected;

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// A red circle that draws itself (first 55% of [t]), then a tick that is
-/// written inside it.
 class CheckPainter extends CustomPainter {
   final double t;
 
@@ -16,7 +14,6 @@ class CheckPainter extends CustomPainter {
     final Rect rect = Offset.zero & size;
     final Path circle = Path()..addArc(rect.deflate(2), -1.5708, 6.28318);
 
-    // soft fill + glow fade in with the circle
     canvas.drawCircle(
       rect.center,
       size.width / 2 - 2,

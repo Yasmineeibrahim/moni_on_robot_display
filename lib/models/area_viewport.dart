@@ -1,9 +1,6 @@
 import 'dart:ui';
 
-/// Maps between metres around the robot (x right, y up, robot at 0,0) and
-/// pixels of the area editor. [scale] is pixels per metre (the zoom).
 class AreaViewport {
-  /// Space kept for the rulers on the left and at the bottom.
   static const double rulerX = 92;
   static const double rulerBottom = 84;
 
@@ -12,11 +9,9 @@ class AreaViewport {
 
   const AreaViewport({required this.size, required this.scale});
 
-  /// Pixel position of the vertical ruler line and horizontal ruler line.
   double get verticalRulerX => rulerX;
   double get horizontalRulerY => size.height - rulerBottom;
 
-  /// Where the robot (0, 0 metres) is drawn: centre of the free space.
   Offset get origin => Offset(
         (verticalRulerX + size.width) / 2,
         horizontalRulerY / 2,

@@ -1,7 +1,5 @@
-/// The three versions of the model the viewing bar switches between.
 enum ModelView { asBuilt, design, deviation }
 
-/// The tools in the side bar.
 enum ModelTool { layers, measure, laser }
 
 class HomeState {
@@ -11,7 +9,6 @@ class HomeState {
   final ModelView view;
   final ModelTool tool;
 
-  /// Selected item of the bottom bar (1 is the 3D model).
   final int navIndex;
 
   const HomeState({

@@ -19,7 +19,6 @@ class LidarRings extends StatelessWidget {
           height: LidarRingsState.boxHeight,
           child: BlocBuilder<LidarRingsCubit, LidarRingsState>(
             builder: (context, state) {
-              // (line width, color, blur, fill) for each glowing layer
               final List<(double, Color, double, Gradient?)> layers = [
                 (
                   0,

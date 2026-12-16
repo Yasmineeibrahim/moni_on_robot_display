@@ -10,21 +10,15 @@ import 'package:moni_on_robot_display/scanning/models/map_readiness.dart';
 import 'package:moni_on_robot_display/scanning/models/scan_mode.dart';
 import 'package:moni_on_robot_display/scanning/services/robot_service.dart';
 
-/// Starts the robot's exploration, waits until the robot confirms it, then
-/// follows the scan until it ends.
 class ScanBloc extends Bloc<ScanEvent, ScanState> {
   static const Duration _pollEvery = Duration(milliseconds: 500);
   static const Duration _startTimeout = Duration(seconds: 3);
 
-  /// How long the robot may report "not scanning" before the scan counts as
-  /// over. It can briefly report another mode (planning, switching phases),
-  /// which must not end the scan.
   static const Duration _idleGrace = Duration(seconds: 8);
 
   final RobotService _robot;
   final ScanMode mode;
 
-  /// Corners of the area in map metres (for a specific-area scan).
   final List<Offset> polygon;
 
   ScanBloc(
@@ -104,7 +98,6 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
       return;
     }
 
-    // "started" only counts once the robot says it is exploring
     ScanProgress? last;
     final DateTime deadline = DateTime.now().add(_startTimeout);
     while (!isClosed && DateTime.now().isBefore(deadline)) {
@@ -131,7 +124,6 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
     ));
   }
 
-  /// Follows the scan until the robot is no longer scanning.
   Future<void> _follow(Emitter<ScanState> emit) async {
     DateTime? idleSince;
     String? session = state.progress.session;
@@ -163,8 +155,6 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
 
   bool _loadingMap = false;
 
-  /// Downloads the map picture when the robot has a new one (its `seq`
-  /// changed). Runs in the background so the polling never waits for it.
   void _refreshMap(Emitter<ScanState> emit, Map<String, dynamic> json) {
     final MapInfo? info = MapInfo.fromJson(json['map']);
     if (info == null || _loadingMap) return;
@@ -173,7 +163,6 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
     _robot.fetchMap().then((picture) {
       _loadingMap = false;
       if (picture == null || isClosed || emit.isDone) return;
-      // the whole map's floor is only this scan's area when exploring it all
       final bool counted = picture.freeCells > 0;
       emit(state.copyWith(
         mapImage: picture.png,

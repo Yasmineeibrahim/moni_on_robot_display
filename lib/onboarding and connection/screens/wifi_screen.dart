@@ -8,13 +8,9 @@ import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_setu
 import 'package:moni_on_robot_display/onboarding and connection/screens/connect_failed.dart';
 import 'package:moni_on_robot_display/onboarding and connection/screens/successful_connect.dart';
 
-/// Sets up the robot's Wi-Fi over Bluetooth: finds the robot, lists the
-/// networks it sees, asks for the password and waits until it has joined.
-/// Leaving the screen cancels the scan and drops the Bluetooth link.
 class WifiScreen extends StatelessWidget {
   final String robotId;
 
-  /// Extra line shown while looking for the robot (e.g. why we are here).
   final String hint;
 
   const WifiScreen({super.key, required this.robotId, this.hint = ''});

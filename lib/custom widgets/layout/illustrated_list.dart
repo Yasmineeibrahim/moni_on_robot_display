@@ -64,7 +64,7 @@ class IllustratedList extends StatelessWidget {
             itemCount: items.length,
             separatorBuilder: (context, index) => const SizedBox(height: 24),
             itemBuilder: (context, index) => ListOption(
-              iconAsset: 'lib/assets/nav-chart-icon_image-44@2x.png',
+              iconAsset: 'lib/assets/navigation/nav-chart-icon_image-44@2x.png',
               title: items[index].$1,
               subtitle: items[index].$2,
             ),

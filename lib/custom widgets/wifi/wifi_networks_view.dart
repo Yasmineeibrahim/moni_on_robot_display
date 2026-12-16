@@ -9,7 +9,6 @@ import 'package:moni_on_robot_display/models/wifi_network.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_setup_cubit.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/wifi_setup_state.dart';
 
-/// Step 4: the Wi-Fi networks the robot can see. Pull down to read them again.
 class WifiNetworksView extends StatelessWidget {
   const WifiNetworksView({super.key});
 

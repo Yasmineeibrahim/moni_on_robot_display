@@ -14,11 +14,7 @@ import 'package:moni_on_robot_display/scanning/models/scan_mode.dart';
 import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
 import 'package:moni_on_robot_display/scanning/services/robot_service.dart';
 
-/// "Select specific area": the robot sits in the middle of a metric grid.
-/// Drag the corners or sides to shape the area (a rectangle or any polygon),
-/// pinch to zoom, then confirm.
 class ScanSelectArea extends StatelessWidget {
-  /// Address of the robot on the Wi-Fi.
   final String baseUrl;
 
   const ScanSelectArea({super.key, required this.baseUrl});

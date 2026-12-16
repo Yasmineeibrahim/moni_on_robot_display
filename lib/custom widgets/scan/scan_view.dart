@@ -28,7 +28,6 @@ class ScanView extends StatelessWidget {
           previous.status != ScanStatus.confirming &&
           current.status == ScanStatus.confirming,
       listener: (context, state) async {
-        // let the red fill finish expanding before the pop-up appears
         await Future.delayed(const Duration(milliseconds: 350));
         if (!context.mounted) return;
         final bool start = await showWholeAreaDialog(context);
@@ -44,7 +43,7 @@ class ScanView extends StatelessWidget {
                 backgroundColor: AppColors.white,
                 body: DesignCanvas(
                   backdropTop: 300,
-                  backdrop: const FadingImage(asset: 'lib/assets/image 10.png'),
+                  backdrop: const FadingImage(asset: 'lib/assets/scanning/image 10.png'),
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [

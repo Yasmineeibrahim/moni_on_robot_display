@@ -7,14 +7,11 @@ import 'package:moni_on_robot_display/custom widgets/layout/design_canvas.dart';
 import 'package:moni_on_robot_display/onboarding and connection/cubits/connect_failed_cubit.dart';
 import 'package:moni_on_robot_display/painters/floating_dots_painter.dart';
 
-/// Shown when the robot could not be reached. "Try Again" goes back to the
-/// previous screen (the Wi-Fi details).
 class ConnectFailed extends StatelessWidget {
   static const String defaultMessage =
       'The robot could not be connected. Please check the robot number, '
       'the network, and try again.';
 
-  /// Why it failed, shown under the title.
   final String message;
 
   const ConnectFailed({super.key, this.message = defaultMessage});
@@ -29,14 +26,12 @@ class ConnectFailed extends StatelessWidget {
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                // sketch frame of the robot
                 Positioned(
                   left: 62,
                   top: 88,
                   width: 709,
-                  child: Image.asset('lib/assets/image 4.png'),
+                  child: Image.asset('lib/assets/onboarding/image 4.png'),
                 ),
-                // red dotted robot on top of the sketch
                 Positioned(
                   left: 48,
                   top: 2,
@@ -44,11 +39,10 @@ class ConnectFailed extends StatelessWidget {
                   child: BlocBuilder<ConnectFailedCubit, double>(
                     builder: (context, float) => Transform.translate(
                       offset: Offset(0, ConnectFailedCubit.bobOffset(float)),
-                      child: Image.asset('lib/assets/image 9.png'),
+                      child: Image.asset('lib/assets/onboarding/image 9.png'),
                     ),
                   ),
                 ),
-                // extra dots floating around the robot
                 Positioned.fill(
                   child: IgnorePointer(
                     child: RepaintBoundary(
@@ -105,7 +99,7 @@ class ConnectFailed extends StatelessWidget {
                   child: BorderedButton(
                     text: 'Try Again',
                     width: 378,
-                    icon: Image.asset('lib/assets/image 5.png', width: 28),
+                    icon: Image.asset('lib/assets/onboarding/image 5.png', width: 28),
                     onTap: () => Navigator.of(context).pop(),
                   ),
                 ),

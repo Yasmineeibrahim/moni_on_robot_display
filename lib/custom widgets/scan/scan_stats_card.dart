@@ -8,7 +8,6 @@ import 'package:moni_on_robot_display/scanning/cubits/scan_bloc.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_state.dart';
 import 'package:moni_on_robot_display/custom widgets/scan/scan_stat.dart';
 
-/// Card under the live map: map progress bar plus time, area and points.
 class ScanStatsCard extends StatelessWidget {
   const ScanStatsCard({super.key});
 
@@ -29,7 +28,6 @@ class ScanStatsCard extends StatelessWidget {
     return BlocBuilder<ScanBloc, ScanState>(
       builder: (context, state) {
         final ScanProgress progress = state.progress;
-        // the robot's own figures if it sends them, else from the map picture
         final double? area =
             state.scanAreaM2 ?? progress.areaM2 ?? state.mapAreaM2;
         final int? points = progress.points ?? state.mapPoints;
@@ -73,7 +71,6 @@ class ScanStatsCard extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               AppProgressBar(
-                // exploring everything has no percentage: show it is working
                 value: progress.coverage == null &&
                         state.status == ScanStatus.running &&
                         !state.paused

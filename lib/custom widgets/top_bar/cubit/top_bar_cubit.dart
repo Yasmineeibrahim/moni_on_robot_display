@@ -2,7 +2,6 @@ import 'package:flutter/animation.dart';
 import 'package:moni_on_robot_display/core/animation/animated_cubit.dart';
 import 'package:moni_on_robot_display/custom widgets/top_bar/cubit/top_bar_state.dart';
 
-/// Opens and closes the row of chips next to the menu icon.
 class TopBarCubit extends AnimatedCubit<TopBarState> {
   late final AnimationController _controller;
 

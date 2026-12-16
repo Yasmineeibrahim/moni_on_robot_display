@@ -7,8 +7,6 @@ import 'package:moni_on_robot_display/services/robot_address_store.dart';
 import 'package:moni_on_robot_display/services/robot_ble_exception.dart';
 import 'package:moni_on_robot_display/services/robot_wifi_setup_service.dart';
 
-/// Walks through the robot's Wi-Fi setup over Bluetooth: find the robot,
-/// pick a network, type the password, wait until the robot has joined.
 class WifiSetupCubit extends Cubit<WifiSetupState> {
   static const Duration _reappearTimeout = Duration(seconds: 30);
   static const Duration _reappearEvery = Duration(seconds: 3);
@@ -27,12 +25,11 @@ class WifiSetupCubit extends Cubit<WifiSetupState> {
         _store = store ?? RobotAddressStore(),
         super(WifiSetupState(hint: hint));
 
-  /// Finds the robot, connects and reads the network list.
   Future<void> start() async {
     emit(WifiSetupState(hint: hint));
     try {
       await _ble.connect(robotId);
-      await _store.saveRobotId(robotId); // verified: remember it for next time
+      await _store.saveRobotId(robotId);
       final List<WifiNetwork> networks = await _ble.readNetworks();
       if (isClosed) return;
       emit(state.copyWith(step: WifiSetupStep.networks, networks: networks));
@@ -41,7 +38,6 @@ class WifiSetupCubit extends Cubit<WifiSetupState> {
     }
   }
 
-  /// Pull to refresh: reads the network list again.
   Future<void> refreshNetworks() async {
     try {
       final List<WifiNetwork> networks = await _ble.readNetworks();
@@ -83,7 +79,6 @@ class WifiSetupCubit extends Cubit<WifiSetupState> {
   void toggleShowPassword() =>
       emit(state.copyWith(showPassword: !state.showPassword));
 
-  /// Sends the network to the robot and waits for the result.
   Future<void> join() async {
     if (!state.canJoin || state.step != WifiSetupStep.password) return;
     final String ssid = state.ssid.trim();
@@ -129,7 +124,6 @@ class WifiSetupCubit extends Cubit<WifiSetupState> {
         }
       }
       if (isClosed) return;
-      // 60 s passed without a final answer
       if (last != null) {
         _retryable('The robot took too long to join $ssid. Try again.');
       }
@@ -138,9 +132,6 @@ class WifiSetupCubit extends Cubit<WifiSetupState> {
     }
   }
 
-  /// The Bluetooth link dropped while the robot was joining. The robot turns
-  /// Bluetooth off once it is on a Wi-Fi, so wait and look for it on the
-  /// network (at the address saved from last time) instead of calling it a crash.
   Future<void> _waitForRobot(String ssid) async {
     emit(state.copyWith(
         progress: 'Waiting for the robot to appear on $ssid...'));
@@ -166,9 +157,6 @@ class WifiSetupCubit extends Cubit<WifiSetupState> {
     );
   }
 
-  /// The robot says it is on the Wi-Fi: make sure the app can really reach
-  /// it before showing success, so a failure shows here and not on the scan
-  /// screen.
   Future<void> _succeed(String baseUrl) async {
     await _ble.disconnect();
     if (isClosed) return;
@@ -191,7 +179,6 @@ class WifiSetupCubit extends Cubit<WifiSetupState> {
     emit(state.copyWith(step: WifiSetupStep.connected, baseUrl: baseUrl));
   }
 
-  /// Go back to the password step with a message, so the user can retry.
   void _retryable(String message) {
     if (isClosed) return;
     emit(state.copyWith(step: WifiSetupStep.password, error: message));

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// A grey pill with one choice per label; the selected one is filled red.
 class ModelViewingBar extends StatelessWidget {
   final List<String> labels;
   final int selected;

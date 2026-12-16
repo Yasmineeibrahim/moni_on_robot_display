@@ -6,8 +6,6 @@ import 'package:moni_on_robot_display/painters/robot_pose_painter.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_bloc.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_state.dart';
 
-/// The map the robot is drawing right now (from the robot's API), with the
-/// robot's position on it.
 class LiveMap extends StatelessWidget {
   const LiveMap({super.key});
 

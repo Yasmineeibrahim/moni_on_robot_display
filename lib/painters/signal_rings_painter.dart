@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Flat glass rings that grow out of the lidar one after another, fading in
-/// at the start and out as they reach the edge. Their bottoms stay near the
-/// lidar so they look like they sit on the same 3D plane.
 class SignalRingsPainter extends CustomPainter {
   final double t;
 
@@ -10,10 +7,10 @@ class SignalRingsPainter extends CustomPainter {
 
   static const int count = 4;
   static const double centerX = 545;
-  static const double bottomY = 500; // lidar top, where the rings start
+  static const double bottomY = 500;
   static const double minWidth = 300;
   static const double maxWidth = 900;
-  static const double flatten = 0.47; // height / width (perspective)
+  static const double flatten = 0.47;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -24,17 +21,14 @@ class SignalRingsPainter extends CustomPainter {
       final double grow = Curves.easeOut.transform(p);
       final double w = minWidth + (maxWidth - minWidth) * grow;
       final double h = w * flatten;
-      // quick fade in, long fade out
       final double alpha =
           (p < 0.12 ? p / 0.12 : 1 - (p - 0.12) / 0.88).clamp(0.0, 1.0);
 
       final Rect r = Rect.fromLTWH(centerX - w / 2, bottomY - h, w, h);
 
-      // thickness of the glass slab, a bit more for bigger (closer) rings
       final double depth = 10 + 10 * grow;
       final Rect low = r.shift(Offset(0, depth));
 
-      // soft shadow cast on the floor under the ring
       canvas.drawOval(
         low.shift(Offset(0, depth * 0.8)),
         Paint()
@@ -42,8 +36,6 @@ class SignalRingsPainter extends CustomPainter {
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14),
       );
 
-      // side wall: the lower rim joined to the upper rim
-      // only the crescent visible below the top face (no overlap with it)
       final Path slab = Path.combine(
         PathOperation.union,
         Path.combine(
@@ -69,7 +61,6 @@ class SignalRingsPainter extends CustomPainter {
             ],
           ).createShader(low),
       );
-      // lower rim line
       canvas.drawOval(
         low,
         Paint()
@@ -78,7 +69,6 @@ class SignalRingsPainter extends CustomPainter {
           ..strokeWidth = 1.5,
       );
 
-      // glassy pink top face, stronger towards the rim
       canvas.drawOval(
         r,
         Paint()
@@ -91,7 +81,6 @@ class SignalRingsPainter extends CustomPainter {
             stops: const [0, 0.55, 1],
           ).createShader(r),
       );
-      // blurred glow
       canvas.drawOval(
         r,
         Paint()
@@ -100,7 +89,6 @@ class SignalRingsPainter extends CustomPainter {
           ..strokeWidth = 8
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
       );
-      // thin crisp rim
       canvas.drawOval(
         r,
         Paint()
@@ -108,7 +96,6 @@ class SignalRingsPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2,
       );
-      // white highlight on the upper-left of the rim
       canvas.drawArc(
         r.deflate(3),
         3.14159 * 0.95,

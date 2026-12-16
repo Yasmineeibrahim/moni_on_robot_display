@@ -4,10 +4,8 @@ import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/loading_rings/widget/loading_rings.dart';
 
 class LoadingView extends StatelessWidget {
-  /// Line under the big title.
   final String message;
 
-  /// Smaller line under [message] (optional).
   final String hint;
 
   const LoadingView({
@@ -23,7 +21,6 @@ class LoadingView extends StatelessWidget {
       body: Stack(
         clipBehavior: Clip.none,
         children: [
-          // red glow top right
           const Positioned.fill(
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -36,7 +33,6 @@ class LoadingView extends StatelessWidget {
             ),
           ),
 
-          // red glow left
           const Positioned.fill(
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -49,7 +45,6 @@ class LoadingView extends StatelessWidget {
             ),
           ),
 
-          // rings + robot
           const Positioned(
             top: 160,
             left: 0,
@@ -57,7 +52,6 @@ class LoadingView extends StatelessWidget {
             child: Center(child: LoadingRings()),
           ),
 
-          // big LOADING title (wider than the screen on purpose)
           Positioned(
             top: 790,
             left: -300,
@@ -83,7 +77,6 @@ class LoadingView extends StatelessWidget {
             right: 0,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 60),
-              // one line: shrinks instead of wrapping onto a second line
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(

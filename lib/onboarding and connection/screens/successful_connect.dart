@@ -10,7 +10,6 @@ import 'package:moni_on_robot_display/painters/check_painter.dart';
 import 'package:moni_on_robot_display/painters/signal_rings_painter.dart';
 import 'package:moni_on_robot_display/scanning/screens/scan_options.dart';
 
-/// Shown once the robot has joined the Wi-Fi and is reachable.
 class SuccessfulConnect extends StatelessWidget {
   final String baseUrl;
 
@@ -25,7 +24,6 @@ class SuccessfulConnect extends StatelessWidget {
           body: Stack(
             fit: StackFit.expand,
             children: [
-              // soft red glow, top left
               const DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: RadialGradient(
@@ -35,27 +33,24 @@ class SuccessfulConnect extends StatelessWidget {
                   ),
                 ),
               ),
-              // warm fade behind the text, full screen width
               Positioned(
                 left: 0,
                 right: 0,
                 bottom: 0,
                 height: MediaQuery.sizeOf(context).height * 0.565,
                 child:
-                    Image.asset('lib/assets/Rectangle 4.png', fit: BoxFit.fill),
+                    Image.asset('lib/assets/onboarding/Rectangle 4.png', fit: BoxFit.fill),
               ),
               DesignCanvas(
                 child: Stack(
                   clipBehavior: Clip.none,
                   children: [
-                    // robot top
                     Positioned(
                       left: 97,
                       top: 259,
                       width: 780,
-                      child: Image.asset('lib/assets/image 1.png'),
+                      child: Image.asset('lib/assets/onboarding/image 1.png'),
                     ),
-                    // live signal rings sent out from the lidar
                     Positioned(
                       left: 0,
                       top: 0,
@@ -73,7 +68,6 @@ class SuccessfulConnect extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // title
                     Positioned(
                       left: 0,
                       right: 0,

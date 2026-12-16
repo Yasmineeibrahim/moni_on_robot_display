@@ -1,6 +1,5 @@
 import 'package:flutter/animation.dart';
 
-/// Size and opacity of one expanding ring.
 class LidarRing {
   final double width;
   final double height;
@@ -24,8 +23,6 @@ class LidarRingsState {
 
   const LidarRingsState(this.rings);
 
-  /// The rings are spread evenly over the loop; each one grows, rises and
-  /// fades in then out.
   factory LidarRingsState.at(double progress) {
     return LidarRingsState([
       for (int i = 0; i < ringCount; i++)

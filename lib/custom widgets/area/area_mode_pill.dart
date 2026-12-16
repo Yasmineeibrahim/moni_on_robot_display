@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// One choice of a small red pill switch: filled when selected.
 class AreaModePill extends StatelessWidget {
   final String text;
   final bool selected;

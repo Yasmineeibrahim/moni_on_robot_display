@@ -2,9 +2,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// A cubit that can own [AnimationController]s, so animated widgets can stay
-/// stateless: the cubit is the [TickerProvider] and the widget just rebuilds
-/// from the emitted state.
+
 abstract class AnimatedCubit<S> extends Cubit<S> implements TickerProvider {
   final List<AnimationController> _controllers = [];
 
@@ -13,8 +11,7 @@ abstract class AnimatedCubit<S> extends Cubit<S> implements TickerProvider {
   @override
   Ticker createTicker(TickerCallback onTick) => Ticker(onTick);
 
-  /// Creates a controller that is disposed together with the cubit.
-  @protected
+ @protected
   AnimationController createController(Duration duration) {
     final AnimationController controller =
         AnimationController(vsync: this, duration: duration);

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// One labelled figure (icon, label, value) in the scan stats row.
 class ScanStat extends StatelessWidget {
   final IconData icon;
   final String label;

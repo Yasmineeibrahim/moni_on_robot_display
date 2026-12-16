@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Asks before a whole-area scan: the robot drives everywhere it can reach.
-/// Resolves to true when the user chooses to start.
 Future<bool> showWholeAreaDialog(BuildContext context) async {
   final bool? start = await showDialog<bool>(
     context: context,

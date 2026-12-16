@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:moni_on_robot_display/app_colors.dart';
 
-/// One rounded-square button of the top bar: a picture or widget, and an
-/// optional small label under it.
 class TopBarChip extends StatelessWidget {
   final String? asset;
 
