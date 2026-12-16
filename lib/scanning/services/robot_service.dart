@@ -1,7 +1,7 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
+import 'package:moni_on_robot_display/models/map_picture.dart';
 import 'package:moni_on_robot_display/scanning/models/map_readiness.dart';
 import 'package:moni_on_robot_display/scanning/services/map_image_cleaner.dart';
 
@@ -62,6 +62,27 @@ class RobotService {
     }
   }
 
+  /// The area in square metres the robot has on record for the 3D scan
+  /// called [session] (from `/scans.json`), or null when it has none.
+  Future<double?> fetchScanArea(String session) async {
+    try {
+      final http.Response response =
+          await _client.get(Uri.parse('$baseUrl/scans.json')).timeout(_timeout);
+      if (response.statusCode != 200) return null;
+      final Object? list = jsonDecode(response.body);
+      if (list is! List) return null;
+      for (final Object? scan in list) {
+        if (scan is Map && scan['name'] == session) {
+          final Object? area = scan['area_m2'];
+          return area is num ? area.toDouble() : null;
+        }
+      }
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Makes sure the robot has a map to scan on. When it says this place
   /// matches none of its saved maps (the first scan here), a new map is
   /// started; then waits until the robot is done with "Where am I?".
@@ -114,12 +135,12 @@ class RobotService {
   }
 
   /// The map picture, or null when there is none.
-  Future<Uint8List?> fetchMap() async {
+  Future<MapPicture?> fetchMap() async {
     try {
       final http.Response response =
           await _client.get(Uri.parse('$baseUrl/map.png')).timeout(_timeout);
       if (response.statusCode != 200) return null;
-      return makeUnknownTransparent(response.bodyBytes);
+      return readMapPicture(response.bodyBytes);
     } catch (_) {
       return null;
     }

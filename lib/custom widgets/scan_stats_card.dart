@@ -29,8 +29,10 @@ class ScanStatsCard extends StatelessWidget {
     return BlocBuilder<ScanBloc, ScanState>(
       builder: (context, state) {
         final ScanProgress progress = state.progress;
-        final double? area = progress.areaM2;
-        final int? points = progress.points;
+        // the robot's own figures if it sends them, else from the map picture
+        final double? area =
+            state.scanAreaM2 ?? progress.areaM2 ?? state.mapAreaM2;
+        final int? points = progress.points ?? state.mapPoints;
 
         return Container(
           padding: const EdgeInsets.fromLTRB(32, 26, 32, 22),

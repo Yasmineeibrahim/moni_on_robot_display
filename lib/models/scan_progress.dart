@@ -16,6 +16,9 @@ class ScanProgress {
   final String quality;
   final int? frames;
 
+  /// Name of the 3D scan being recorded (null when not recording).
+  final String? session;
+
   /// Area mapped so far in square metres, and 3D points collected.
   final double? areaM2;
   final int? points;
@@ -32,6 +35,7 @@ class ScanProgress {
     this.phase = '',
     this.quality = '',
     this.frames,
+    this.session,
     this.areaM2,
     this.points,
     this.pose,
@@ -68,7 +72,7 @@ class ScanProgress {
     final Map<String, dynamic> nav = section(state['nav']);
     final Map<String, dynamic> health = section(state['health']);
     final Map<String, dynamic> area = section(nav['area']);
-    final Map<String, dynamic> scan3d = section(state['scan3d']);
+    final Map<String, dynamic> scan3d = section(nav['scan3d']);
     final Map<String, dynamic> navHealth = section(nav['health']);
 
     String text(Object? value) => value == null ? '' : '$value';
@@ -81,7 +85,7 @@ class ScanProgress {
     final Object? coverage = area['coverage'];
     final Object? frames = scan3d['frames'];
     final Object? areaM2 = area['m2'] ?? area['area'] ?? area['area_m2'];
-    final Object? points = scan3d['points'] ?? scan3d['frames'];
+    final Object? points = scan3d['points'];
 
     Offset? pose;
     double yaw = 0;
@@ -114,6 +118,7 @@ class ScanProgress {
       phase: text(area['phase']),
       quality: text(area['quality']),
       frames: frames is num ? frames.round() : null,
+      session: scan3d['session'] is String ? scan3d['session'] as String : null,
       areaM2: areaM2 is num ? areaM2.toDouble() : null,
       points: points is num ? points.round() : null,
       pose: pose,

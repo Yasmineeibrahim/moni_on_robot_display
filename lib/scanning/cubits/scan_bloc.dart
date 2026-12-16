@@ -134,12 +134,20 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
   /// Follows the scan until the robot is no longer scanning.
   Future<void> _follow(Emitter<ScanState> emit) async {
     DateTime? idleSince;
+    String? session = state.progress.session;
     while (!isClosed) {
       await Future.delayed(_pollEvery);
       if (isClosed) return;
       final Map<String, dynamic>? json = await _robot.fetchState();
       if (json == null || isClosed) continue;
       final ScanProgress progress = ScanProgress.fromState(json);
+      session = progress.session ?? session;
+      final String? recording = session;
+      if (recording != null && state.scanAreaM2 == null) {
+        final double? area = await _robot.fetchScanArea(recording);
+        if (isClosed) return;
+        if (area != null) emit(state.copyWith(scanAreaM2: area));
+      }
       idleSince = (progress.isActive || state.paused)
           ? null
           : (idleSince ?? DateTime.now());
@@ -162,10 +170,19 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
     if (info == null || _loadingMap) return;
     if (state.mapImage != null && info.seq == state.mapInfo?.seq) return;
     _loadingMap = true;
-    _robot.fetchMap().then((image) {
+    _robot.fetchMap().then((picture) {
       _loadingMap = false;
-      if (image == null || isClosed || emit.isDone) return;
-      emit(state.copyWith(mapImage: image, mapInfo: info));
+      if (picture == null || isClosed || emit.isDone) return;
+      // the whole map's floor is only this scan's area when exploring it all
+      final bool counted = picture.freeCells > 0;
+      emit(state.copyWith(
+        mapImage: picture.png,
+        mapInfo: info,
+        mapAreaM2: counted && mode == ScanMode.wholeArea
+            ? picture.freeCells * info.resolution * info.resolution
+            : null,
+        mapPoints: counted ? picture.wallCells : null,
+      ));
     });
   }
 
