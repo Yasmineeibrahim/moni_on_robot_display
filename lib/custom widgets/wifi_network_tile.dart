@@ -4,8 +4,6 @@ import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/custom widgets/signal_bars.dart';
 import 'package:moni_on_robot_display/models/wifi_network.dart';
 
-/// One row of the network list: name, lock and signal strength. With no
-/// [network] it is the "Other network..." row.
 class WifiNetworkTile extends StatelessWidget {
   final WifiNetwork? network;
   final VoidCallback onTap;

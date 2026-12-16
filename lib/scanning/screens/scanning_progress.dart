@@ -39,7 +39,7 @@ class ScanningProgress extends StatelessWidget {
             Positioned(
               left: 40,
               right: 40,
-              top: 290,
+              top: 230,
               child: BlocBuilder<ScanBloc, ScanState>(
                 buildWhen: (a, b) =>
                     a.status != b.status ||
@@ -69,7 +69,7 @@ class ScanningProgress extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.inter(
-                          fontSize: 40,
+                          fontSize: 28,
                           fontWeight: FontWeight.w200,
                           color: AppColors.textDark,
                         ),
@@ -78,7 +78,7 @@ class ScanningProgress extends StatelessWidget {
                         Text(
                           info,
                           style: GoogleFonts.inter(
-                            fontSize: 22,
+                            fontSize: 18,
                             fontWeight: FontWeight.w300,
                             color: AppColors.textDark,
                           ),
