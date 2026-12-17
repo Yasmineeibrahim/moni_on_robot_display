@@ -20,6 +20,7 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
   final RobotService _robot;
   final ScanMode mode;
   final ScanPurpose purpose;
+  final bool newMap;
 
   final List<Offset> polygon;
 
@@ -27,6 +28,7 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
     this._robot, {
     required this.mode,
     this.purpose = ScanPurpose.exploreOnly,
+    this.newMap = true,
     this.polygon = const [],
   }) : super(const ScanState(ScanStatus.ready)) {
     on<ScanStartRequested>((event, emit) async {
@@ -91,7 +93,7 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
   Future<void> _start(Emitter<ScanState> emit) async {
     emit(const ScanState(ScanStatus.starting));
 
-    final MapReadiness map = await _robot.ensureMap();
+    final MapReadiness map = await _robot.ensureMap(alwaysNew: newMap);
     if (isClosed) return;
     if (map != MapReadiness.ready) {
       emit(ScanState(ScanStatus.startFailed, message: map.failureText));

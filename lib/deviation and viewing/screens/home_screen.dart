@@ -203,6 +203,7 @@ class HomeScreen extends StatelessWidget {
                                   builder: (_) => ScanningConfirmation(
                                     baseUrl: baseUrl,
                                     mode: ScanMode.wholeArea,
+                                    newMap: false,
                                   ),
                                 ),
                               );

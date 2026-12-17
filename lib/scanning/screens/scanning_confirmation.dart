@@ -11,6 +11,7 @@ class ScanningConfirmation extends StatelessWidget {
 
   final ScanMode mode;
   final ScanPurpose purpose;
+  final bool newMap;
 
   final List<Offset> polygon;
 
@@ -19,6 +20,7 @@ class ScanningConfirmation extends StatelessWidget {
     required this.baseUrl,
     required this.mode,
     this.purpose = ScanPurpose.exploreOnly,
+    this.newMap = true,
     this.polygon = const [],
   });
 
@@ -29,6 +31,7 @@ class ScanningConfirmation extends StatelessWidget {
         RobotService(baseUrl: baseUrl),
         mode: mode,
         purpose: purpose,
+        newMap: newMap,
         polygon: polygon,
       ),
       child: ScanView(mode: mode),

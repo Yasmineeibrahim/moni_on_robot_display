@@ -69,6 +69,7 @@ class RobotService {
 
   Future<MapReadiness> ensureMap({
     Duration timeout = const Duration(seconds: 90),
+    bool alwaysNew = false,
   }) async {
     final DateTime deadline = DateTime.now().add(timeout);
     bool askedForNewMap = false;
@@ -84,10 +85,12 @@ class RobotService {
         final Object? whereAmI = nav is Map ? nav['whereami'] : null;
         final Object? state = whereAmI is Map ? whereAmI['state'] : null;
         if (state == null || state == 'idle') return MapReadiness.ready;
-        if (state == 'ask' || state == 'newspace') {
+        if (!alwaysNew && (state == 'ask' || state == 'newspace')) {
           return MapReadiness.needsAnswer;
         }
-        if (state == 'nomatch' && !accepted) {
+        if (!accepted &&
+            (state == 'nomatch' ||
+                (alwaysNew && (state == 'ask' || state == 'newspace')))) {
           askedForNewMap = true;
           accepted = await sendNav({
             'cmd': 'whereami_answer',

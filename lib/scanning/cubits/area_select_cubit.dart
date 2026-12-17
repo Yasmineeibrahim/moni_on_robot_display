@@ -27,7 +27,7 @@ class AreaSelectCubit extends Cubit<AreaSelectState> {
 
   Future<void> load() async {
     emit(const AreaSelectState());
-    final MapReadiness map = await _robot.ensureMap();
+    final MapReadiness map = await _robot.ensureMap(alwaysNew: true);
     if (isClosed) return;
     final Map<String, dynamic>? json =
         map == MapReadiness.ready ? await _robot.fetchState() : null;
