@@ -8,6 +8,7 @@ import 'package:moni_on_robot_display/scanning/cubits/scan_event.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_state.dart';
 import 'package:moni_on_robot_display/scanning/models/map_readiness.dart';
 import 'package:moni_on_robot_display/scanning/models/scan_mode.dart';
+import 'package:moni_on_robot_display/scanning/models/scan_purpose.dart';
 import 'package:moni_on_robot_display/scanning/services/robot_service.dart';
 
 class ScanBloc extends Bloc<ScanEvent, ScanState> {
@@ -18,12 +19,14 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
 
   final RobotService _robot;
   final ScanMode mode;
+  final ScanPurpose purpose;
 
   final List<Offset> polygon;
 
   ScanBloc(
     this._robot, {
     required this.mode,
+    this.purpose = ScanPurpose.exploreOnly,
     this.polygon = const [],
   }) : super(const ScanState(ScanStatus.ready)) {
     on<ScanStartRequested>((event, emit) async {
@@ -80,7 +83,7 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
             for (final Offset p in polygon) [_round(p.dx), _round(p.dy)],
           ],
           'return': true,
-          'record3d': true,
+          'record3d': purpose == ScanPurpose.scanAndExplore,
         };
 
   static double _round(double value) => (value * 1000).round() / 1000;

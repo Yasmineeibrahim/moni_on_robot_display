@@ -11,13 +11,19 @@ import 'package:moni_on_robot_display/custom widgets/buttons/red_button.dart';
 import 'package:moni_on_robot_display/scanning/cubits/area_select_cubit.dart';
 import 'package:moni_on_robot_display/scanning/cubits/area_select_state.dart';
 import 'package:moni_on_robot_display/scanning/models/scan_mode.dart';
+import 'package:moni_on_robot_display/scanning/models/scan_purpose.dart';
 import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dart';
 import 'package:moni_on_robot_display/scanning/services/robot_service.dart';
 
 class ScanSelectArea extends StatelessWidget {
   final String baseUrl;
+  final ScanPurpose purpose;
 
-  const ScanSelectArea({super.key, required this.baseUrl});
+  const ScanSelectArea({
+    super.key,
+    required this.baseUrl,
+    required this.purpose,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -112,6 +118,7 @@ class ScanSelectArea extends StatelessWidget {
                                       builder: (_) => ScanningConfirmation(
                                         baseUrl: baseUrl,
                                         mode: ScanMode.specificArea,
+                                        purpose: purpose,
                                         polygon: state.worldCorners,
                                       ),
                                     ),

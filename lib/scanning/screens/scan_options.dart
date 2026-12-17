@@ -10,6 +10,8 @@ import 'package:moni_on_robot_display/custom widgets/floor_plan_3d/widget/floor_
 import 'package:moni_on_robot_display/custom widgets/top_bar/widget/top_bar.dart';
 import 'package:moni_on_robot_display/scanning/cubits/scan_options_cubit.dart';
 import 'package:moni_on_robot_display/scanning/models/scan_mode.dart';
+import 'package:moni_on_robot_display/scanning/models/scan_purpose.dart';
+import 'package:moni_on_robot_display/custom widgets/purpose_sheet/widget/purpose_sheet.dart';
 import 'package:moni_on_robot_display/settings/screens/settings_screen.dart';
 
 import 'package:moni_on_robot_display/scanning/screens/scan_select_area.dart';
@@ -41,7 +43,7 @@ class ScanOptions extends StatelessWidget {
                   right: 0,
                   top: 375,
                   child: Text(
-                    'How would you like to scan?',
+                    'Where should the robot go?',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.inter(
                       fontSize: 36,
@@ -71,7 +73,7 @@ class ScanOptions extends StatelessWidget {
                           context,
                           mode,
                           ScanMode.specificArea,
-                          'Select Specific Area',
+                          'Scan A Specific Area',
                           'lib/assets/scanning/scan-layers-icon.png',
                         ),
                         const SizedBox(height: 24),
@@ -79,7 +81,7 @@ class ScanOptions extends StatelessWidget {
                           context,
                           mode,
                           ScanMode.wholeArea,
-                          'Explore The Whole Area',
+                          'Scan The Whole Area',
                           'lib/assets/scanning/scan-area-icon.png',
                         ),
                       ],
@@ -109,16 +111,23 @@ class ScanOptions extends StatelessWidget {
     String text,
     String icon,
   ) {
-    void select() {
-      if (context.read<ScanOptionsCubit>().select(value)) {
-        Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (context) => value == ScanMode.specificArea
-                ? ScanSelectArea(baseUrl: baseUrl)
-                : ScanningConfirmation(baseUrl: baseUrl, mode: value),
-          ),
-        );
-      }
+    Future<void> select() async {
+      if (!context.read<ScanOptionsCubit>().select(value)) return;
+      final bool whole = value == ScanMode.wholeArea;
+      final ScanPurpose? purpose =
+          await PurposeSheet.show(context, wholeArea: whole);
+      if (purpose == null || !context.mounted) return;
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) => whole
+              ? ScanningConfirmation(
+                  baseUrl: baseUrl,
+                  mode: value,
+                  purpose: purpose,
+                )
+              : ScanSelectArea(baseUrl: baseUrl, purpose: purpose),
+        ),
+      );
     }
 
     return mode == value
