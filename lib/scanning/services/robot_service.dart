@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 import 'package:moni_on_robot_display/models/map_picture.dart';
@@ -62,6 +64,64 @@ class RobotService {
         }
       }
       return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<Uint8List?> fetchMapPng() async {
+    try {
+      final http.Response response =
+          await _client.get(Uri.parse('$baseUrl/map.png')).timeout(_timeout);
+      return response.statusCode == 200 ? response.bodyBytes : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<Object?> fetchJson(String path) async {
+    try {
+      final http.Response response =
+          await _client.get(Uri.parse('$baseUrl$path')).timeout(_timeout);
+      return response.statusCode == 200 ? jsonDecode(response.body) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<bool> downloadTo(String url, File file) async {
+    try {
+      final http.Response response =
+          await _client.get(Uri.parse(url)).timeout(const Duration(minutes: 2));
+      if (response.statusCode != 200 || response.bodyBytes.isEmpty) {
+        return false;
+      }
+      await file.writeAsBytes(response.bodyBytes, flush: true);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<bool> exists(String path) async {
+    try {
+      final http.Response response =
+          await _client.head(Uri.parse('$baseUrl$path')).timeout(_timeout);
+      return response.statusCode == 200;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<Map<String, dynamic>?> fetchLatestScan() async {
+    try {
+      final http.Response response =
+          await _client.get(Uri.parse('$baseUrl/scans.json')).timeout(_timeout);
+      if (response.statusCode != 200) return null;
+      final Object? list = jsonDecode(response.body);
+      if (list is! List || list.isEmpty) return null;
+      final Object? last = list.last;
+      return last is Map<String, dynamic> ? last : null;
     } catch (_) {
       return null;
     }

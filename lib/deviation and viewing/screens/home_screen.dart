@@ -4,6 +4,10 @@ import 'package:moni_on_robot_display/app_colors.dart';
 import 'package:moni_on_robot_display/camera/screens/camera_view.dart';
 import 'package:moni_on_robot_display/custom widgets/layout/big_title.dart';
 import 'package:moni_on_robot_display/custom widgets/layout/design_canvas.dart';
+import 'package:moni_on_robot_display/custom widgets/model_view/glb_viewer.dart';
+import 'package:moni_on_robot_display/custom widgets/model_view/measure_panel.dart';
+import 'package:moni_on_robot_display/custom widgets/model_view/model_status_pill.dart';
+import 'package:moni_on_robot_display/custom widgets/model_view/scan_model_view.dart';
 import 'package:moni_on_robot_display/custom widgets/navigation/bottom_nav_bar.dart';
 import 'package:moni_on_robot_display/custom widgets/navigation/model_viewing_bar.dart';
 import 'package:moni_on_robot_display/custom widgets/navigation/nav_fab.dart';
@@ -26,7 +30,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => HomeCubit(),
+      create: (_) => HomeCubit()..loadOutput(),
       child: Scaffold(
         backgroundColor: AppColors.white,
         body: DesignCanvas(
@@ -139,14 +143,47 @@ class HomeScreen extends StatelessWidget {
                       right: 0,
                       top: 420,
                       height: 620,
-                      child: InteractiveViewer(
-                        maxScale: 4,
-                        child: Image.asset(
-                          'lib/assets/home/3d-floor-plan_image-50@2x.png',
-                          fit: BoxFit.contain,
+                      child: state.output != null &&
+                              state.view == ModelView.asBuilt
+                          ? Padding(
+                              padding: const EdgeInsets.only(right: 110),
+                              child: state.navIndex == 1 &&
+                                      state.modelPath != null
+                                  ? GlbViewer(path: state.modelPath!)
+                                  : ScanModelView(
+                                      output: state.output!,
+                                      threeD: state.navIndex == 1,
+                                      showDimensions:
+                                          state.tool == ModelTool.measure,
+                                    ),
+                            )
+                          : InteractiveViewer(
+                              maxScale: 4,
+                              child: Image.asset(
+                                'lib/assets/home/3d-floor-plan_image-50@2x.png',
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                    ),
+                    if (state.output != null &&
+                        state.view == ModelView.asBuilt &&
+                        state.navIndex == 1)
+                      Positioned(
+                        left: 40,
+                        top: 430,
+                        child: ModelStatusPill(
+                          ready: state.output!.modelUrl != null,
                         ),
                       ),
-                    ),
+                    if (state.output != null &&
+                        state.view == ModelView.asBuilt &&
+                        state.tool == ModelTool.measure)
+                      Positioned(
+                        left: 40,
+                        right: 40,
+                        top: 960,
+                        child: MeasurePanel(output: state.output!),
+                      ),
                     Positioned(
                       right: 24,
                       top: 450,
