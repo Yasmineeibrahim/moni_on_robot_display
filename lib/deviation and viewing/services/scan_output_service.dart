@@ -13,7 +13,7 @@ class ScanOutputService {
 
   ScanOutputService(this._robot);
 
-  Future<ScanOutput?> load() async {
+  Future<ScanOutput?> load({bool fromScan = false, String? session}) async {
     final Uint8List? png = await _robot.fetchMapPng();
     if (png == null) return null;
     final Map<String, dynamic>? state = await _robot.fetchState();
@@ -84,7 +84,9 @@ class ScanOutputService {
     if (fMaxX < 0) return null;
 
     final ui.Image smooth = await _smooth(cells, cols, rows);
-    final Map<String, dynamic>? scan = await _robot.fetchLatestScan();
+    final Map<String, dynamic>? scan = fromScan && session == null
+        ? null
+        : await _robot.fetchScan(name: session);
     final Object? area = scan?['area_m2'];
     final Object? pictures = scan?['pictures'] ?? scan?['n'];
     final Object? name = scan?['name'];
@@ -116,13 +118,25 @@ class ScanOutputService {
     final String? name = output.scanName;
     if (name == null) return output;
     final String base = '/scans/${Uri.encodeComponent(name)}';
-    final FloorPlan? plan = output.plan ??
-        FloorPlan.fromJson(await _robot.fetchJson('$base/floorplan.json'));
-    final String? modelUrl = output.modelUrl ??
-        (await _robot.exists('$base/model.glb')
-            ? '${_robot.baseUrl}$base/model.glb'
-            : null);
-    return output.withExtras(plan: plan, modelUrl: modelUrl);
+    final Map<String, dynamic>? scan = await _robot.fetchScan(name: name);
+    final Object? rawResults = scan?['results'];
+    final Set<String> results = rawResults is List
+        ? {for (final Object? r in rawResults) if (r is String) r}
+        : output.results;
+    final bool listed = rawResults is List;
+
+    FloorPlan? plan = output.plan;
+    if (plan == null && (!listed || results.contains('floorplan.json'))) {
+      plan = FloorPlan.fromJson(await _robot.fetchJson('$base/floorplan.json'));
+    }
+    String? modelUrl = output.modelUrl;
+    if (modelUrl == null) {
+      final bool ready = listed
+          ? results.contains('model.glb')
+          : await _robot.exists('$base/model.glb');
+      if (ready) modelUrl = '${_robot.baseUrl}$base/model.glb';
+    }
+    return output.withExtras(plan: plan, modelUrl: modelUrl, results: results);
   }
 
   Future<ui.Image> _smooth(Uint8List cells, int cols, int rows) async {
@@ -172,7 +186,8 @@ class ScanOutputService {
     }
 
     final Completer<ui.Image> done = Completer<ui.Image>();
-    ui.decodeImageFromPixels(rgba, w, h, ui.PixelFormat.rgba8888, done.complete);
+    ui.decodeImageFromPixels(
+        rgba, w, h, ui.PixelFormat.rgba8888, done.complete);
     return done.future;
   }
 

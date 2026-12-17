@@ -89,16 +89,36 @@ class RobotService {
     }
   }
 
-  Future<bool> downloadTo(String url, File file) async {
+  Future<bool> downloadTo(
+    String url,
+    File file, {
+    void Function(double progress)? onProgress,
+  }) async {
+    final File partial = File('${file.path}.part');
+    IOSink? sink;
     try {
-      final http.Response response =
-          await _client.get(Uri.parse(url)).timeout(const Duration(minutes: 2));
-      if (response.statusCode != 200 || response.bodyBytes.isEmpty) {
-        return false;
+      final http.StreamedResponse response = await _client
+          .send(http.Request('GET', Uri.parse(url)))
+          .timeout(const Duration(seconds: 20));
+      if (response.statusCode != 200) return false;
+      final int? total = response.contentLength;
+      int received = 0;
+      sink = partial.openWrite();
+      await for (final List<int> chunk
+          in response.stream.timeout(const Duration(seconds: 30))) {
+        sink.add(chunk);
+        received += chunk.length;
+        if (total != null && total > 0) onProgress?.call(received / total);
       }
-      await file.writeAsBytes(response.bodyBytes, flush: true);
+      await sink.close();
+      sink = null;
+      if (received == 0) return false;
+      if (await file.exists()) await file.delete();
+      await partial.rename(file.path);
       return true;
     } catch (_) {
+      await sink?.close();
+      if (await partial.exists()) await partial.delete();
       return false;
     }
   }
@@ -113,18 +133,35 @@ class RobotService {
     }
   }
 
-  Future<Map<String, dynamic>?> fetchLatestScan() async {
-    try {
-      final http.Response response =
-          await _client.get(Uri.parse('$baseUrl/scans.json')).timeout(_timeout);
-      if (response.statusCode != 200) return null;
-      final Object? list = jsonDecode(response.body);
-      if (list is! List || list.isEmpty) return null;
-      final Object? last = list.last;
-      return last is Map<String, dynamic> ? last : null;
-    } catch (_) {
+  Future<List<Map<String, dynamic>>> fetchScans() async {
+    for (final String path in const ['/scans', '/scans.json']) {
+      final Object? json = await fetchJson(path);
+      final Object? list = json is Map ? json['scans'] : json;
+      if (list is List) {
+        return [
+          for (final Object? scan in list)
+            if (scan is Map<String, dynamic> && scan['name'] is String) scan,
+        ];
+      }
+    }
+    return const [];
+  }
+
+  Future<Map<String, dynamic>?> fetchScan({String? name}) async {
+    final List<Map<String, dynamic>> scans = await fetchScans();
+    if (scans.isEmpty) return null;
+    if (name != null) {
+      for (final Map<String, dynamic> scan in scans) {
+        if (scan['name'] == name) return scan;
+      }
       return null;
     }
+    String stamp(Map<String, dynamic> scan) {
+      final String scanName = scan['name'] as String;
+      return RegExp(r'\d{8}_\d{4,6}').firstMatch(scanName)?.group(0) ?? scanName;
+    }
+
+    return scans.reduce((a, b) => stamp(b).compareTo(stamp(a)) > 0 ? b : a);
   }
 
   Future<MapReadiness> ensureMap({

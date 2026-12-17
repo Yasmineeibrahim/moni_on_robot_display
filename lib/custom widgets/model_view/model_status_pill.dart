@@ -4,12 +4,22 @@ import 'package:moni_on_robot_display/app_colors.dart';
 
 class ModelStatusPill extends StatelessWidget {
   final bool ready;
+  final double? progress;
 
-  const ModelStatusPill({super.key, required this.ready});
+  const ModelStatusPill({super.key, required this.ready, this.progress});
 
   @override
   Widget build(BuildContext context) {
-    final Color color = ready ? const Color(0xFF2E9E5B) : AppColors.red;
+    final Color color = ready
+        ? const Color(0xFF2E9E5B)
+        : progress != null
+            ? const Color(0xFFF2A007)
+            : AppColors.red;
+    final String text = ready
+        ? '3D model ready'
+        : progress != null
+            ? 'Downloading 3D model ${(progress! * 100).floor()}%'
+            : 'Scan done – building the 3D model on the laptop';
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
       decoration: BoxDecoration(
@@ -27,7 +37,7 @@ class ModelStatusPill extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Text(
-            ready ? '3D model ready' : 'Waiting for 3D model',
+            text,
             style: GoogleFonts.inter(
               fontSize: 18,
               fontWeight: FontWeight.w600,

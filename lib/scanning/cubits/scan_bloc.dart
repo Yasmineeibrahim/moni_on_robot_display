@@ -137,7 +137,7 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
 
   Future<void> _follow(Emitter<ScanState> emit) async {
     DateTime? idleSince;
-    String? session = state.progress.session;
+    String? session = state.session ?? state.progress.session;
     while (!isClosed) {
       await Future.delayed(_pollEvery);
       if (isClosed) return;
@@ -156,10 +156,14 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
           : (idleSince ?? DateTime.now());
       if (idleSince != null &&
           DateTime.now().difference(idleSince) >= _idleGrace) {
-        emit(state.copyWith(status: ScanStatus.finished, progress: progress));
+        emit(state.copyWith(
+          status: ScanStatus.finished,
+          progress: progress,
+          session: session,
+        ));
         return;
       }
-      emit(state.copyWith(progress: progress));
+      emit(state.copyWith(progress: progress, session: session));
       _refreshMap(emit, json);
     }
   }

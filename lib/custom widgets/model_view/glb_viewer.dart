@@ -14,6 +14,7 @@ class GlbViewer extends StatelessWidget {
       alt: 'Scanned 3D model',
       cameraControls: true,
       autoRotate: false,
+      orientation: '0deg -90deg 0deg',
       backgroundColor: Colors.transparent,
       disableTap: true,
     );

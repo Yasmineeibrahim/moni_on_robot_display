@@ -15,6 +15,7 @@ class HomeState {
   final ScanOutput? output;
   final bool loadingOutput;
   final String? modelPath;
+  final double? modelProgress;
 
   const HomeState({
     this.view = ModelView.asBuilt,
@@ -23,6 +24,7 @@ class HomeState {
     this.output,
     this.loadingOutput = false,
     this.modelPath,
+    this.modelProgress,
   });
 
   HomeState copyWith({
@@ -32,6 +34,7 @@ class HomeState {
     ScanOutput? output,
     bool? loadingOutput,
     String? modelPath,
+    double? modelProgress,
   }) {
     return HomeState(
       view: view ?? this.view,
@@ -40,6 +43,7 @@ class HomeState {
       output: output ?? this.output,
       loadingOutput: loadingOutput ?? this.loadingOutput,
       modelPath: modelPath ?? this.modelPath,
+      modelProgress: modelProgress ?? this.modelProgress,
     );
   }
 }

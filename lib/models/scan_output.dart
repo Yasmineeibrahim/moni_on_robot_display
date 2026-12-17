@@ -20,6 +20,7 @@ class ScanOutput {
   final String? scanName;
   final FloorPlan? plan;
   final String? modelUrl;
+  final Set<String> results;
 
   const ScanOutput({
     required this.smooth,
@@ -36,9 +37,15 @@ class ScanOutput {
     this.scanName,
     this.plan,
     this.modelUrl,
+    this.results = const {},
   });
 
-  ScanOutput withExtras({FloorPlan? plan, String? modelUrl}) => ScanOutput(
+  ScanOutput withExtras({
+    FloorPlan? plan,
+    String? modelUrl,
+    Set<String>? results,
+  }) =>
+      ScanOutput(
         smooth: smooth,
         cells: cells,
         cols: cols,
@@ -53,5 +60,6 @@ class ScanOutput {
         scanName: scanName,
         plan: plan ?? this.plan,
         modelUrl: modelUrl ?? this.modelUrl,
+        results: results ?? this.results,
       );
 }

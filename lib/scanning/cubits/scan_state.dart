@@ -34,6 +34,8 @@ class ScanState {
 
   final double? scanAreaM2;
 
+  final String? session;
+
   const ScanState(
     this.status, {
     this.message = '',
@@ -45,6 +47,7 @@ class ScanState {
     this.mapAreaM2,
     this.mapPoints,
     this.scanAreaM2,
+    this.session,
   });
 
   bool get canStart =>
@@ -64,6 +67,7 @@ class ScanState {
     double? mapAreaM2,
     int? mapPoints,
     double? scanAreaM2,
+    String? session,
   }) {
     return ScanState(
       status ?? this.status,
@@ -76,6 +80,7 @@ class ScanState {
       mapAreaM2: mapAreaM2 ?? this.mapAreaM2,
       mapPoints: mapPoints ?? this.mapPoints,
       scanAreaM2: scanAreaM2 ?? this.scanAreaM2,
+      session: session ?? this.session,
     );
   }
 }

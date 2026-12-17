@@ -121,7 +121,10 @@ class ScanningProgress extends StatelessWidget {
                           text: 'Go to Home',
                           onTap: () => Navigator.of(context).pushAndRemoveUntil(
                             MaterialPageRoute(
-                              builder: (_) => const HomeScreen(),
+                              builder: (_) => HomeScreen(
+                                fromScan: true,
+                                scanSession: bloc.state.session,
+                              ),
                             ),
                             (route) => false,
                           ),

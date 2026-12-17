@@ -11,8 +11,10 @@ import 'package:moni_on_robot_display/services/robot_address_store.dart';
 class HomeCubit extends Cubit<HomeState> {
   final RobotAddressStore _store;
   Timer? _poll;
+  final bool fromScan;
+  final String? scanSession;
 
-  HomeCubit({RobotAddressStore? store})
+  HomeCubit({RobotAddressStore? store, this.fromScan = false, this.scanSession})
       : _store = store ?? RobotAddressStore(),
         super(const HomeState());
 
@@ -34,7 +36,10 @@ class HomeCubit extends Cubit<HomeState> {
     ScanOutput? output;
     try {
       final String url = await robotUrl();
-      output = await ScanOutputService(RobotService(baseUrl: url)).load();
+      output = await ScanOutputService(RobotService(baseUrl: url)).load(
+        fromScan: fromScan,
+        session: scanSession,
+      );
     } catch (_) {
       output = null;
     }
@@ -47,7 +52,9 @@ class HomeCubit extends Cubit<HomeState> {
   void _watchExtras() {
     _poll?.cancel();
     final ScanOutput? output = state.output;
-    if (output == null || (output.plan != null && output.modelUrl != null)) {
+    if (output == null ||
+        output.scanName == null ||
+        (output.plan != null && state.modelPath != null)) {
       return;
     }
     _poll = Timer.periodic(const Duration(seconds: 15), (_) async {
@@ -60,19 +67,50 @@ class HomeCubit extends Cubit<HomeState> {
       if (isClosed) return;
       emit(state.copyWith(output: updated));
       await _downloadModel();
-      if (updated.plan != null && updated.modelUrl != null) _poll?.cancel();
+      if (updated.plan != null && state.modelPath != null) _poll?.cancel();
     });
   }
 
+  bool _downloading = false;
+
   Future<void> _downloadModel() async {
-    final String? url = state.output?.modelUrl;
-    if (url == null || state.modelPath != null) return;
+    final ScanOutput? output = state.output;
+    final String? url = output?.modelUrl;
+    if (output == null || url == null || state.modelPath != null) return;
+    if (_downloading) return;
+    final String safeName =
+        (output.scanName ?? 'scan').replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_');
     final File file = File(
-      '${Directory.systemTemp.path}${Platform.pathSeparator}moni_scan_model.glb',
+      '${Directory.systemTemp.path}${Platform.pathSeparator}moni_$safeName.glb',
     );
+    if (await file.exists() && await file.length() > 0) {
+      if (!isClosed) emit(state.copyWith(modelPath: file.path));
+      return;
+    }
+    _downloading = true;
+    emit(state.copyWith(modelProgress: 0));
+    int shown = 0;
     final String base = await robotUrl();
-    final bool saved = await RobotService(baseUrl: base).downloadTo(url, file);
-    if (saved && !isClosed) emit(state.copyWith(modelPath: file.path));
+    final bool saved = await RobotService(baseUrl: base).downloadTo(
+      url,
+      file,
+      onProgress: (progress) {
+        final int percent = (progress * 100).floor();
+        if (percent == shown || isClosed) return;
+        shown = percent;
+        emit(state.copyWith(modelProgress: progress));
+      },
+    );
+    _downloading = false;
+    if (isClosed) return;
+    emit(saved
+        ? state.copyWith(modelPath: file.path)
+        : HomeState(
+            view: state.view,
+            tool: state.tool,
+            navIndex: state.navIndex,
+            output: state.output,
+          ));
   }
 
   @override

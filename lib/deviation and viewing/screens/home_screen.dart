@@ -25,12 +25,16 @@ import 'package:moni_on_robot_display/scanning/screens/scanning_confirmation.dar
 import 'package:moni_on_robot_display/settings/screens/settings_list.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final bool fromScan;
+  final String? scanSession;
+
+  const HomeScreen({super.key, this.fromScan = false, this.scanSession});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => HomeCubit()..loadOutput(),
+      create: (_) =>
+          HomeCubit(fromScan: fromScan, scanSession: scanSession)..loadOutput(),
       child: Scaffold(
         backgroundColor: AppColors.white,
         body: DesignCanvas(
@@ -147,15 +151,15 @@ class HomeScreen extends StatelessWidget {
                               state.view == ModelView.asBuilt
                           ? Padding(
                               padding: const EdgeInsets.only(right: 110),
-                              child: state.navIndex == 1 &&
-                                      state.modelPath != null
-                                  ? GlbViewer(path: state.modelPath!)
-                                  : ScanModelView(
-                                      output: state.output!,
-                                      threeD: state.navIndex == 1,
-                                      showDimensions:
-                                          state.tool == ModelTool.measure,
-                                    ),
+                              child:
+                                  state.navIndex == 1 && state.modelPath != null
+                                      ? GlbViewer(path: state.modelPath!)
+                                      : ScanModelView(
+                                          output: state.output!,
+                                          threeD: state.navIndex == 1,
+                                          showDimensions:
+                                              state.tool == ModelTool.measure,
+                                        ),
                             )
                           : InteractiveViewer(
                               maxScale: 4,
@@ -165,14 +169,15 @@ class HomeScreen extends StatelessWidget {
                               ),
                             ),
                     ),
-                    if (state.output != null &&
+                    if (state.output?.scanName != null &&
                         state.view == ModelView.asBuilt &&
                         state.navIndex == 1)
                       Positioned(
                         left: 40,
                         top: 430,
                         child: ModelStatusPill(
-                          ready: state.output!.modelUrl != null,
+                          ready: state.modelPath != null,
+                          progress: state.modelProgress,
                         ),
                       ),
                     if (state.output != null &&
